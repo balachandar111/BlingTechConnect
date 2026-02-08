@@ -23,6 +23,12 @@ import AiChatbot from "../pages/products/AiChatbot";
 import RfidInventory from "../pages/products/RfidInventory";
 import CustomApps from "../pages/products/CustomApps";
 import BlingReward from "../pages/products/BlingReward";
+import BrandDevelopment from "../pages/services/BrandDevelopment";
+import TechGapAnalysis from "../pages/services/TechGapAnalysis";
+import BusinessStrategy from "../pages/services/BusinessStrategy";
+import ErpIntegration from "../pages/services/ErpIntegration";
+import CloudServices from "../pages/services/CloudServices";
+import Ams from "../pages/services/Ams";
 
 export default function AppRoutes() {
   return (
@@ -57,6 +63,29 @@ export default function AppRoutes() {
           <Route path="/products/custom-apps" element={<CustomApps />} />
           <Route path="/products/ai-chatbot" element={<AiChatbot />} />
           <Route path="/products/bling-reward" element={<BlingReward />} />
+
+          {/* Services */}
+          <Route
+            path="/services/brand-development"
+            element={<BrandDevelopment />}
+          />
+          <Route
+            path="/services/tech-gap-analysis"
+            element={<TechGapAnalysis />}
+          />
+
+          <Route
+            path="/services/business-strategy"
+            element={<BusinessStrategy />}
+          />
+
+          <Route
+            path="/services/erp-integration"
+            element={<ErpIntegration />}
+          />
+
+          <Route path="/services/cloud-services" element={<CloudServices />} />
+          <Route path="/services/ams" element={<Ams />} />
 
           {/* Other main pages */}
           <Route path="/industries" element={<Industries />} />
