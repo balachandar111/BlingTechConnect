@@ -6,6 +6,8 @@ export const solutions = [
     subtitle: "Protect Your Brand, Build Customer Trust",
     description:
       "Combat counterfeits and unauthorized distribution with tamper-evident, encrypted QR codes. Customers verify authenticity instantly while you collect first-party data.",
+    detailedDescription:
+      "Combat counterfeits and unauthorized product distribution with tamper-evident QR codes and secure verification logic. Customers scan a product to instantly verify its authenticity, and you collect first-party data in the process.",
     icon: "Shield",
     benefits: [
       "Encrypted QR authentication",
@@ -26,6 +28,8 @@ export const solutions = [
     subtitle: "Real-Time Supply Chain Visibility",
     description:
       "Monitor product movement from production to shelf with QR/RFID-enabled tracking. Centralized dashboard for logistics events, diversion alerts, and compliance.",
+    detailedDescription:
+      "Stay ahead of operational risks and compliance mandates with our QR/RFID-enabled Track & Trace solution. Monitor product movement from production floor to retailer shelf. Gain transparent visibility into logistics events, distribution paths, and delivery confirmations — all in one centralized dashboard.",
     icon: "PackageCheck",
     benefits: [
       "Live product location & scan data",
@@ -42,6 +46,8 @@ export const solutions = [
     subtitle: "Turn Scans into Repeat Sales",
     description:
       "Convert buyers into loyal customers with QR-triggered campaigns, WhatsApp/SMS rewards, cashback, scratch-to-win, re-order nudges, and feedback incentives.",
+    detailedDescription:
+      "Convert one-time buyers into lifetime customers with targeted campaigns delivered via QR scan triggers, WhatsApp & SMS workflows. Reward customers with cashback, scratch-to-win coupons, restocking nudges, feedback incentives and more.",
     icon: "HeartHandshake",
     benefits: [
       "Dynamic campaign automation",
@@ -63,6 +69,8 @@ export const solutions = [
     subtitle: "Smarter Retail Decisions With Scan Data",
     description:
       "Gain high-resolution insights into sell-through rates, inventory velocity, channel performance, and regional trends — no extra hardware needed.",
+    detailedDescription:
+      "Get high-resolution data from retailers and distributors via QR scans. Understand sell-through rates, inventory velocity, channel performance and regional trends — all without hardware installations.",
     icon: "BarChart3",
     capabilities: [
       "Retail performance dashboards",

@@ -9,9 +9,9 @@ import MainLayout from "../layouts/MainLayout";
 
 // Pages
 import Home from "../pages/home";
-import AntiCounterfeiting from "../pages/AntiCounterfeiting";
-import TrackTrace from "../pages/TrackTrace";
-import CustomerEngagement from "../pages/CustomerEngagement";
+import AntiCounterfeiting from "../pages/solutions/AntiCounterfeiting";
+import TrackTrace from "../pages/solutions/TrackTrace";
+import CustomerEngagement from "../pages/solutions/CustomerEngagement";
 import Products from "../pages/Products";
 import Industries from "../pages/Industries";
 import Contact from "../pages/Contact";
@@ -25,6 +25,7 @@ import Contact from "../pages/Contact";
 // import BlingReward from "../pages/products/BlingReward";
 
 import NotFound from "../pages/NotFound"; // ← create a simple 404 page if missing
+import RetailIntelligence from "../pages/solutions/RetailIntelligence";
 
 export default function AppRoutes() {
   return (
@@ -48,8 +49,7 @@ export default function AppRoutes() {
           {/* New 4th solution – create RetailIntelligence.jsx or redirect to /products or /industries for MVP */}
           <Route
             path="/solutions/retail-intelligence"
-            element={<Navigate to="/products" replace />} // temporary redirect – replace with real page later
-            // element={<RetailIntelligence />} // ← uncomment when page exists
+            element={<RetailIntelligence />}
           />
 
           {/* Products */}
