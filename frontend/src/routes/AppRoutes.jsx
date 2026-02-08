@@ -16,16 +16,13 @@ import Products from "../pages/Products";
 import Industries from "../pages/Industries";
 import Contact from "../pages/Contact";
 
-// Optional: Add when ready
-// import RetailIntelligence from "../pages/RetailIntelligence";           // new
-// import DealerOrderManagement from "../pages/products/DealerOrderManagement";
-// import AiChatbot from "../pages/products/AiChatbot";
-// import RfidInventory from "../pages/products/RfidInventory";
-// import CustomApps from "../pages/products/CustomApps";
-// import BlingReward from "../pages/products/BlingReward";
-
 import NotFound from "../pages/NotFound"; // ← create a simple 404 page if missing
 import RetailIntelligence from "../pages/solutions/RetailIntelligence";
+import DealerOrderManagement from "../pages/products/DealerOrderManagement";
+import AiChatbot from "../pages/products/AiChatbot";
+import RfidInventory from "../pages/products/RfidInventory";
+import CustomApps from "../pages/products/CustomApps";
+import BlingReward from "../pages/products/BlingReward";
 
 export default function AppRoutes() {
   return (
@@ -35,7 +32,7 @@ export default function AppRoutes() {
           {/* Home */}
           <Route path="/" element={<Home />} />
 
-          {/* Solutions – nested for better SEO */}
+          {/* Solutions  */}
           <Route
             path="/solutions/anti-counterfeiting"
             element={<AntiCounterfeiting />}
@@ -45,8 +42,6 @@ export default function AppRoutes() {
             path="/solutions/customer-engagement"
             element={<CustomerEngagement />}
           />
-
-          {/* New 4th solution – create RetailIntelligence.jsx or redirect to /products or /industries for MVP */}
           <Route
             path="/solutions/retail-intelligence"
             element={<RetailIntelligence />}
@@ -54,13 +49,14 @@ export default function AppRoutes() {
 
           {/* Products */}
           <Route path="/products" element={<Products />} />
-
-          {/* Optional: Deep product links (great for SEO & direct traffic) – add pages later */}
-          {/* <Route path="/products/dealer-order-management" element={<DealerOrderManagement />} /> */}
-          {/* <Route path="/products/ai-chatbot" element={<AiChatbot />} /> */}
-          {/* <Route path="/products/rfid-inventory" element={<RfidInventory />} /> */}
-          {/* <Route path="/products/custom-apps" element={<CustomApps />} /> */}
-          {/* <Route path="/products/bling-reward" element={<BlingReward />} /> */}
+          <Route
+            path="/products/dealer-order-management"
+            element={<DealerOrderManagement />}
+          />
+          <Route path="/products/rfid-inventory" element={<RfidInventory />} />
+          <Route path="/products/custom-apps" element={<CustomApps />} />
+          <Route path="/products/ai-chatbot" element={<AiChatbot />} />
+          <Route path="/products/bling-reward" element={<BlingReward />} />
 
           {/* Other main pages */}
           <Route path="/industries" element={<Industries />} />
