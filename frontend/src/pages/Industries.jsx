@@ -1,8 +1,9 @@
+// src/pages/Industries.jsx
 import { motion } from "framer-motion";
 import { useEffect } from "react";
-import IndustryCard from "../components/IndustryCard";
-import CTASection from "../components/CTASection";
+import * as LucideIcons from "lucide-react";
 import { industries } from "../data/industries";
+import CTASection from "../components/CTASection";
 
 export default function Industries() {
   useEffect(() => {
@@ -13,219 +14,102 @@ export default function Industries() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
+      transition: { staggerChildren: 0.12, delayChildren: 0.2 },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6 },
+      transition: { duration: 0.7, ease: "easeOut" },
     },
   };
 
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-br from-blue-50 to-indigo-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.h1
-            className="text-5xl sm:text-6xl font-bold text-gray-900 mb-6"
-            initial={{ opacity: 0, y: 20 }}
+      <section className="relative py-24 md:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50">
+        <div className="max-w-6xl mx-auto text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.9 }}
           >
-            Industries We Serve
-          </motion.h1>
-          <motion.p
-            className="text-2xl text-gray-600 mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            Trusted across diverse sectors for brand protection and product
-            verification
-          </motion.p>
+            <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white/70 backdrop-blur-sm rounded-full text-indigo-700 font-medium border border-indigo-100 shadow-sm">
+              <LucideIcons.Building2 className="w-5 h-5" />
+              Industry Solutions
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6">
+              Industries We Serve
+            </h1>
+
+            <p className="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed mb-10">
+              Delivering specialized QR-based traceability, anti-counterfeiting,
+              and customer engagement solutions tailored to high-value sectors.
+            </p>
+          </motion.div>
         </div>
       </section>
 
       {/* Industries Grid */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
+      <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {industries.map((industry) => (
-              <motion.div key={industry.id} variants={itemVariants}>
-                <IndustryCard {...industry} />
-              </motion.div>
-            ))}
+            {industries.map((industry) => {
+              const Icon = LucideIcons[industry.icon] || LucideIcons.Building2;
+
+              return (
+                <motion.div
+                  key={industry.id}
+                  variants={itemVariants}
+                  className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:border-indigo-200 transition-all duration-300 flex flex-col"
+                >
+                  <div className="p-8 flex flex-col items-center text-center grow">
+                    <div className="w-20 h-20 rounded-xl bg-linear-to-br from-indigo-50 to-blue-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                      <Icon
+                        className="w-10 h-10 text-indigo-600"
+                        strokeWidth={1.5}
+                      />
+                    </div>
+
+                    <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-indigo-700 transition-colors">
+                      {industry.title}
+                    </h3>
+
+                    <p className="text-gray-600 leading-relaxed grow">
+                      {industry.description}
+                    </p>
+                  </div>
+
+                  <div className="px-8 py-5 bg-linear-to-r from-indigo-50 to-blue-50 border-t border-gray-100 text-center">
+                    <span className="text-indigo-700 font-medium group-hover:text-indigo-800 transition-colors">
+                      Tailored Protection & Engagement →
+                    </span>
+                  </div>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </div>
       </section>
 
-      {/* Industry Challenges */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <motion.h2
-            className="text-4xl font-bold text-gray-900 mb-12 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Industry-Specific Challenges
-          </motion.h2>
-
-          <motion.div
-            className="bg-white rounded-xl p-8 shadow-lg"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                  <span>💊</span> Pharma
-                </h3>
-                <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-blue-600 font-bold">•</span>
-                    <span>Preventing counterfeit medicines</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-blue-600 font-bold">•</span>
-                    <span>Ensuring medication safety</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-blue-600 font-bold">•</span>
-                    <span>Regulatory compliance</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                  <span>👜</span> Luxury
-                </h3>
-                <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-indigo-600 font-bold">•</span>
-                    <span>Protecting brand prestige</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-indigo-600 font-bold">•</span>
-                    <span>Fighting counterfeit goods</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-indigo-600 font-bold">•</span>
-                    <span>Authentic customer experience</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                  <span>🚗</span> Automotive
-                </h3>
-                <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-blue-600 font-bold">•</span>
-                    <span>OEM parts authentication</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-blue-600 font-bold">•</span>
-                    <span>Supply chain integrity</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-blue-600 font-bold">•</span>
-                    <span>Warranty protection</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
-                  <span>🌾</span> Agriculture
-                </h3>
-                <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-indigo-600 font-bold">•</span>
-                    <span>Seed and fertilizer authentication</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-indigo-600 font-bold">•</span>
-                    <span>Crop quality assurance</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-indigo-600 font-bold">•</span>
-                    <span>Farmer protection</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Success Metrics */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <motion.h2
-            className="text-4xl font-bold text-gray-900 mb-12 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Proven Results
-          </motion.h2>
-
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-4 gap-6"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {[
-              { metric: "500+", label: "Brands Protected" },
-              { metric: "50M+", label: "Verifications" },
-              { metric: "30+", label: "Countries" },
-              { metric: "99.9%", label: "Uptime" },
-            ].map((item, idx) => (
-              <motion.div
-                key={idx}
-                className="bg-linear-to-br from-blue-50 to-indigo-50 rounded-xl p-8 text-center border border-blue-200"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div className="text-4xl font-bold text-blue-600 mb-2">
-                  {item.metric}
-                </div>
-                <p className="text-gray-700 font-semibold">{item.label}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
+      {/* Final CTA */}
       <CTASection
-        headline="Protect Your Industry"
-        subtext="Learn how BlingTech can address your industry-specific brand protection challenges"
-        primaryCta="Get a Free Consultation"
+        headline="Ready to Protect & Engage Your Industry?"
+        subtext="Whether you're in FMCG, pharma, retail, beverages, electronics, beauty, or logistics — we have specialized solutions built for your sector."
+        primaryCta="Get Industry-Specific Demo"
+        secondaryCta="Contact Us"
         primaryLink="/contact"
+        secondaryLink="/contact"
       />
     </div>
   );
