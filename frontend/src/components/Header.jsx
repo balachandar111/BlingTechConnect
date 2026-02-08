@@ -167,6 +167,53 @@ export default function Header() {
             </div>
           </div>
 
+          {/* Services Dropdown */}
+          <div className="relative group">
+            <button className="flex items-center gap-1.5 font-medium text-gray-700 hover:text-indigo-600 transition">
+              Services
+              <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
+            </button>
+            <div className="absolute left-0 top-full mt-3 w-64 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform scale-95 group-hover:scale-100 origin-top">
+              <div className="py-2">
+                <Link
+                  to="/services/brand-development"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <ShieldCheck className="w-5 h-5 text-indigo-600" />
+                  Brand Development
+                </Link>
+                <Link
+                  to="/services/tech-gap-analysis"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <PackageCheck className="w-5 h-5 text-indigo-600" />
+                  Technology Gap Analysis
+                </Link>
+                <Link
+                  to="/services/erp-integration"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <HeartHandshake className="w-5 h-5 text-indigo-600" />
+                  SAP / ERP
+                </Link>
+                <Link
+                  to="/services/cloud-services"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <BarChart3 className="w-5 h-5 text-indigo-600" />
+                  Cloud Services
+                </Link>
+                <Link
+                  to="/services/ams"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <BarChart3 className="w-5 h-5 text-indigo-600" />
+                  AMS
+                </Link>
+              </div>
+            </div>
+          </div>
+
           {/* Industries Dropdown */}
           <div className="relative group">
             <button className="flex items-center gap-1.5 font-medium text-gray-700 hover:text-indigo-600 transition">
@@ -233,7 +280,6 @@ export default function Header() {
           </Link>
         </div>
 
-        {/* Desktop CTA */}
         {/* Desktop CTA */}
         <MotionLink
           to="/contact"
@@ -347,6 +393,43 @@ export default function Header() {
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         AI Chatbot
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Mobile Services – NEW */}
+                  <div className="py-3">
+                    <p className="font-semibold text-gray-900 mb-2">Services</p>
+                    <div className="pl-4 space-y-3 text-gray-700">
+                      <Link
+                        to="/services/brand-development"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Brand Development
+                      </Link>
+                      <Link
+                        to="/services/tech-gap-analysis"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Technology Gap Analysis
+                      </Link>
+                      <Link
+                        to="/services/erp-integration"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        SAP / ERP
+                      </Link>
+                      <Link
+                        to="/services/cloud-services"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        Cloud Services
+                      </Link>
+                      <Link
+                        to="/services/ams"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        AMS
                       </Link>
                     </div>
                   </div>
