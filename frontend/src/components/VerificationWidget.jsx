@@ -1,114 +1,186 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  Smartphone,
+  MessageSquare,
+  Globe,
+  MessageCircle,
+  QrCode,
+  CheckCircle2,
+  Camera,
+  ShieldCheck,
+} from "lucide-react";
 
 export default function VerificationWidget() {
-  const [activeTab, setActiveTab] = useState("app");
+  const [activeTab, setActiveTab] = useState("web"); // default to Web (easiest)
   const [code, setCode] = useState("");
+  const [status, setStatus] = useState(null); // 'success' | 'error' | null
 
   const tabs = [
-    { id: "app", label: "App", icon: "📱" },
-    { id: "whatsapp", label: "WhatsApp", icon: "💬" },
-    { id: "web", label: "Web", icon: "🌐" },
-    { id: "sms", label: "SMS", icon: "📞" },
+    { id: "web", label: "Web", icon: Globe },
+    { id: "whatsapp", label: "WhatsApp", icon: MessageSquare },
+    { id: "sms", label: "SMS", icon: MessageCircle },
+    { id: "camera", label: "Scan", icon: Camera }, // renamed for clarity
   ];
 
   const handleVerify = () => {
-    if (code.trim()) {
-      alert(`Verifying code: ${code}`);
-      setCode("");
+    if (!code.trim()) {
+      setStatus("error");
+      return;
     }
+
+    // Simulate verification (replace with real API call later)
+    setTimeout(() => {
+      if (code.toUpperCase() === "TEST123") {
+        // demo success code
+        setStatus("success");
+      } else {
+        setStatus("error");
+      }
+      setCode("");
+    }, 800);
   };
+
+  const activeTabData = tabs.find((t) => t.id === activeTab);
 
   return (
     <motion.div
-      className="bg-white rounded-xl shadow-2xl p-8 max-w-lg mx-auto"
-      initial={{ opacity: 0, y: 20 }}
+      className="bg-white rounded-2xl shadow-2xl p-6 md:p-10 max-w-lg mx-auto border border-gray-100"
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.7 }}
     >
-      <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">
-        Verify Product
-      </h2>
-
-      {/* Tab Navigation */}
-      <div className="flex gap-2 mb-6 bg-gray-100 p-1 rounded-lg">
-        {tabs.map((tab) => (
-          <motion.button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 px-4 py-2 rounded-md font-semibold transition ${
-              activeTab === tab.id
-                ? "bg-white text-blue-600 shadow-md"
-                : "text-gray-600 hover:text-gray-900"
-            }`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <span className="mr-2">{tab.icon}</span>
-            {tab.label}
-          </motion.button>
-        ))}
+      <div className="text-center mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+          Instant Product Verification
+        </h2>
+        <p className="text-gray-600">
+          Scan QR or enter code to verify authenticity in seconds — no app
+          needed.
+        </p>
       </div>
 
-      {/* Tab Content */}
+      {/* Tabs */}
+      <div className="flex bg-gray-100 rounded-xl p-1.5 mb-8">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <motion.button
+              key={tab.id}
+              onClick={() => {
+                setActiveTab(tab.id);
+                setStatus(null);
+              }}
+              className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-all ${
+                activeTab === tab.id
+                  ? "bg-white shadow-md text-indigo-700"
+                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+              }`}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <Icon className="w-5 h-5" />
+              <span className="hidden sm:inline">{tab.label}</span>
+            </motion.button>
+          );
+        })}
+      </div>
+
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.3 }}
-          className="space-y-4"
+          exit={{ opacity: 0, y: -15 }}
+          transition={{ duration: 0.4 }}
+          className="space-y-6"
         >
-          {/* Input Field */}
+          {/* Status Feedback */}
+          <AnimatePresence>
+            {status && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className={`p-4 rounded-xl text-center font-medium flex items-center justify-center gap-3 ${
+                  status === "success"
+                    ? "bg-green-50 text-green-800 border border-green-200"
+                    : "bg-red-50 text-red-800 border border-red-200"
+                }`}
+              >
+                {status === "success" ? (
+                  <CheckCircle2 className="w-6 h-6" />
+                ) : (
+                  <ShieldCheck className="w-6 h-6" />
+                )}
+                {status === "success"
+                  ? "Product Authenticated! Genuine & Secure."
+                  : "Invalid code. Please try again or scan QR."}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Code Input */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Enter LV Code
+              Enter Verification Code
             </label>
             <input
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="e.g., LV123456"
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-blue-600 focus:outline-none transition"
+              placeholder="e.g. ABC123XYZ"
+              maxLength={12}
+              className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-lg font-mono"
             />
+            <p className="mt-2 text-xs text-gray-500">
+              Found on product packaging or invoice
+            </p>
           </div>
 
           {/* OR Divider */}
-          <div className="flex items-center gap-4">
-            <div className="flex-1 border-t border-gray-200"></div>
-            <span className="text-gray-500 font-semibold">OR</span>
-            <div className="flex-1 border-t border-gray-200"></div>
+          <div className="flex items-center gap-4 my-6">
+            <div className="flex-1 h-px bg-gray-200"></div>
+            <span className="text-gray-500 font-medium text-sm px-4">OR</span>
+            <div className="flex-1 h-px bg-gray-200"></div>
           </div>
 
-          {/* QR Scan Placeholder */}
-          <div className="flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
-            <div>
-              <div className="text-4xl mb-2">📷</div>
-              <p className="text-gray-600 font-semibold">Scan QR Code</p>
-              <p className="text-sm text-gray-500">
-                Using your {tabs.find((t) => t.id === activeTab)?.label}
-              </p>
+          {/* QR Scan Area */}
+          <motion.div
+            className="bg-linear-to-br from-gray-50 to-indigo-50/30 border-2 border-dashed border-indigo-300 rounded-xl p-10 text-center cursor-pointer hover:border-indigo-500 transition-colors group"
+            whileHover={{ scale: 1.02 }}
+          >
+            <div className="mx-auto w-20 h-20 rounded-full bg-white shadow-md flex items-center justify-center mb-4 group-hover:bg-indigo-50 transition-colors">
+              <QrCode className="w-10 h-10 text-indigo-600" strokeWidth={1.8} />
             </div>
-          </div>
+            <p className="font-semibold text-gray-800 mb-1">Scan QR Code</p>
+            <p className="text-sm text-gray-600">
+              Using your {activeTabData?.label.toLowerCase() || "device"}
+            </p>
+          </motion.div>
 
           {/* Verify Button */}
           <motion.button
             onClick={handleVerify}
-            className="w-full py-3 bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-semibold hover:shadow-lg transition"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            disabled={!code.trim() && !status}
+            className={`w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg transition-all flex items-center justify-center gap-3 ${
+              code.trim()
+                ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white hover:from-indigo-700 hover:to-blue-700 hover:shadow-xl"
+                : "bg-gray-300 text-gray-500 cursor-not-allowed"
+            }`}
+            whileHover={code.trim() ? { scale: 1.03 } : {}}
+            whileTap={code.trim() ? { scale: 0.98 } : {}}
           >
-            Verify
+            <ShieldCheck className="w-6 h-6" />
+            Verify Authenticity
           </motion.button>
         </motion.div>
       </AnimatePresence>
 
-      {/* Info Text */}
-      <p className="text-center text-sm text-gray-500 mt-6">
-        Verify product authenticity in seconds. Your verification is secure and
-        confidential.
+      <p className="text-center text-sm text-gray-500 mt-8">
+        Secure & confidential • Builds instant customer trust • Powered by
+        encrypted QR technology
       </p>
     </motion.div>
   );

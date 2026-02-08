@@ -1,38 +1,52 @@
+// /data/industries.js
 export const industries = [
   {
     id: 1,
-    name: "Pharma & Nutraceuticals",
-    icon: "💊",
-    description: "Ensure medicine authenticity and prevent counterfeiting",
+    title: "FMCG & Food Brands",
+    icon: "Coffee",
+    description:
+      "Boost repeat purchases with QR-triggered cashback, restock nudges, and loyalty rewards while ensuring product authenticity.",
   },
   {
     id: 2,
-    name: "Automobile Parts",
-    icon: "🚗",
-    description: "Verify genuine OEM and aftermarket parts",
+    title: "Beverages & Liquor",
+    icon: "Wine",
+    description:
+      "Verify premium authenticity, combat counterfeits, and drive loyalty through gamified rewards and engagement campaigns.",
   },
   {
     id: 3,
-    name: "Agriculture",
-    icon: "🌾",
-    description: "Track seed and fertilizer authenticity",
+    title: "Consumer Electronics & Appliances",
+    icon: "Smartphone",
+    description:
+      "Authenticate components, prevent gray market diversion, and engage customers with warranty registration and loyalty incentives via QR.",
   },
   {
     id: 4,
-    name: "Fashion & Luxury",
-    icon: "👜",
-    description: "Combat counterfeit luxury goods",
+    title: "Beauty & Personal Care",
+    icon: "Brush",
+    description:
+      "Build trust with instant authenticity checks and personalized rewards to increase repeat buys and brand affinity.",
   },
   {
     id: 5,
-    name: "Electronics",
-    icon: "📱",
-    description: "Authenticate components and prevent gray market",
+    title: "Pharmaceutics & Healthcare",
+    icon: "Pill",
+    description:
+      "Ensure medicine authenticity, meet regulatory compliance, and protect patients with secure QR verification and traceability.",
   },
   {
     id: 6,
-    name: "Wines & Spirits",
-    icon: "🍷",
-    description: "Verify premium beverage authenticity",
+    title: "Retail & Distribution Networks",
+    icon: "Store",
+    description:
+      "Gain real-time sell-through insights, distributor performance data, and channel analytics through scan-based intelligence.",
+  },
+  {
+    id: 7,
+    title: "3PL & Logistics Partners",
+    icon: "Truck",
+    description:
+      "Enable seamless track & trace, diversion alerts, and integration with ERP/logistics systems for efficient supply chain visibility.",
   },
 ];

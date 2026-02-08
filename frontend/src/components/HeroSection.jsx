@@ -1,91 +1,101 @@
 import { motion } from "framer-motion";
+import { ArrowRight, QrCode, ShieldCheck, UsersRound } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-linear-to-br from-blue-50 via-white to-indigo-50">
-      {/* Animated Background Elements */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-      <div className="absolute top-40 right-10 w-72 h-72 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-linear-to-br from-blue-50 via-indigo-50/50 to-purple-50/30">
+      {/* Background blobs */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute top-1/3 right-10 w-80 h-80 bg-purple-300/20 rounded-full blur-3xl animate-pulse delay-1000" />
+      <div className="absolute bottom-10 left-1/4 w-64 h-64 bg-green-300/15 rounded-full blur-3xl animate-pulse delay-2000" />
+
+      {/* QR texture overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        aria-hidden
+      >
+        <div className="w-full h-full bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><rect width=%2220%22 height=%2220%22 fill=%22%23000%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23000%22/></svg>')] bg-repeat" />
+      </div>
 
       <motion.div
-        className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto"
+        className="relative z-10 text-center px-6 sm:px-10 max-w-5xl mx-auto"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
-        {/* Main Headline */}
+        {/* Headline */}
         <motion.h1
-          className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-8"
+          initial={{ y: 40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <span className="bg-linear-to-r from-blue-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
-            Secure.
-          </span>
-          <br />
-          <span className="bg-linear-to-r from-indigo-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
-            Connected.
-          </span>
-          <br />
-          <span className="bg-linear-to-r from-blue-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
-            Traceable.
+          Revolutionize Your Brand’s <br className="hidden sm:block" />
+          <span className="bg-linear-to-r from-indigo-600 via-blue-600 to-purple-600 bg-clip-text text-transparent">
+            Product Trust,
+          </span>{" "}
+          <span className="bg-linear-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+            Traceability
+          </span>{" "}
+          &{" "}
+          <span className="bg-linear-to-r from-purple-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
+            Engagement
           </span>
         </motion.h1>
 
-        {/* Subtext */}
+        {/* Subtitle */}
         <motion.p
-          className="text-xl sm:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-lg sm:text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-12"
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
         >
-          Enabling smarter products for a safer future
+          Secure your supply chain, engage customers, and build loyalty with a
+          next-gen QR product intelligence and rewards platform.
         </motion.p>
 
-        {/* CTA Buttons */}
+        {/* CTAs */}
         <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col sm:flex-row gap-5 justify-center items-center"
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          <motion.a
-            href="#features"
-            className="px-8 py-4 bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-semibold text-lg hover:shadow-2xl transition"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <a
+            href="/contact?type=demo"
+            className="group inline-flex items-center gap-3 px-10 py-5 bg-linear-to-r from-indigo-600 to-blue-600 text-white font-semibold text-lg rounded-xl shadow-lg hover:shadow-2xl transition"
           >
-            Get Started
-          </motion.a>
-          <motion.a
-            href="/contact"
-            className="px-8 py-4 border-2 border-blue-600 text-blue-600 rounded-lg font-semibold text-lg hover:bg-blue-50 transition"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            Get a Demo
+            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+          </a>
+
+          <a
+            href="/contact?type=consultation"
+            className="inline-flex items-center gap-3 px-10 py-5 border-2 border-indigo-600 text-indigo-700 font-semibold text-lg rounded-xl hover:bg-indigo-50 transition"
           >
-            Request Demo
-          </motion.a>
+            Free Consultation
+            <ArrowRight className="w-5 h-5" />
+          </a>
         </motion.div>
 
-        {/* Trust Indicators */}
+        {/* Trust signals */}
         <motion.div
-          className="mt-12 pt-8 border-t border-gray-200"
+          className="mt-16 flex flex-wrap justify-center gap-10 text-gray-700"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ delay: 0.5 }}
         >
-          <p className="text-gray-500 text-sm mb-6">
-            Trusted by industry leaders
-          </p>
-          <div className="flex flex-wrap justify-center gap-8 items-center">
-            <div className="text-gray-400 font-semibold">500+ Brands</div>
-            <div className="w-1 h-6 bg-gray-300"></div>
-            <div className="text-gray-400 font-semibold">
-              50M+ Verifications
-            </div>
-            <div className="w-1 h-6 bg-gray-300"></div>
-            <div className="text-gray-400 font-semibold">30+ Countries</div>
+          <div className="flex items-center gap-3">
+            <ShieldCheck className="w-6 h-6 text-green-600" />
+            Counterfeit Protection
+          </div>
+          <div className="flex items-center gap-3">
+            <QrCode className="w-6 h-6 text-indigo-600" />
+            QR Traceability
+          </div>
+          <div className="flex items-center gap-3">
+            <UsersRound className="w-6 h-6 text-purple-600" />
+            Customer Loyalty
           </div>
         </motion.div>
       </motion.div>
