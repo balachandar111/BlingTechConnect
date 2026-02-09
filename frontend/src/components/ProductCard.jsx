@@ -1,18 +1,22 @@
 import { motion } from "framer-motion";
 import * as LucideIcons from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function ProductCard({
   title,
   subtitle,
   description,
-  icon, // string e.g. "ShoppingCart", "Bot"
-  keyCapabilities = [], // array from products.js
-  bestFor = [], // optional array
-  businessImpact, // string
+  icon,
+  keyCapabilities = [],
+  bestFor = [],
+  businessImpact,
   cta = "Learn More",
+  path,
 }) {
   // Dynamic Lucide icon with fallback
   const IconComponent = LucideIcons[icon] || LucideIcons.Package;
+
+  const navigate = useNavigate();
 
   return (
     <motion.div
@@ -83,13 +87,16 @@ export default function ProductCard({
       )} */}
 
       {/* CTA */}
+
       <motion.button
-        className="mt-auto w-full px-6 py-3 bg-linear-to-r from-indigo-600 to-blue-600 text-white rounded-xl font-semibold shadow-md hover:shadow-lg hover:from-indigo-700 hover:to-blue-700 transition-all duration-300 flex items-center justify-center gap-2 group/btn"
+        type="button"
+        onClick={() => navigate(path)}
+        className="w-full px-6 py-3 bg-linear-to-r from-indigo-600 to-blue-600 text-white rounded-xl font-semibold shadow-md hover:shadow-lg flex items-center justify-center gap-2"
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
       >
         {cta}
-        <LucideIcons.ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+        <LucideIcons.ArrowRight className="w-5 h-5" />
       </motion.button>
     </motion.div>
   );
