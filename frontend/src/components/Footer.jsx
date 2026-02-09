@@ -15,9 +15,11 @@ import {
   ShoppingCart,
   Bot,
   Warehouse,
-  Wrench, // New icon for Services (you can change if preferred)
+  Wrench,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+
+import logoLight from "../../public/assets/logo_light.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -35,10 +37,16 @@ export default function Footer() {
           {/* Brand & Tagline + Socials */}
           <div className="space-y-6 md:col-span-1">
             <Link to="/" className="flex items-center gap-2 group">
-              <Sparkles className="w-8 h-8 text-indigo-400 group-hover:text-indigo-300 transition-colors duration-300" />
+              {/* <Sparkles className="w-8 h-8 text-indigo-400 group-hover:text-indigo-300 transition-colors duration-300" />
               <span className="text-2xl font-bold bg-linear-to-r from-indigo-400 to-blue-400 bg-clip-text text-transparent">
                 BlingTech
-              </span>
+              </span> */}
+              <img
+                src={logoLight}
+                alt="Bling Tech Connect"
+                width={100}
+                height={40}
+              />
             </Link>
 
             <p className="text-gray-400 leading-relaxed max-w-xs">
@@ -269,7 +277,10 @@ export default function Footer() {
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-indigo-400 mt-1 shrink-0" />
-                <span>New Delhi, India</span>
+                <span>
+                  Olympia Teknos Park, 5th Floor, South Phase,SIDCO Industrial
+                  Estate, Guindy, Chennai, Tamil Nadu 600032, India
+                </span>
               </div>
             </div>
           </div>

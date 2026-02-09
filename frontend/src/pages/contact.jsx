@@ -65,8 +65,9 @@ export default function Contact() {
     {
       icon: MapPin,
       title: "Visit Us",
-      value: "Tech Hub, New Delhi, India",
-      link: "#", // or Google Maps link
+      value:
+        "Olympia Teknos Park, 5th Floor, South Phase,SIDCO Industrial Estate, Guindy, Chennai, Tamil Nadu 600032, India",
+      link: "https://maps.app.goo.gl/kcthqkuYRnEq5p3G6",
     },
   ];
 
@@ -285,6 +286,41 @@ export default function Contact() {
               )}
             </AnimatePresence>
           </motion.form>
+        </div>
+      </section>
+
+      {/* Google Map Section */}
+      <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <motion.h2
+            className="text-4xl md:text-5xl font-bold text-gray-900 mb-10 text-center"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            Find Us on the Map
+          </motion.h2>
+
+          <motion.div
+            className="w-full h-105 rounded-2xl overflow-hidden shadow-xl border border-gray-100"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <iframe
+              title="BlingTech Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.3418168188464!2d80.19865611116018!3d13.0138914872524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52674d5de002f7%3A0xc0c395e505b1e64a!2sThinkbig%20Software%20Solutions%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1759232023598!5m2!1sen!2sin"
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </motion.div>
+
+          <p className="text-center text-gray-600 mt-6">
+            Olympia Teknos Park, 5th Floor, SIDCO Industrial Estate, Guindy,
+            Chennai – 600032
+          </p>
         </div>
       </section>
 

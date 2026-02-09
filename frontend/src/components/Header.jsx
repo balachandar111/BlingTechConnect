@@ -26,6 +26,8 @@ import {
 // import { products } from "../data/products";
 // import { industries } from "../data/industries";
 
+import logoDark from "../../public/assets/logo-dark.png";
+
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -55,10 +57,16 @@ export default function Header() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <Sparkles className="w-8 h-8 text-indigo-600" />
+          {/* <Sparkles className="w-8 h-8 text-indigo-600" />
           <span className="text-2xl font-bold bg-linear-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">
             BlingTech
-          </span>
+          </span> */}
+          <img
+            src={logoDark}
+            alt="Bling Tech Connect"
+            width={100}
+            height={40}
+          />
         </Link>
 
         {/* Desktop Menu */}
