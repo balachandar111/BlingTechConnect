@@ -26,7 +26,7 @@ import {
 // import { products } from "../data/products";
 // import { industries } from "../data/industries";
 
-import logoDark from "../../public/assets/logo-dark.png";
+import logoDark from "/assets/logo-dark.png";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);

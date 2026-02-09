@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import logoLight from "../../public/assets/logo_light.png";
+import logoLight from "/assets/logo_light.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();

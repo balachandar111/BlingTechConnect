@@ -309,12 +309,15 @@ export default function Contact() {
             transition={{ duration: 0.8 }}
           >
             <iframe
-              title="BlingTech Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.3418168188464!2d80.19865611116018!3d13.0138914872524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52674d5de002f7%3A0xc0c395e505b1e64a!2sThinkbig%20Software%20Solutions%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1759232023598!5m2!1sen!2sin"
-              className="w-full h-full border-0"
+              title="Bling Tech Connect"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.3421037813346!2d80.19856301116018!3d13.013873187252424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526767a5965e53%3A0xf30421f1aa14eed6!2sBling%20Tech%20Connect%20OPC%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1770613076696!5m2!1sen!2sin"
+              width="600"
+              height="450"
+              style="border:0;"
+              allowfullscreen=""
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
           </motion.div>
 
           <p className="text-center text-gray-600 mt-6">

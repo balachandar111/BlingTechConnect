@@ -8,27 +8,29 @@ import {
 import MainLayout from "../layouts/MainLayout";
 
 // Pages
-import Home from "../pages/home";
-import AntiCounterfeiting from "../pages/solutions/AntiCounterfeiting";
-import TrackTrace from "../pages/solutions/TrackTrace";
-import CustomerEngagement from "../pages/solutions/CustomerEngagement";
-import Products from "../pages/Products";
-import Industries from "../pages/Industries";
-import Contact from "../pages/Contact";
+import Home from "../pages/Home.jsx";
+import Contact from "../pages/Contact.jsx";
+import Industries from "../pages/Industries.jsx";
+import Products from "../pages/Products.jsx";
+import NotFound from "../pages/NotFound.jsx";
 
-import NotFound from "../pages/NotFound"; // ← create a simple 404 page if missing
-import RetailIntelligence from "../pages/solutions/RetailIntelligence";
-import DealerOrderManagement from "../pages/products/DealerOrderManagement";
-import AiChatbot from "../pages/products/AiChatbot";
-import RfidInventory from "../pages/products/RfidInventory";
-import CustomApps from "../pages/products/CustomApps";
-import BlingReward from "../pages/products/BlingReward";
-import BrandDevelopment from "../pages/services/BrandDevelopment";
-import TechGapAnalysis from "../pages/services/TechGapAnalysis";
-import BusinessStrategy from "../pages/services/BusinessStrategy";
-import ErpIntegration from "../pages/services/ErpIntegration";
-import CloudServices from "../pages/services/CloudServices";
-import Ams from "../pages/services/Ams";
+import AntiCounterfeiting from "../pages/solutions/AntiCounterfeiting.jsx";
+import TrackTrace from "../pages/solutions/TrackTrace.jsx";
+import CustomerEngagement from "../pages/solutions/CustomerEngagement.jsx";
+import RetailIntelligence from "../pages/solutions/RetailIntelligence.jsx";
+
+import DealerOrderManagement from "../pages/products/DealerOrderManagement.jsx";
+import AiChatbot from "../pages/products/AiChatbot.jsx";
+import RfidInventory from "../pages/products/RfidInventory.jsx";
+import CustomApps from "../pages/products/CustomApps.jsx";
+import BlingReward from "../pages/products/BlingReward.jsx";
+
+import BrandDevelopment from "../pages/services/BrandDevelopment.jsx";
+import TechGapAnalysis from "../pages/services/TechGapAnalysis.jsx";
+import BusinessStrategy from "../pages/services/BusinessStrategy.jsx";
+import ErpIntegration from "../pages/services/ErpIntegration.jsx";
+import CloudServices from "../pages/services/CloudServices.jsx";
+import Ams from "../pages/services/Ams.jsx";
 
 export default function AppRoutes() {
   return (

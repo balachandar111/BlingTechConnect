@@ -8,7 +8,7 @@ export default function Products() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
+  //dummy
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
