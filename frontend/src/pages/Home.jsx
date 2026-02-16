@@ -9,6 +9,9 @@ import VerificationWidget from "../components/VerificationWidget";
 import { solutions } from "../data/solutions";
 import { products } from "../data/products";
 import { industries } from "../data/industries";
+import HeroCarousel from "../components/HeroCarousel";
+import HeroRevolutionSection from "../components/HeroRevolutionSection";
+import AboutUsSection from "../components/AboutUsSection";
 
 const features = [
   {
@@ -110,11 +113,14 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero – Updated via HeroSection (refine when you share code) */}
-      <HeroSection />
+      {/* <HeroSection /> */}
 
-      {/* New: About Us Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-gray-50 to-white">
+      <HeroCarousel />
+
+      <HeroRevolutionSection />
+
+      {/* About Us Section */}
+      {/* <section className="py-16 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-gray-50 to-white">
         <div className="max-w-5xl mx-auto text-center">
           <motion.h2
             className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6"
@@ -145,7 +151,9 @@ export default function Home() {
             </span>
           </motion.p>
         </div>
-      </section>
+      </section> */}
+
+      <AboutUsSection />
 
       {/* Solutions – Updated headline */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
@@ -183,7 +191,7 @@ export default function Home() {
       </section>
 
       {/* Verification Widget – Keep as trust builder */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
+      {/* <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
         <div className="max-w-5xl mx-auto">
           <motion.div
             className="text-center mb-12"
@@ -201,9 +209,9 @@ export default function Home() {
           </motion.div>
           <VerificationWidget />
         </div>
-      </section>
+      </section> */}
 
-      {/* New: Features That Set Us Apart */}
+      {/* Features That Set Us Apart */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -275,7 +283,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* New: How It Works */}
+      {/* How It Works */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-r from-blue-50 to-indigo-50">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -352,7 +360,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* New: Why Choose Us */}
+      {/* Why Choose Us */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <motion.div
@@ -386,7 +394,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* New: Case Studies */}
+      {/* Case Studies */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <motion.div
