@@ -7,14 +7,8 @@ import {
   Phone,
   MapPin,
   ChevronRight,
-  Sparkles,
   ShieldCheck,
-  PackageCheck,
-  HeartHandshake,
-  BarChart3,
   ShoppingCart,
-  Bot,
-  Warehouse,
   Wrench,
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -160,7 +154,16 @@ export default function Footer() {
                   className="flex items-center gap-2 hover:text-indigo-400 transition group"
                 >
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  RFID Inventory
+                  RFID Inventory management
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/products/custom-apps"
+                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
+                >
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  Custom Application Development
                 </Link>
               </li>
             </ul>

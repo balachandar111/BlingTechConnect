@@ -20,21 +20,30 @@ import {
   Brush,
   Pill,
   Sparkles,
+  BookOpen,
+  Megaphone,
+  Building2,
+  Leaf,
+  Car,
+  Dumbbell,
+  Shirt,
 } from "lucide-react";
-
-// import { solutions } from "../data/solutions";
-// import { products } from "../data/products";
-// import { industries } from "../data/industries";
 
 import logoDark from "/assets/logo-dark.png";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Mobile accordion states
+  const [openSection, setOpenSection] = useState(null);
+
   const location = useLocation();
 
-  const MotionLink = motion(Link);
+  const toggleSection = (section) => {
+    setOpenSection(openSection === section ? null : section);
+  };
 
+  const MotionLink = motion(Link);
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
@@ -57,10 +66,6 @@ export default function Header() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          {/* <Sparkles className="w-8 h-8 text-indigo-600" />
-          <span className="text-2xl font-bold bg-linear-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">
-            BlingTech
-          </span> */}
           <img
             src={logoDark}
             alt="Bling Tech Connect"
@@ -155,14 +160,14 @@ export default function Header() {
                   className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
                 >
                   <Warehouse className="w-5 h-5 text-indigo-600" />
-                  RFID Inventory
+                  RFID Inventory Management
                 </Link>
                 <Link
                   to="/products/custom-apps"
                   className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
                 >
                   <AppWindow className="w-5 h-5 text-indigo-600" />
-                  Custom Apps
+                  Custom Application Development
                 </Link>
                 <Link
                   to="/products/bling-reward"
@@ -202,7 +207,7 @@ export default function Header() {
                   className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
                 >
                   <HeartHandshake className="w-5 h-5 text-indigo-600" />
-                  SAP / ERP
+                  SAP / ERP Integration
                 </Link>
                 <Link
                   to="/services/cloud-services"
@@ -222,14 +227,14 @@ export default function Header() {
             </div>
           </div>
 
-          {/* Industries Dropdown */}
+          {/* Industries Dropdown  */}
           <div className="relative group">
             <button className="flex items-center gap-1.5 font-medium text-gray-700 hover:text-indigo-600 transition">
               Industries
               <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
             </button>
-            <div className="absolute left-0 top-full mt-3 w-64 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform scale-95 group-hover:scale-100 origin-top">
-              <div className="py-2">
+            <div className="absolute left-0 top-full mt-3 w-72 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform scale-95 group-hover:scale-100 origin-top">
+              <div className="py-2 max-h-[70vh] overflow-y-auto">
                 <Link
                   to="/industries"
                   className="block px-5 py-3 hover:bg-indigo-50 transition font-medium text-indigo-700 border-b border-gray-100"
@@ -271,7 +276,55 @@ export default function Header() {
                   <Pill className="w-5 h-5 text-indigo-600" />
                   Pharma & Healthcare
                 </Link>
-                {/* Add more as needed */}
+                <Link
+                  to="/industries/education"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <BookOpen className="w-5 h-5 text-indigo-600" />
+                  Education & Ed-tech
+                </Link>
+                <Link
+                  to="/industries/advertising"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <Megaphone className="w-5 h-5 text-indigo-600" />
+                  Advertising
+                </Link>
+                <Link
+                  to="/industries/real-estate"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <Building2 className="w-5 h-5 text-indigo-600" />
+                  Real Estate & Infrastructure
+                </Link>
+                <Link
+                  to="/industries/agro"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <Leaf className="w-5 h-5 text-indigo-600" />
+                  Agro
+                </Link>
+                <Link
+                  to="/industries/automobiles"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <Car className="w-5 h-5 text-indigo-600" />
+                  Automobiles
+                </Link>
+                <Link
+                  to="/industries/sports"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <Dumbbell className="w-5 h-5 text-indigo-600" />
+                  Sports and Fitness
+                </Link>
+                <Link
+                  to="/industries/fashion"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <Shirt className="w-5 h-5 text-indigo-600" />
+                  Fashion and Apparels
+                </Link>
               </div>
             </div>
           </div>
@@ -323,7 +376,7 @@ export default function Header() {
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <motion.div
-              className="absolute right-0 top-0 h-full w-4/5 max-w-sm bg-white shadow-2xl"
+              className="absolute right-0 top-0 h-full w-4/5 max-w-sm bg-white shadow-2xl overflow-y-auto"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -344,128 +397,311 @@ export default function Header() {
                   </button>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <Link
                     to="/"
-                    className="block py-3 text-lg font-medium hover:text-indigo-600 transition"
+                    className="block py-3 px-4 text-lg font-medium hover:bg-indigo-50 rounded-lg transition"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Home
                   </Link>
 
-                  {/* Mobile Solutions */}
-                  <div className="py-3">
-                    <p className="font-semibold text-gray-900 mb-2">
+                  {/* Mobile Solutions Accordion */}
+                  <div>
+                    <button
+                      onClick={() => toggleSection("solutions")}
+                      className="w-full flex justify-between items-center py-3 px-4 text-lg font-semibold hover:bg-indigo-50 rounded-lg transition"
+                    >
                       Solutions
-                    </p>
-                    <div className="pl-4 space-y-3 text-gray-700">
-                      <Link
-                        to="/solutions/anti-counterfeiting"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Anti-Counterfeiting
-                      </Link>
-                      <Link
-                        to="/solutions/track-trace"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Track & Trace
-                      </Link>
-                      <Link
-                        to="/solutions/customer-engagement"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Customer Engagement
-                      </Link>
-                    </div>
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform ${openSection === "solutions" ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    <AnimatePresence>
+                      {openSection === "solutions" && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden pl-6 space-y-3 py-2 text-gray-700"
+                        >
+                          <Link
+                            to="/solutions/anti-counterfeiting"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Anti-Counterfeiting
+                          </Link>
+                          <Link
+                            to="/solutions/track-trace"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Track & Trace
+                          </Link>
+                          <Link
+                            to="/solutions/customer-engagement"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Customer Engagement
+                          </Link>
+                          <Link
+                            to="/solutions/retail-intelligence"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Retail Intelligence
+                          </Link>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
-                  {/* Mobile Products */}
-                  <div className="py-3">
-                    <p className="font-semibold text-gray-900 mb-2">Products</p>
-                    <div className="pl-4 space-y-3 text-gray-700">
-                      <Link
-                        to="/products"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        All Products
-                      </Link>
-                      <Link
-                        to="/products/dealer-order-management"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Dealer Order Management
-                      </Link>
-                      <Link
-                        to="/products/ai-chatbot"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        AI Chatbot
-                      </Link>
-                    </div>
+                  {/* Mobile Products Accordion */}
+                  <div>
+                    <button
+                      onClick={() => toggleSection("products")}
+                      className="w-full flex justify-between items-center py-3 px-4 text-lg font-semibold hover:bg-indigo-50 rounded-lg transition"
+                    >
+                      Products
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform ${openSection === "products" ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    <AnimatePresence>
+                      {openSection === "products" && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden pl-6 space-y-3 py-2 text-gray-700"
+                        >
+                          <Link
+                            to="/products"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="font-medium text-indigo-700"
+                          >
+                            All Products →
+                          </Link>
+                          <Link
+                            to="/products/dealer-order-management"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Dealer Order Management
+                          </Link>
+                          <Link
+                            to="/products/ai-chatbot"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            AI Chatbot
+                          </Link>
+                          <Link
+                            to="/products/rfid-inventory"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            RFID Inventory Management
+                          </Link>
+                          <Link
+                            to="/products/custom-apps"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Custom Application Development
+                          </Link>
+                          <Link
+                            to="/products/bling-reward"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Bling Reward
+                          </Link>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
-                  {/* Mobile Services – NEW */}
-                  <div className="py-3">
-                    <p className="font-semibold text-gray-900 mb-2">Services</p>
-                    <div className="pl-4 space-y-3 text-gray-700">
-                      <Link
-                        to="/services/brand-development"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Brand Development
-                      </Link>
-                      <Link
-                        to="/services/tech-gap-analysis"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Technology Gap Analysis
-                      </Link>
-                      <Link
-                        to="/services/erp-integration"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        SAP / ERP
-                      </Link>
-                      <Link
-                        to="/services/cloud-services"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        Cloud Services
-                      </Link>
-                      <Link
-                        to="/services/ams"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        AMS
-                      </Link>
-                    </div>
+                  {/* Mobile Services Accordion */}
+                  <div>
+                    <button
+                      onClick={() => toggleSection("services")}
+                      className="w-full flex justify-between items-center py-3 px-4 text-lg font-semibold hover:bg-indigo-50 rounded-lg transition"
+                    >
+                      Services
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform ${openSection === "services" ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    <AnimatePresence>
+                      {openSection === "services" && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden pl-6 space-y-3 py-2 text-gray-700"
+                        >
+                          <Link
+                            to="/services/brand-development"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Brand Development
+                          </Link>
+                          <Link
+                            to="/services/tech-gap-analysis"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Technology Gap Analysis
+                          </Link>
+                          <Link
+                            to="/services/erp-integration"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            SAP / ERP Integration
+                          </Link>
+                          <Link
+                            to="/services/cloud-services"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Cloud Services
+                          </Link>
+                          <Link
+                            to="/services/ams"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            AMS
+                          </Link>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
-                  {/* Mobile Industries */}
-                  <div className="py-3">
-                    <p className="font-semibold text-gray-900 mb-2">
+                  {/* Mobile Industries Accordion */}
+                  <div>
+                    <button
+                      onClick={() => toggleSection("industries")}
+                      className="w-full flex justify-between items-center py-3 px-4 text-lg font-semibold hover:bg-indigo-50 rounded-lg transition"
+                    >
                       Industries
-                    </p>
-                    <div className="pl-4 space-y-3 text-gray-700">
-                      <Link
-                        to="/industries"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        All Industries
-                      </Link>
-                      <Link
-                        to="/industries/fmcg"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        FMCG & Food
-                      </Link>
-                    </div>
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform ${openSection === "industries" ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    <AnimatePresence>
+                      {openSection === "industries" && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden pl-6 space-y-3 py-2 text-gray-700 max-h-[50vh] overflow-y-auto"
+                        >
+                          <Link
+                            to="/industries"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="font-medium text-indigo-700"
+                          >
+                            All Industries →
+                          </Link>
+                          <Link
+                            to="/industries/fmcg"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            FMCG & Food
+                          </Link>
+                          <Link
+                            to="/industries/beverages"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Beverages & Liquor
+                          </Link>
+                          <Link
+                            to="/industries/electronics"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Electronics
+                          </Link>
+                          <Link
+                            to="/industries/beauty"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Beauty & Care
+                          </Link>
+                          <Link
+                            to="/industries/pharma"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Pharma & Healthcare
+                          </Link>
+                          <Link
+                            to="/industries/education"
+                            className="block py-1 hover:text-indigo-600"
+                            s
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Education & Ed-tech
+                          </Link>
+                          <Link
+                            to="/industries/advertising"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Advertising
+                          </Link>
+                          <Link
+                            to="/industries/real-estate"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Real Estate & Infrastructure
+                          </Link>
+                          <Link
+                            to="/industries/agro"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Agro
+                          </Link>
+                          <Link
+                            to="/industries/automobiles"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Automobiles
+                          </Link>
+                          <Link
+                            to="/industries/sports"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Sports and Fitness
+                          </Link>
+                          <Link
+                            to="/industries/fashion"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Fashion and Apparels
+                          </Link>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   <Link
                     to="/contact"
-                    className="block py-3 text-lg font-medium hover:text-indigo-600 transition"
+                    className="block py-3 px-4 text-lg font-medium hover:bg-indigo-50 rounded-lg transition"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Contact
@@ -473,7 +709,7 @@ export default function Header() {
 
                   <Link
                     to="/contact"
-                    className="block mt-6 px-6 py-4 bg-linear-to-r from-indigo-600 to-blue-600 text-white rounded-xl font-semibold text-center shadow-md"
+                    className="block mt-8 mx-4 px-6 py-4 bg-linear-to-r from-indigo-600 to-blue-600 text-white rounded-xl font-semibold text-center shadow-md"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Get a Demo

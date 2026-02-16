@@ -31,6 +31,8 @@ import BusinessStrategy from "../pages/services/BusinessStrategy.jsx";
 import ErpIntegration from "../pages/services/ErpIntegration.jsx";
 import CloudServices from "../pages/services/CloudServices.jsx";
 import Ams from "../pages/services/Ams.jsx";
+import TermsAndConditions from "../pages/TermsAndConditions.jsx";
+import PrivacyPolicy from "../pages/PrivacyPolicy.jsx";
 
 export default function AppRoutes() {
   return (
@@ -95,6 +97,9 @@ export default function AppRoutes() {
 
           {/* Optional: About page (add later when you create About.jsx) */}
           {/* <Route path="/about" element={<About />} /> */}
+
+          <Route path="/terms" element={<TermsAndConditions />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
 
           {/* Fallback */}
           <Route path="*" element={<NotFound />} />
