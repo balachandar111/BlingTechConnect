@@ -5,11 +5,8 @@ import {
   Gift,
   QrCode,
   Heart,
-  Sparkles,
   MessageSquare,
   Zap,
-  BarChart3,
-  CheckCircle2,
   ArrowRight,
   ExternalLink,
 } from "lucide-react";

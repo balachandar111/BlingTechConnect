@@ -19,7 +19,6 @@ import {
   Smartphone,
   Brush,
   Pill,
-  Sparkles,
   BookOpen,
   Megaphone,
   Building2,
@@ -330,6 +329,17 @@ export default function Header() {
           </div>
 
           <Link
+            to="/careers"
+            className={`font-medium transition-colors ${
+              isActive("/careers")
+                ? "text-indigo-600"
+                : "text-gray-700 hover:text-indigo-600"
+            }`}
+          >
+            Careers
+          </Link>
+
+          <Link
             to="/contact"
             className={`font-medium transition-colors ${
               isActive("/contact")
@@ -348,7 +358,6 @@ export default function Header() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.97 }}
         >
-          <Sparkles className="w-5 h-5" />
           Get a Demo
         </MotionLink>
 
@@ -647,7 +656,6 @@ export default function Header() {
                           <Link
                             to="/industries/education"
                             className="block py-1 hover:text-indigo-600"
-                            s
                             onClick={() => setIsMobileMenuOpen(false)}
                           >
                             Education & Ed-tech
@@ -698,6 +706,14 @@ export default function Header() {
                       )}
                     </AnimatePresence>
                   </div>
+
+                  <Link
+                    to="/careers"
+                    className="block py-3 px-4 text-lg font-medium hover:bg-indigo-50 rounded-lg transition"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Careers
+                  </Link>
 
                   <Link
                     to="/contact"

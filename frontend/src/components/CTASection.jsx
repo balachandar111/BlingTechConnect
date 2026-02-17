@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarCheck } from "lucide-react";
 
 export default function CTASection({
   headline = "Ready to Revolutionize Your Brand’s Trust, Traceability & Loyalty?",
@@ -57,7 +57,6 @@ export default function CTASection({
             whileHover={{ scale: 1.06, y: -4 }}
             whileTap={{ scale: 0.97 }}
           >
-            <Sparkles className="w-5 h-5 text-indigo-600 group-hover:text-indigo-800 transition-colors" />
             <span>{primaryCta}</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
           </motion.a>

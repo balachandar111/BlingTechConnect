@@ -33,6 +33,7 @@ import CloudServices from "../pages/services/CloudServices.jsx";
 import Ams from "../pages/services/Ams.jsx";
 import TermsAndConditions from "../pages/TermsAndConditions.jsx";
 import PrivacyPolicy from "../pages/PrivacyPolicy.jsx";
+import Careers from "../pages/Careers.jsx";
 
 export default function AppRoutes() {
   return (
@@ -93,6 +94,7 @@ export default function AppRoutes() {
 
           {/* Other main pages */}
           <Route path="/industries" element={<Industries />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="/contact" element={<Contact />} />
 
           {/* Optional: About page (add later when you create About.jsx) */}
