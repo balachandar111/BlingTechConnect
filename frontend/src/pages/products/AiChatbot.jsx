@@ -14,7 +14,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { products } from "../../data/products";
 
-import bannerMobileImg from "../../../public/assets/ai-chatbot-banner-mobile.png";
+import bannerMobileImg from "/assets/ai-chatbot-banner-mobile.png";
 
 const product = products.find((p) => p.path === "/products/ai-chatbot");
 

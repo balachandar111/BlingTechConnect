@@ -15,7 +15,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { products } from "../../data/products";
 
-import bannerImg from "../../../public/assets/rfid-inventory-management-banner-mobile.png";
+import bannerImg from "/assets/rfid-inventory-management-banner-mobile.png";
 
 const product = products.find((p) => p.path === "/products/rfid-inventory");
 

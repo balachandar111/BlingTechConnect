@@ -13,7 +13,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
-import bannerImg from "../../../public/assets/retail-intelligence-banner-mobile.png";
+import bannerImg from "/assets/retail-intelligence-banner-mobile.png";
 
 const solution = solutions.find((s) => s.path === "/solutions/retail-push");
 

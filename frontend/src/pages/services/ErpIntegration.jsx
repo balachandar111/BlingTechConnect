@@ -12,7 +12,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { services } from "../../data/services";
 
-import bannerImg from "../../../public/assets/SAP-ERP-Integration-mobile.png";
+import bannerImg from "/assets/SAP-ERP-Integration-mobile.png";
 
 const service = services.find((s) => s.path === "/services/erp-integration");
 

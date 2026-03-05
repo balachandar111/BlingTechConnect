@@ -12,7 +12,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 const slides = [
   {
     id: 1,
-    image: "../../public/assets/secure-your-products-mobile.png",
+    image: "/assets/secure-your-products-mobile.png",
     title: "Secure Your Products",
     subtitle:
       "Advanced anti-counterfeiting & brand protection powered by intelligent QR & NFC",
@@ -21,7 +21,7 @@ const slides = [
   },
   {
     id: 2,
-    image: "../../public/assets/end-to-end-traceability-banner-mobile.png",
+    image: "/assets/end-to-end-traceability-banner-mobile.png",
     title: "End-to-End Traceability",
     subtitle:
       "Track every step — from factory floor to customer’s hand with full visibility",
@@ -30,7 +30,7 @@ const slides = [
   },
   {
     id: 3,
-    image: "../../public/assets/engage-and-reward-customers-banner-mobile.png",
+    image: "/assets/engage-and-reward-customers-banner-mobile.png",
     title: "Engage & Reward Customers",
     subtitle:
       "Turn scans into loyalty — personalized rewards, gamification & insights",

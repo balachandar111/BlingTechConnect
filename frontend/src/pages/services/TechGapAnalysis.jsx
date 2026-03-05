@@ -11,7 +11,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { services } from "../../data/services";
 
-import bannerImg from "../../../public/assets/Technology-Gap-Analysis-mobile.png";
+import bannerImg from "/assets/Technology-Gap-Analysis-mobile.png";
 
 const service = services.find((s) => s.path === "/services/tech-gap-analysis");
 

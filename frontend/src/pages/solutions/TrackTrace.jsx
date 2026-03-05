@@ -14,7 +14,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
-import bannerImg from "../../../public/assets/track-and-trace-banner-mobile.png";
+import bannerImg from "/assets/track-and-trace-banner-mobile.png";
 
 const solution = solutions.find((s) => s.path === "/solutions/track-trace");
 

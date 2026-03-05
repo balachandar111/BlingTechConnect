@@ -13,7 +13,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { services } from "../../data/services";
 
-import bannerImg from "../../../public/assets/Cloud-Services-mobile.png";
+import bannerImg from "/assets/Cloud-Services-mobile.png";
 
 const service = services.find((s) => s.path === "/services/cloud-services");
 

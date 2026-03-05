@@ -15,7 +15,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
-import bannerImg from "../../../public/assets/customer-engagement-banner-mobile.png";
+import bannerImg from "/assets/customer-engagement-banner-mobile.png";
 
 const solution = solutions.find(
   (s) => s.path === "/solutions/customer-engagement",

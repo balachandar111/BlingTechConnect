@@ -12,7 +12,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
-import bannerImg from "../../../public/assets/anti-counterfeiting-banner-mobile.png";
+import bannerImg from "/assets/anti-counterfeiting-banner-mobile.png";
 
 const solution = solutions.find(
   (s) => s.path === "/solutions/anti-counterfeiting",

@@ -5,7 +5,7 @@ import { CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
 import CTASection from "../../components/CTASection";
 import { services } from "../../data/services";
 
-import bannerImg from "../../../public/assets/Brand-Development-mobile.png";
+import bannerImg from "/assets/Brand-Development-mobile.png";
 
 const service = services.find((s) => s.path === "/services/brand-development");
 
