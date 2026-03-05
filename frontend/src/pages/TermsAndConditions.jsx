@@ -160,7 +160,7 @@ export default function TermsAndConditions() {
                                 href="mailto:legal@blingtechconnect.com"
                                 className="text-indigo-600 dark:text-indigo-400 hover:underline"
                               >
-                                legal@blingtechconnect.com
+                                director@blingreward.com
                               </a>
                             </div>
                           </div>
@@ -174,7 +174,9 @@ export default function TermsAndConditions() {
                               <p className="text-gray-700 dark:text-gray-300">
                                 Bling Tech Connect Pvt Ltd
                                 <br />
-                                Chennai, Tamil Nadu, India
+                                Olympia Teknos Park, 5th Floor, South
+                                Phase,SIDCO Industrial Estate, Guindy, Chennai,
+                                Tamil Nadu 600032, India,
                               </p>
                             </div>
                           </div>

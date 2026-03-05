@@ -256,7 +256,7 @@ export default function PrivacyPolicy() {
                         </ul>
                         <p className="mt-4">
                           To exercise these rights, please contact us at{" "}
-                          <strong>privacy@blingtechconnect.com</strong>.
+                          <strong> director@blingreward.com</strong>.
                         </p>
                       </div>
                     )}
@@ -331,7 +331,9 @@ export default function PrivacyPolicy() {
                               <p className="text-gray-700 dark:text-gray-300">
                                 Bling Tech Connect Pvt Ltd
                                 <br />
-                                Chennai, Tamil Nadu, India
+                                Olympia Teknos Park, 5th Floor, South
+                                Phase,SIDCO Industrial Estate, Guindy, Chennai,
+                                Tamil Nadu 600032, India,
                               </p>
                             </div>
                           </div>

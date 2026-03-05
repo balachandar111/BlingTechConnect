@@ -2,6 +2,7 @@
 import { motion } from "framer-motion";
 import {
   Twitter,
+  Instagram,
   Linkedin,
   Mail,
   Phone,
@@ -46,15 +47,15 @@ export default function Footer() {
 
             <div className="flex gap-6">
               <a
-                href="https://twitter.com"
+                href="https://www.instagram.com/bling_reward/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-indigo-400 transition-colors duration-200"
+                className="hover:text-pink-400 transition-colors duration-200"
               >
-                <Twitter className="w-5 h-5" />
+                <Instagram className="w-5 h-5" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/bling-tech-connect-pvt-ltd/?originalSubdomain=in"
                 target="_blank"
                 rel="oopsenerr"
                 className="hover:text-indigo-400 transition-colors duration-200"
@@ -264,15 +265,15 @@ export default function Footer() {
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-indigo-400 shrink-0" />
                 <a
-                  href="mailto:hello@blingtech.com"
+                  href="mailto:director@blingreward.com"
                   className="hover:text-indigo-400 transition wrap-break-words"
                 >
-                  hello@blingtech.com
+                  director@blingreward.com
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-indigo-400 shrink-0" />
-                <span>+91 11 1234 5678</span>
+                <span>+91 9043449313</span>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-indigo-400 mt-1 shrink-0" />
