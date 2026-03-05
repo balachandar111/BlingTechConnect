@@ -39,12 +39,13 @@ export default function BusinessStrategy() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative py-24 md:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-emerald-50 via-teal-50 to-cyan-50">
-        <div className="max-w-6xl mx-auto text-center relative z-10">
+      <section className="relative py-8 md:py-10 lg:py-12 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-emerald-50 via-teal-50 to-cyan-50">
+        <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9 }}
+            className="w-full text-center md:text-left"
           >
             <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white/70 backdrop-blur-sm rounded-full text-teal-700 font-medium border border-teal-100 shadow-sm">
               <LineChart className="w-5 h-5" />
@@ -55,11 +56,11 @@ export default function BusinessStrategy() {
               {service.title}
             </h1>
 
-            <p className="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed mb-10">
+            <p className="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto md:mx-0 leading-relaxed mb-10">
               {service.subtitle}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-5 justify-center">
+            <div className="flex flex-col sm:flex-row gap-5 justify-center md:justify-start">
               <motion.a
                 href="/contact"
                 className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-teal-600 to-cyan-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:from-teal-700 hover:to-cyan-700 transition-all duration-300"

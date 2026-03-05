@@ -15,6 +15,8 @@ import {
 import CTASection from "../../components/CTASection";
 import { products } from "../../data/products";
 
+import bannerImg from "../../../public/assets/rfid-inventory-management-banner-mobile.png";
+
 const product = products.find((p) => p.path === "/products/rfid-inventory");
 
 if (!product) {
@@ -46,47 +48,65 @@ export default function RfidInventory() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative py-24 md:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-emerald-50 via-teal-50 to-cyan-50">
-        <div className="max-w-6xl mx-auto text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
-          >
-            <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white/70 backdrop-blur-sm rounded-full text-teal-700 font-medium border border-teal-100 shadow-sm">
-              <Warehouse className="w-5 h-5" />
-              Inventory Management Solution
-            </div>
+      <section className="relative py-8 md:py-10 lg:py-12 bg-linear-to-b from-teal-50 to-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* LEFT CONTENT */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-center lg:text-left"
+            >
+              <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white rounded-full text-teal-700 font-medium border border-teal-100 shadow-sm">
+                <Warehouse className="w-5 h-5" />
+                Inventory Management Solution
+              </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6">
-              {product.title}
-            </h1>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold leading-tight mb-6 text-gray-900">
+                {product.title}
+              </h1>
 
-            <p className="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed mb-10">
-              {product.subtitle}
-            </p>
+              <p className="text-lg md:text-xl text-gray-700 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
+                {product.subtitle}
+              </p>
 
-            <div className="flex flex-col sm:flex-row gap-5 justify-center">
-              <motion.a
-                href="/contact"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-teal-600 to-cyan-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:from-teal-700 hover:to-cyan-700 transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                Gain Real-Time Control
-                <ArrowRight className="w-5 h-5" />
-              </motion.a>
+              <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
+                <motion.a
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-teal-600 to-cyan-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.96 }}
+                >
+                  Gain Real-Time Control
+                  <ArrowRight className="w-5 h-5" />
+                </motion.a>
 
-              <motion.a
-                href="#capabilities"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-teal-600 text-teal-700 rounded-xl font-semibold hover:bg-teal-50 transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                See Key Capabilities
-              </motion.a>
-            </div>
-          </motion.div>
+                <motion.a
+                  href="#capabilities"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-teal-600 text-teal-700 rounded-xl font-semibold bg-white hover:bg-teal-50 transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.96 }}
+                >
+                  See Key Capabilities
+                </motion.a>
+              </div>
+            </motion.div>
+
+            {/* RIGHT IMAGE */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9 }}
+              className="flex justify-center lg:justify-end"
+            >
+              <img
+                src={bannerImg}
+                alt="RFID Inventory Management"
+                className="w-full max-w-md lg:max-w-lg max-h-125 object-contain"
+              />
+            </motion.div>
+          </div>
         </div>
       </section>
 

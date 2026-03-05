@@ -14,6 +14,8 @@ import {
 import CTASection from "../../components/CTASection";
 import { products } from "../../data/products";
 
+import bannerImg from "../../../public/assets/custom-application-development-banner-mobile.png";
+
 const product = products.find((p) => p.path === "/products/custom-apps");
 
 if (!product) {
@@ -43,47 +45,65 @@ export default function CustomApps() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative py-24 md:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-amber-50 via-orange-50 to-rose-50">
-        <div className="max-w-6xl mx-auto text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
-          >
-            <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white/70 backdrop-blur-sm rounded-full text-amber-700 font-medium border border-amber-100 shadow-sm">
-              <AppWindow className="w-5 h-5" />
-              Custom Development Solution
-            </div>
+      <section className="relative py-8 md:py-10 lg:py-12  bg-linear-to-b from-amber-50 to-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* LEFT CONTENT */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-center lg:text-left"
+            >
+              <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white rounded-full text-amber-700 font-medium border border-amber-100 shadow-sm">
+                <AppWindow className="w-5 h-5" />
+                Custom Development Solution
+              </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6">
-              {product.title}
-            </h1>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold leading-tight mb-6 text-gray-900">
+                {product.title}
+              </h1>
 
-            <p className="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed mb-10">
-              {product.subtitle}
-            </p>
+              <p className="text-lg md:text-xl text-gray-700 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
+                {product.subtitle}
+              </p>
 
-            <div className="flex flex-col sm:flex-row gap-5 justify-center">
-              <motion.a
-                href="/contact"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-amber-600 to-orange-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:from-amber-700 hover:to-orange-700 transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                Start Your Custom Project
-                <ArrowRight className="w-5 h-5" />
-              </motion.a>
+              <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
+                <motion.a
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-amber-600 to-orange-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.96 }}
+                >
+                  Start Your Custom Project
+                  <ArrowRight className="w-5 h-5" />
+                </motion.a>
 
-              <motion.a
-                href="#capabilities"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-amber-600 text-amber-700 rounded-xl font-semibold hover:bg-amber-50 transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                Explore Capabilities
-              </motion.a>
-            </div>
-          </motion.div>
+                <motion.a
+                  href="#capabilities"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-amber-600 text-amber-700 rounded-xl font-semibold bg-white hover:bg-amber-50 transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.96 }}
+                >
+                  Explore Capabilities
+                </motion.a>
+              </div>
+            </motion.div>
+
+            {/* RIGHT IMAGE */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.9 }}
+              className="flex justify-center lg:justify-end"
+            >
+              <img
+                src={bannerImg}
+                alt="Custom Application Development"
+                className="w-full max-w-md lg:max-w-lg max-h-125 object-contain"
+              />
+            </motion.div>
+          </div>
         </div>
       </section>
 

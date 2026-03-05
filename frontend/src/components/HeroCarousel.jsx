@@ -1,14 +1,18 @@
-// HeroCarousel.jsx
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useScroll,
+} from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
-// Slide data – customize images & content here
 const slides = [
   {
     id: 1,
-    image:
-      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2070",
+    image: "../../public/assets/secure-your-products-banner-mobile.png",
     title: "Secure Your Products",
     subtitle:
       "Advanced anti-counterfeiting & brand protection powered by intelligent QR & NFC",
@@ -17,8 +21,7 @@ const slides = [
   },
   {
     id: 2,
-    image:
-      "https://images.unsplash.com/photo-1586528116022-7ea0c0f0b2f9?auto=format&fit=crop&q=80&w=2070",
+    image: "../../public/assets/end-to-end-traceability-banner-mobile.png",
     title: "End-to-End Traceability",
     subtitle:
       "Track every step — from factory floor to customer’s hand with full visibility",
@@ -27,8 +30,7 @@ const slides = [
   },
   {
     id: 3,
-    image:
-      "https://images.unsplash.com/photo-1556740714-a8395b3a74dd?auto=format&fit=crop&q=80&w=2070",
+    image: "../../public/assets/engage-and-reward-customers-banner-mobile.png",
     title: "Engage & Reward Customers",
     subtitle:
       "Turn scans into loyalty — personalized rewards, gamification & insights",
@@ -37,11 +39,14 @@ const slides = [
   },
 ];
 
-const slideDuration = 6000; // 6 seconds
+const slideDuration = 6000;
 
 export default function HeroCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
+
+  const heroRef = useRef(null);
+
+  /* ---------------- Auto Slide ---------------- */
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -52,152 +57,178 @@ export default function HeroCarousel() {
   }, [currentIndex]);
 
   const nextSlide = () => {
-    setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % slides.length);
   };
 
   const prevSlide = () => {
-    setDirection(-1);
     setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
   const goToSlide = (index) => {
-    setDirection(index > currentIndex ? 1 : -1);
     setCurrentIndex(index);
-  };
-
-  const variants = {
-    enter: (direction) => ({
-      x: direction > 0 ? "100%" : "-100%",
-      opacity: 0,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-    },
-    exit: (direction) => ({
-      x: direction > 0 ? "-100%" : "100%",
-      opacity: 0,
-    }),
   };
 
   const currentSlide = slides[currentIndex];
 
+  /* ---------------- Mouse Parallax ---------------- */
+
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const springX = useSpring(x, { stiffness: 60, damping: 20 });
+  const springY = useSpring(y, { stiffness: 60, damping: 20 });
+
+  const handleMouseMove = (e) => {
+    const { innerWidth, innerHeight } = window;
+
+    const mouseX = (e.clientX - innerWidth / 2) / innerWidth;
+    const mouseY = (e.clientY - innerHeight / 2) / innerHeight;
+
+    x.set(mouseX * 40);
+    y.set(mouseY * 40);
+  };
+
+  /* ---------------- Scroll Parallax ---------------- */
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+
   return (
-    <section className="relative w-full min-h-screen flex items-center overflow-hidden bg-gray-900">
-      {/* Background Images with cross-fade */}
-      <AnimatePresence initial={false} mode="wait">
-        <motion.div
-          key={currentIndex}
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${currentSlide.image})` }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 2.2, ease: "easeInOut" }}
-        >
-          <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/50 to-transparent" />
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 md:px-10 lg:px-16 py-20">
-        <div className="max-w-3xl">
-          <AnimatePresence initial={false} mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="space-y-7 md:space-y-10 text-white"
-            >
-              <motion.h1
-                initial={{ clipPath: "inset(0 100% 0 0)" }}
-                animate={{ clipPath: "inset(0 0% 0 0)" }}
-                transition={{
-                  duration: 1.1,
-                  ease: [0.25, 0.46, 0.45, 0.94],
-                  delay: 0.1,
-                }}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight overflow-hidden"
-              >
-                {currentSlide.title}
-              </motion.h1>
-
-              <motion.p
-                initial={{ clipPath: "inset(0 100% 0 0)" }}
-                animate={{ clipPath: "inset(0 0% 0 0)" }}
-                transition={{
-                  duration: 1.2,
-                  ease: [0.25, 0.46, 0.45, 0.94],
-                  delay: 0.4,
-                }}
-                className="text-lg sm:text-xl md:text-2xl text-gray-200 font-light max-w-2xl overflow-hidden"
-              >
-                {currentSlide.subtitle}
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9, duration: 0.6 }}
-                className="flex flex-col sm:flex-row gap-5 pt-6"
-              >
-                <a
-                  href={currentSlide.ctaLink}
-                  className="group inline-flex items-center justify-center gap-3 px-10 py-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-lg rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
+    <section
+      ref={heroRef}
+      onMouseMove={handleMouseMove}
+      className="relative w-full min-h-screen flex items-center bg-white overflow-hidden"
+    >
+      {/* Container */}
+      <div className="container mx-auto px-6 md:px-12 lg:px-24 py-20 lg:pl-32 lg:pr-32">
+        {" "}
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* LEFT TEXT */}
+          <div className="max-w-xl">
+            <div className="max-w-2xl">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentIndex}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="space-y-7 md:space-y-9"
                 >
-                  {currentSlide.ctaText}
-                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                </a>
+                  {/* Badge */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="inline-flex items-center gap-3 px-5 py-2.5 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded-full font-medium text-sm"
+                  >
+                    Smart Product Platform
+                  </motion.div>
 
-                <a
-                  href="/products"
-                  className="inline-flex items-center justify-center gap-3 px-10 py-5 border-2 border-white/40 text-white font-semibold text-lg rounded-xl hover:bg-white/10 transition-all duration-300 backdrop-blur-sm"
-                >
-                  Learn More
-                </a>
-              </motion.div>
-            </motion.div>
-          </AnimatePresence>
+                  {/* Title */}
+                  <motion.h1
+                    initial={{ clipPath: "inset(0 100% 0 0)" }}
+                    animate={{ clipPath: "inset(0 0% 0 0)" }}
+                    transition={{ duration: 1 }}
+                    className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight text-gray-900"
+                  >
+                    {currentSlide.title}
+                  </motion.h1>
+
+                  {/* Subtitle */}
+                  <motion.p
+                    initial={{ clipPath: "inset(0 100% 0 0)" }}
+                    animate={{ clipPath: "inset(0 0% 0 0)" }}
+                    transition={{ duration: 1.1, delay: 0.2 }}
+                    className="text-lg sm:text-xl md:text-2xl text-gray-600 leading-relaxed font-light max-w-xl"
+                  >
+                    {currentSlide.subtitle}
+                  </motion.p>
+
+                  {/* CTA Buttons */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6 }}
+                    className="flex flex-col sm:flex-row gap-5 pt-4"
+                  >
+                    <a
+                      href={currentSlide.ctaLink}
+                      className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-indigo-600 to-blue-600 text-white font-semibold text-lg rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-[1.03]"
+                    >
+                      {currentSlide.ctaText}
+                      <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                    </a>
+
+                    <a
+                      href="/products"
+                      className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-gray-300 text-gray-800 font-semibold text-lg rounded-xl hover:bg-gray-100 transition-all"
+                    >
+                      Explore Solutions
+                    </a>
+                  </motion.div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <motion.div
+            className="flex justify-center lg:justify-end"
+            style={{ x: springX, y: springY }}
+          >
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={currentIndex}
+                src={currentSlide.image}
+                alt={currentSlide.title}
+                initial={{ opacity: 0, x: 60, scale: 0.95 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -60 }}
+                transition={{ duration: 0.8 }}
+                style={{ y: imageY }}
+                className="w-full max-w-md lg:max-w-lg object-contain"
+              />
+            </AnimatePresence>
+          </motion.div>
         </div>
       </div>
 
       {/* Navigation Dots */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3">
         {slides.map((_, idx) => (
           <button
             key={idx}
             onClick={() => goToSlide(idx)}
             className={`w-3 h-3 rounded-full transition-all duration-300 ${
               idx === currentIndex
-                ? "bg-indigo-500 scale-125 shadow-lg shadow-indigo-500/40"
-                : "bg-white/40 hover:bg-white/70"
+                ? "bg-linear-to-r from-indigo-500 to-blue-500 scale-125"
+                : "bg-gray-300 hover:bg-gray-400"
             }`}
-            aria-label={`Go to slide ${idx + 1}`}
           />
         ))}
       </div>
 
-      {/* Arrows – desktop only */}
-      <div className="hidden lg:flex absolute inset-y-0 left-8 items-center z-20">
+      {/* Arrow Buttons */}
+      <div className="hidden lg:flex absolute inset-y-0 left-8 items-center">
         <button
           onClick={prevSlide}
-          className="p-4 rounded-full bg-black/30 text-white hover:bg-black/50 backdrop-blur-sm transition-all"
-          aria-label="Previous slide"
+          className="p-4 rounded-full bg-white shadow-md hover:shadow-lg transition"
         >
-          <ChevronLeft className="w-8 h-8" />
+          <ChevronLeft className="w-7 h-7" />
         </button>
       </div>
 
-      <div className="hidden lg:flex absolute inset-y-0 right-8 items-center z-20">
+      <div className="hidden lg:flex absolute inset-y-0 right-8 items-center">
         <button
           onClick={nextSlide}
-          className="p-4 rounded-full bg-black/30 text-white hover:bg-black/50 backdrop-blur-sm transition-all"
-          aria-label="Next slide"
+          className="p-4 rounded-full bg-white shadow-md hover:shadow-lg transition"
         >
-          <ChevronRight className="w-8 h-8" />
+          <ChevronRight className="w-7 h-7" />
         </button>
       </div>
     </section>
