@@ -240,7 +240,7 @@ export default function Header() {
                 >
                   All Industries →
                 </Link>
-                <Link
+                {/* <Link
                   to="/industries/fmcg"
                   className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
                 >
@@ -323,7 +323,7 @@ export default function Header() {
                 >
                   <Shirt className="w-5 h-5 text-indigo-600" />
                   Fashion and Apparels
-                </Link>
+                </Link> */}
               </div>
             </div>
           </div>
@@ -618,7 +618,7 @@ export default function Header() {
                           >
                             All Industries →
                           </Link>
-                          <Link
+                          {/* <Link
                             to="/industries/fmcg"
                             className="block py-1 hover:text-indigo-600"
                             onClick={() => setIsMobileMenuOpen(false)}
@@ -701,7 +701,7 @@ export default function Header() {
                             onClick={() => setIsMobileMenuOpen(false)}
                           >
                             Fashion and Apparels
-                          </Link>
+                          </Link> */}
                         </motion.div>
                       )}
                     </AnimatePresence>

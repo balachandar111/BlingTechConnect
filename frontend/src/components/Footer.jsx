@@ -225,14 +225,14 @@ export default function Footer() {
             <div>
               <h4 className="text-lg font-semibold text-white mb-6">Company</h4>
               <ul className="space-y-3 text-sm">
-                <li>
+                {/* <li>
                   <Link
                     to="/about"
                     className="hover:text-indigo-400 transition"
                   >
                     About Us
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link
                     to="/contact"

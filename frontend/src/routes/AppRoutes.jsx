@@ -34,6 +34,7 @@ import Ams from "../pages/services/Ams.jsx";
 import TermsAndConditions from "../pages/TermsAndConditions.jsx";
 import PrivacyPolicy from "../pages/PrivacyPolicy.jsx";
 import Careers from "../pages/Careers.jsx";
+import Solutions from "../pages/Solutions.jsx";
 
 export default function AppRoutes() {
   return (
@@ -44,6 +45,8 @@ export default function AppRoutes() {
           <Route path="/" element={<Home />} />
 
           {/* Solutions  */}
+          <Route path="/solutions" element={<Solutions />} />
+
           <Route
             path="/solutions/anti-counterfeiting"
             element={<AntiCounterfeiting />}

@@ -311,7 +311,7 @@ export default function Contact() {
             <iframe
               title="Bling Tech Connect"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.3421037813346!2d80.19856301116018!3d13.013873187252424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526767a5965e53%3A0xf30421f1aa14eed6!2sBling%20Tech%20Connect%20OPC%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1770613076696!5m2!1sen!2sin"
-              width="600"
+              width="1200"
               height="450"
               style={{ border: 0 }}
               allowFullScreen=""

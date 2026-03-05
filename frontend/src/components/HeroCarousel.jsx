@@ -12,7 +12,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 const slides = [
   {
     id: 1,
-    image: "../../public/assets/secure-your-products-banner-mobile.png",
+    image: "../../public/assets/secure-your-products-mobile.png",
     title: "Secure Your Products",
     subtitle:
       "Advanced anti-counterfeiting & brand protection powered by intelligent QR & NFC",
@@ -165,7 +165,7 @@ export default function HeroCarousel() {
                     </a>
 
                     <a
-                      href="/products"
+                      href="/solutions"
                       className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-gray-300 text-gray-800 font-semibold text-lg rounded-xl hover:bg-gray-100 transition-all"
                     >
                       Explore Solutions
