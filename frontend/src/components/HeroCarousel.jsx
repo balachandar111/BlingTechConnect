@@ -21,7 +21,7 @@ const slides = [
   },
   {
     id: 2,
-    image: "/assets/end-to-end-traceability-banner-mobile.png",
+    image: "/assets/end-to-end-traceability.png",
     title: "End-to-End Traceability",
     subtitle:
       "Track every step — from factory floor to customer’s hand with full visibility",
@@ -30,7 +30,7 @@ const slides = [
   },
   {
     id: 3,
-    image: "/assets/engage-and-reward-customers-banner-mobile.png",
+    image: "/assets/engage-and-reward-customers.png",
     title: "Engage & Reward Customers",
     subtitle:
       "Turn scans into loyalty — personalized rewards, gamification & insights",

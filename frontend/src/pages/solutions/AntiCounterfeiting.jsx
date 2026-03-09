@@ -13,6 +13,7 @@ import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
 import bannerImg from "/assets/anti-counterfeiting-banner-mobile.png";
+import workflowImg from "../../../public/assets/Product-Authentication-Anti-Counterfeiting-workflow.png";
 
 const solution = solutions.find(
   (s) => s.path === "/solutions/anti-counterfeiting",
@@ -283,6 +284,45 @@ export default function AntiCounterfeiting() {
               </motion.span>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Authentication Workflow */}
+      <section className="py-20 px-5 sm:px-8 lg:px-12 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          {/* Header */}
+          <motion.div
+            className="text-center mb-14"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Product Authentication Workflow
+            </h2>
+
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+              From secure label generation to instant consumer verification, our
+              anti-counterfeiting system ensures every product can be
+              authenticated in seconds.
+            </p>
+          </motion.div>
+
+          {/* Workflow Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex justify-center"
+          >
+            <img
+              src={workflowImg}
+              alt="Anti Counterfeiting Authentication Workflow"
+              className="w-full max-w-6xl rounded-2xl shadow-lg object-contain"
+            />
+          </motion.div>
         </div>
       </section>
 

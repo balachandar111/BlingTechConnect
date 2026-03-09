@@ -15,7 +15,8 @@ import {
 import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
-import bannerImg from "/assets/customer-engagement-banner-mobile.png";
+import bannerImg from "/assets/engage-and-reward-customers.png";
+import workflowImg from "../../../public/assets/Customer-Engagement-Loyalty-Engine-workflow.png";
 
 const solution = solutions.find(
   (s) => s.path === "/solutions/customer-engagement",
@@ -221,6 +222,45 @@ export default function CustomerEngagement() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Workflow Section */}
+      <section className="py-20 px-5 sm:px-8 lg:px-12 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          {/* Header */}
+          <motion.div
+            className="text-center mb-14"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              How Customer Engagement Works
+            </h2>
+
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+              From QR scan to loyalty reward — see how our engagement engine
+              converts product interactions into long-term customer
+              relationships.
+            </p>
+          </motion.div>
+
+          {/* Workflow Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex justify-center"
+          >
+            <img
+              src={workflowImg}
+              alt="Customer Engagement Workflow"
+              className="w-full max-w-6xl rounded-2xl shadow-lg object-contain"
+            />
+          </motion.div>
         </div>
       </section>
 

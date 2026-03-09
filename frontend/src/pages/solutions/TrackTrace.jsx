@@ -14,7 +14,8 @@ import {
 import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
-import bannerImg from "/assets/track-and-trace-banner-mobile.png";
+import bannerImg from "/assets/end-to-end-traceability.png";
+import workflowImg from "../../../public/assets/Track-Trace-workflow.png";
 
 const solution = solutions.find((s) => s.path === "/solutions/track-trace");
 
@@ -43,7 +44,6 @@ export default function TrackTrace() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero */}
       {/* Hero */}
       <section className="relative py-8 md:py-10 lg:py-12 bg-linear-to-b from-indigo-50 to-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -203,6 +203,45 @@ export default function TrackTrace() {
               </motion.span>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Track & Trace Workflow */}
+      <section className="py-20 px-5 sm:px-8 lg:px-12 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          {/* Header */}
+          <motion.div
+            className="text-center mb-14"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              How Track & Trace Works
+            </h2>
+
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+              Monitor every product movement from production to final delivery.
+              Our QR-enabled system captures logistics events and provides
+              real-time supply chain visibility.
+            </p>
+          </motion.div>
+
+          {/* Workflow Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex justify-center"
+          >
+            <img
+              src={workflowImg}
+              alt="Track and Trace Workflow"
+              className="w-full max-w-6xl rounded-2xl shadow-lg object-contain"
+            />
+          </motion.div>
         </div>
       </section>
 

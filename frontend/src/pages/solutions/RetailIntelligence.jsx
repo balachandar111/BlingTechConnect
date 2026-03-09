@@ -14,6 +14,7 @@ import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
 import bannerImg from "/assets/retail-intelligence-banner-mobile.png";
+import workflowImg from "../../../public/assets/Retail-Push-Distributor-Intelligence-workflow.png";
 
 const solution = solutions.find((s) => s.path === "/solutions/retail-push");
 
@@ -209,6 +210,45 @@ export default function RetailIntelligence() {
               </motion.span>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Retail Intelligence Workflow */}
+      <section className="py-20 px-5 sm:px-8 lg:px-12 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          {/* Header */}
+          <motion.div
+            className="text-center mb-14"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Retail Intelligence Data Flow
+            </h2>
+
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+              QR scan events from retailers and distributors generate real-time
+              sales signals that power dashboards, SKU analytics, and regional
+              performance insights.
+            </p>
+          </motion.div>
+
+          {/* Workflow Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="flex justify-center"
+          >
+            <img
+              src={workflowImg}
+              alt="Retail Intelligence Workflow"
+              className="w-full max-w-6xl rounded-2xl shadow-lg object-contain"
+            />
+          </motion.div>
         </div>
       </section>
 
