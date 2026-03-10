@@ -14,7 +14,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
-import bannerImg from "/assets/digital_warranty_banner_1.png";
+import bannerImg from "/assets/digital_warranty_banner_2.png";
 import workflowImg from "/assets/Digital-Warranty-Workflow.png";
 
 const solution = solutions.find(
