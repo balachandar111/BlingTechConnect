@@ -15,7 +15,7 @@ import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
 import bannerImg from "/assets/end-to-end-traceability.png";
-import workflowImg from "../../../public/assets/Track-Trace-workflow.png";
+import workflowImg from "/assets/Track-Trace-workflow.png";
 
 const solution = solutions.find((s) => s.path === "/solutions/track-trace");
 

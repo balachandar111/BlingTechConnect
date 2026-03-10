@@ -16,7 +16,7 @@ import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
 import bannerImg from "/assets/engage-and-reward-customers.png";
-import workflowImg from "../../../public/assets/Customer-Engagement-Loyalty-Engine-workflow.png";
+import workflowImg from "/assets/Customer-Engagement-Loyalty-Engine-workflow.png";
 
 const solution = solutions.find(
   (s) => s.path === "/solutions/customer-engagement",

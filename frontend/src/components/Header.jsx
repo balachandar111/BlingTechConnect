@@ -14,18 +14,7 @@ import {
   Warehouse,
   AppWindow,
   Gift,
-  Coffee,
-  Wine,
-  Smartphone,
-  Brush,
-  Pill,
-  BookOpen,
-  Megaphone,
-  Building2,
-  Leaf,
-  Car,
-  Dumbbell,
-  Shirt,
+  ClipboardCheck,
 } from "lucide-react";
 
 import logoDark from "/assets/logo-dark.png";
@@ -121,6 +110,13 @@ export default function Header() {
                 >
                   <BarChart3 className="w-5 h-5 text-indigo-600" />
                   Retail Intelligence
+                </Link>
+                <Link
+                  to="/solutions/digital-warranty"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <ClipboardCheck className="w-5 h-5 text-indigo-600" />
+                  Digital Warranty
                 </Link>
               </div>
             </div>
@@ -461,6 +457,13 @@ export default function Header() {
                             onClick={() => setIsMobileMenuOpen(false)}
                           >
                             Retail Intelligence
+                          </Link>
+                          <Link
+                            to="/solutions/digital-warranty"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Digital Warranty
                           </Link>
                         </motion.div>
                       )}

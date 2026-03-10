@@ -12,12 +12,18 @@ import Home from "../pages/Home.jsx";
 import Contact from "../pages/Contact.jsx";
 import Industries from "../pages/Industries.jsx";
 import Products from "../pages/Products.jsx";
+import Solutions from "../pages/Solutions.jsx";
+import Careers from "../pages/Careers.jsx";
+
+import TermsAndConditions from "../pages/TermsAndConditions.jsx";
+import PrivacyPolicy from "../pages/PrivacyPolicy.jsx";
 import NotFound from "../pages/NotFound.jsx";
 
 import AntiCounterfeiting from "../pages/solutions/AntiCounterfeiting.jsx";
 import TrackTrace from "../pages/solutions/TrackTrace.jsx";
 import CustomerEngagement from "../pages/solutions/CustomerEngagement.jsx";
 import RetailIntelligence from "../pages/solutions/RetailIntelligence.jsx";
+import DigitalWarranty from "../pages/solutions/DigitalWarranty.jsx";
 
 import DealerOrderManagement from "../pages/products/DealerOrderManagement.jsx";
 import AiChatbot from "../pages/products/AiChatbot.jsx";
@@ -31,10 +37,6 @@ import BusinessStrategy from "../pages/services/BusinessStrategy.jsx";
 import ErpIntegration from "../pages/services/ErpIntegration.jsx";
 import CloudServices from "../pages/services/CloudServices.jsx";
 import Ams from "../pages/services/Ams.jsx";
-import TermsAndConditions from "../pages/TermsAndConditions.jsx";
-import PrivacyPolicy from "../pages/PrivacyPolicy.jsx";
-import Careers from "../pages/Careers.jsx";
-import Solutions from "../pages/Solutions.jsx";
 
 export default function AppRoutes() {
   return (
@@ -59,6 +61,10 @@ export default function AppRoutes() {
           <Route
             path="/solutions/retail-intelligence"
             element={<RetailIntelligence />}
+          />
+          <Route
+            path="/solutions/digital-warranty"
+            element={<DigitalWarranty />}
           />
 
           {/* Products */}

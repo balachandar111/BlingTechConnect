@@ -108,6 +108,15 @@ export default function Footer() {
                   Retail Intelligence
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/solutions/digital-warranty"
+                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
+                >
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  Digital Warranty
+                </Link>
+              </li>
             </ul>
           </div>
 

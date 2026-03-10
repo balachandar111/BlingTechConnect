@@ -13,7 +13,7 @@ import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
 import bannerImg from "/assets/anti-counterfeiting-banner-mobile.png";
-import workflowImg from "../../../public/assets/Product-Authentication-Anti-Counterfeiting-workflow.png";
+import workflowImg from "/assets/Product-Authentication-Anti-Counterfeiting-workflow.png";
 
 const solution = solutions.find(
   (s) => s.path === "/solutions/anti-counterfeiting",
@@ -186,7 +186,6 @@ export default function AntiCounterfeiting() {
                   className="flex flex-col md:flex-row gap-6 md:gap-10 items-start md:items-center bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100"
                   initial={{ opacity: 0, x: idx % 2 === 0 ? -40 : 40 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: idx * 0.15 }}
                 >
                   <div className="shrink-0 flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-xl bg-linear-to-br from-indigo-500 to-blue-600 text-white font-bold text-2xl md:text-3xl shadow-md">
@@ -286,6 +285,62 @@ export default function AntiCounterfeiting() {
           </div>
         </div>
       </section>
+
+      {solution.qrCompliance && (
+        <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <motion.div
+              className="text-center mb-14"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-5">
+                {solution.qrCompliance.title}
+              </h2>
+
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                {solution.qrCompliance.description}
+              </p>
+            </motion.div>
+
+            {/* Features */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+              {solution.qrCompliance.features.map((feature, idx) => (
+                <motion.div
+                  key={idx}
+                  className="flex items-start gap-4 bg-gray-50 p-6 rounded-xl border border-gray-100"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                >
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mt-1" />
+                  <span className="text-lg text-gray-700 font-medium">
+                    {feature}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Industries */}
+            <div className="flex flex-wrap justify-center gap-4">
+              {solution.qrCompliance.industries.map((item, idx) => (
+                <motion.span
+                  key={idx}
+                  className="px-6 py-3 bg-indigo-50 text-indigo-700 rounded-full text-base font-medium border border-indigo-100"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.1 }}
+                >
+                  {item}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Authentication Workflow */}
       <section className="py-20 px-5 sm:px-8 lg:px-12 bg-gray-50">

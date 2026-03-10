@@ -20,6 +20,26 @@ export const solutions = [
       "Beauty & cosmetics",
       "Spare parts & components",
     ],
+    qrCompliance: {
+      title: "QR Compliance – Agro & Pharma",
+      description:
+        "Meet regulatory traceability and serialization requirements for agrochemical and pharmaceutical products. Our compliant QR codes enable secure product identification, batch traceability, and instant verification across the supply chain.",
+
+      features: [
+        "Regulatory-ready QR serialization for pharma and agro products",
+        "Batch, lot and SKU-level traceability",
+        "Distributor, retailer and inspector verification scans",
+        "Compliance-ready audit logs and reporting",
+      ],
+
+      industries: [
+        "Pharmaceutical manufacturers",
+        "Agrochemical & fertilizer brands",
+        "Seed producers",
+        "Drug distributors",
+      ],
+    },
+
     path: "/solutions/anti-counterfeiting",
   },
   {
@@ -79,5 +99,29 @@ export const solutions = [
       "Real-time sales signals",
     ],
     path: "/solutions/retail-push",
+  },
+  {
+    id: 5,
+    title: "Digital Warranty Management",
+    subtitle: "Simplify Warranty Registration & Service",
+    description:
+      "Replace paper warranties with QR-enabled digital registration. Customers activate warranty in seconds while you capture verified product ownership data.",
+    detailedDescription:
+      "Eliminate paper warranty cards and manual registrations with a seamless digital warranty platform. Customers simply scan a QR code on the product or packaging to activate their warranty instantly. Capture verified ownership data, streamline service requests, and reduce fraud with a centralized warranty management dashboard.",
+    icon: "ClipboardCheck",
+    benefits: [
+      "Instant QR-based warranty activation",
+      "Verified product ownership records",
+      "Centralized warranty and service tracking",
+      "Reduced fraudulent claims",
+      "Automated reminders for warranty status & service",
+    ],
+    useCases: [
+      "Consumer electronics",
+      "Home appliances",
+      "Industrial equipment",
+      "Automotive parts",
+    ],
+    path: "/solutions/digital-warranty",
   },
 ];

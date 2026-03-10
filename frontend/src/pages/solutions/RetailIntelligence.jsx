@@ -14,7 +14,7 @@ import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
 import bannerImg from "/assets/retail-intelligence-banner-mobile.png";
-import workflowImg from "../../../public/assets/Retail-Push-Distributor-Intelligence-workflow.png";
+import workflowImg from "/assets/Retail-Push-Distributor-Intelligence-workflow.png";
 
 const solution = solutions.find((s) => s.path === "/solutions/retail-push");
 
