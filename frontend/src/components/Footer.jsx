@@ -274,15 +274,15 @@ export default function Footer() {
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-indigo-400 shrink-0" />
                 <a
-                  href="mailto:director@blingreward.com"
+                  href="mailto:support@blingreward.com"
                   className="hover:text-indigo-400 transition wrap-break-words"
                 >
-                  director@blingreward.com
+                  support@blingreward.com
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-indigo-400 shrink-0" />
-                <span>+91 9043449313</span>
+                <span>+91 7871190213</span>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-indigo-400 mt-1 shrink-0" />

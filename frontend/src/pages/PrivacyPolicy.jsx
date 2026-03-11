@@ -256,7 +256,7 @@ export default function PrivacyPolicy() {
                         </ul>
                         <p className="mt-4">
                           To exercise these rights, please contact us at{" "}
-                          <strong> director@blingreward.com</strong>.
+                          <strong> support@blingreward.com</strong>.
                         </p>
                       </div>
                     )}

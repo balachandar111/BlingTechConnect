@@ -53,14 +53,14 @@ export default function Contact() {
     {
       icon: Mail,
       title: "Email Us",
-      value: "director@blingreward.com",
-      link: "mailto:director@blingreward.com",
+      value: "support@blingreward.com",
+      link: "mailto:support@blingreward.com",
     },
     {
       icon: Phone,
       title: "Call Us",
-      value: "+91 9043449313",
-      link: "tel:+919043449313",
+      value: "+91 7871190213",
+      link: "tel:+917871190213",
     },
     {
       icon: MapPin,

@@ -160,7 +160,7 @@ export default function TermsAndConditions() {
                                 href="mailto:legal@blingtechconnect.com"
                                 className="text-indigo-600 dark:text-indigo-400 hover:underline"
                               >
-                                director@blingreward.com
+                                support@blingreward.com
                               </a>
                             </div>
                           </div>
