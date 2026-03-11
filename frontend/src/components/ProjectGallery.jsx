@@ -6,22 +6,27 @@ const ProjectGallery = ({ projects }) => {
 
   useEffect(() => {
     const container = scrollRef.current;
+    if (!container) return;
+
     let scrollAmount = 0;
+    const speed = 1;
+
+    let animationFrame;
 
     const autoScroll = () => {
-      if (!container) return;
-
-      scrollAmount += 0.3;
+      scrollAmount += speed;
       container.scrollLeft = scrollAmount;
 
       if (scrollAmount >= container.scrollWidth / 2) {
         scrollAmount = 0;
       }
+
+      animationFrame = requestAnimationFrame(autoScroll);
     };
 
-    const interval = setInterval(autoScroll, 16);
+    animationFrame = requestAnimationFrame(autoScroll);
 
-    return () => clearInterval(interval);
+    return () => cancelAnimationFrame(animationFrame);
   }, []);
 
   return (
