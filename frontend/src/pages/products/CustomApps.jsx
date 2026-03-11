@@ -15,6 +15,7 @@ import CTASection from "../../components/CTASection";
 import { products } from "../../data/products";
 
 import bannerImg from "/assets/custom-application-development-banner-mobile.png";
+import ProjectGallery from "../../components/ProjectGallery";
 
 const product = products.find((p) => p.path === "/products/custom-apps");
 
@@ -36,6 +37,41 @@ if (!product) {
     delivery: "Agile, milestone-based",
   };
 }
+
+const projectArray = [
+  {
+    id: 1,
+    title: "Order Management Mobile App",
+    description: "Real-time inventory & order management for retailers",
+    image1: "../../../public/assets/manimark-app-1.png",
+    image2: "../../../public/assets/manimark-app-2.png",
+    tags: ["React Native", "Node.js", "MongoDB"],
+  },
+  {
+    id: 2,
+    title: "Customer Loyalty & Rewards Platform",
+    description: "Points, tiers, personalized offers",
+    image1: "../../../public/assets/bling-reward-app-2.png",
+    image2: "../../../public/assets/blingreward-dashboard-1.png",
+    tags: ["Angular", "MongoDB", "NestJs"],
+  },
+  {
+    id: 3,
+    title: "Customized Reward Platform",
+    description: "Analytics, reporting & Reward management portal",
+    image1: "../../../public/assets/navab-portel-app-1.png",
+    image2: "../../../public/assets/navab-portel-app-2.png",
+    tags: ["Next.js", "TypeScript", "MySQL"],
+  },
+  {
+    id: 4,
+    title: "Field Sales & CRM Mobile App",
+    description: "sales order tracking & order capture",
+    image1: "../../../public/assets/vigneshmetal-app-1.png",
+    image2: "../../../public/assets/vigneshmetal-app-2.png",
+    tags: ["React Native", "NestJs", "GraphQL"],
+  },
+];
 
 export default function CustomApps() {
   useEffect(() => {
@@ -207,6 +243,9 @@ export default function CustomApps() {
           </div>
         </div>
       </section>
+
+      {/* Our Projects Gallery */}
+      <ProjectGallery projects={projectArray} />
 
       {/* Final CTA */}
       <CTASection
