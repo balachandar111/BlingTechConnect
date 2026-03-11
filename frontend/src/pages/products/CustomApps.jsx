@@ -71,6 +71,15 @@ const projectArray = [
     image2: "/assets/vigneshmetal-app-2.png",
     tags: ["React Native", "NestJs", "GraphQL"],
   },
+  {
+    id: 5,
+    title: "Scratch and Win Reward System",
+    description:
+      "Scratch and win campaign system with QR and kiosk participation and bulk campaign management",
+    image1: "/assets/scratch-and-win-1.png",
+    image2: "/assets/scratch-and-win-2.png",
+    tags: ["React", "NodeJs", "PostgreSQL"],
+  },
 ];
 
 export default function CustomApps() {

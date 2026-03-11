@@ -14,7 +14,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 
-import bannerImg from "/assets/digital_warranty_banner_2.png";
+import bannerImg from "/assets/warrenty.png";
 import workflowImg from "/assets/Digital-Warranty-Workflow.png";
 
 const solution = solutions.find(
@@ -61,7 +61,7 @@ export default function DigitalWarranty() {
     <div className="min-h-screen bg-white">
       {/* HERO */}
       <section className="relative py-8 md:py-10 lg:py-12 bg-linear-to-b from-indigo-50 to-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-20">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* LEFT */}
             <motion.div
