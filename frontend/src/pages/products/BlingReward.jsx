@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import CTASection from "../../components/CTASection";
 import { products } from "../../data/products";
+import { Helmet } from "react-helmet-async";
 
 import bannerImg from "/assets/bling-reward-banner-mobile.png";
 

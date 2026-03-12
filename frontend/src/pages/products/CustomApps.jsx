@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import CTASection from "../../components/CTASection";
 import { products } from "../../data/products";
+import { Helmet } from "react-helmet-async";
 
 import bannerImg from "/assets/custom-application-development-banner-mobile.png";
 import ProjectGallery from "../../components/ProjectGallery";
@@ -88,183 +89,200 @@ export default function CustomApps() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="relative py-8 md:py-10 lg:py-12  bg-linear-to-b from-amber-50 to-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* LEFT CONTENT */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-center lg:text-left"
-            >
-              <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white rounded-full text-amber-700 font-medium border border-amber-100 shadow-sm">
-                <AppWindow className="w-5 h-5" />
-                Custom Development Solution
-              </div>
+    <>
+      <Helmet>
+        <title>
+          Custom Application Development | Enterprise Software Solutions
+        </title>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold leading-tight mb-6 text-gray-900">
-                {product.title}
-              </h1>
+        <meta
+          name="description"
+          content="Build scalable web and mobile applications tailored to your business needs with our custom software development services."
+        />
 
-              <p className="text-lg md:text-xl text-gray-700 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
-                {product.subtitle}
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
-                <motion.a
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-amber-600 to-orange-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.96 }}
-                >
-                  Start Your Custom Project
-                  <ArrowRight className="w-5 h-5" />
-                </motion.a>
-
-                <motion.a
-                  href="#capabilities"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-amber-600 text-amber-700 rounded-xl font-semibold bg-white hover:bg-amber-50 transition-all duration-300"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.96 }}
-                >
-                  Explore Capabilities
-                </motion.a>
-              </div>
-            </motion.div>
-
-            {/* RIGHT IMAGE */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.9 }}
-              className="flex justify-center lg:justify-end"
-            >
-              <img
-                src={bannerImg}
-                alt="Custom Application Development"
-                className="w-full max-w-md lg:max-w-lg max-h-125 object-contain"
-              />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Description */}
-      <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <motion.p
-            className="text-xl md:text-2xl leading-relaxed text-gray-700 text-center max-w-4xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            {product.detailedDescription}
-          </motion.p>
-
-          {/* Technology & Delivery Highlights */}
-          <div className="mt-12 grid md:grid-cols-2 gap-8">
-            <motion.div
-              className="bg-linear-to-br from-amber-50 to-orange-50 p-8 rounded-2xl border border-amber-100 shadow-sm"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                Technology Stack
-              </h3>
-              <p className="text-lg text-gray-700">
-                {product.technology ||
-                  "Cloud-native, scalable, secure architecture built for performance and future growth."}
-              </p>
-            </motion.div>
-
-            <motion.div
-              className="bg-linear-to-br from-amber-50 to-orange-50 p-8 rounded-2xl border border-amber-100 shadow-sm"
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                Delivery Model
-              </h3>
-              <p className="text-lg text-gray-700">
-                {product.delivery ||
-                  "Agile development with clear milestones, regular demos, and transparent progress tracking."}
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Key Capabilities */}
-      <section
-        id="capabilities"
-        className="py-20 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-gray-50 to-white"
-      >
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-5">
-              Key Application Types
-            </h2>
-            <p className="text-xl text-gray-600">
-              Tailored solutions for your exact business needs
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {product.keyCapabilities.map((cap, idx) => (
+        <meta
+          name="keywords"
+          content="custom software development, enterprise application development, web application development services"
+        />
+      </Helmet>
+      <div className="min-h-screen bg-white">
+        {/* Hero */}
+        <section className="relative py-8 md:py-10 lg:py-12  bg-linear-to-b from-amber-50 to-white overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* LEFT CONTENT */}
               <motion.div
-                key={idx}
-                className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-md hover:border-amber-200 transition-all duration-300 group"
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="text-center lg:text-left"
               >
-                <div className="flex items-start gap-4">
-                  {idx === 0 && (
-                    <Smartphone className="w-7 h-7 text-amber-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-                  )}
-                  {idx === 1 && (
-                    <Monitor className="w-7 h-7 text-amber-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-                  )}
-                  {idx === 2 && (
-                    <Code className="w-7 h-7 text-amber-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-                  )}
-                  {idx === 3 && (
-                    <Cloud className="w-7 h-7 text-amber-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-                  )}
-                  <span className="text-lg font-medium text-gray-800">
-                    {cap}
-                  </span>
+                <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white rounded-full text-amber-700 font-medium border border-amber-100 shadow-sm">
+                  <AppWindow className="w-5 h-5" />
+                  Custom Development Solution
+                </div>
+
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold leading-tight mb-6 text-gray-900">
+                  {product.title}
+                </h1>
+
+                <p className="text-lg md:text-xl text-gray-700 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
+                  {product.subtitle}
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
+                  <motion.a
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-amber-600 to-orange-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.96 }}
+                  >
+                    Start Your Custom Project
+                    <ArrowRight className="w-5 h-5" />
+                  </motion.a>
+
+                  <motion.a
+                    href="#capabilities"
+                    className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-amber-600 text-amber-700 rounded-xl font-semibold bg-white hover:bg-amber-50 transition-all duration-300"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.96 }}
+                  >
+                    Explore Capabilities
+                  </motion.a>
                 </div>
               </motion.div>
-            ))}
+
+              {/* RIGHT IMAGE */}
+              <motion.div
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.9 }}
+                className="flex justify-center lg:justify-end"
+              >
+                <img
+                  src={bannerImg}
+                  alt="Custom Application Development"
+                  className="w-full max-w-md lg:max-w-lg max-h-125 object-contain"
+                />
+              </motion.div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Our Projects Gallery */}
-      <ProjectGallery projects={projectArray} />
+        {/* Main Description */}
+        <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <motion.p
+              className="text-xl md:text-2xl leading-relaxed text-gray-700 text-center max-w-4xl mx-auto"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              {product.detailedDescription}
+            </motion.p>
 
-      {/* Final CTA */}
-      <CTASection
-        headline="Ready to Build Your Custom Solution?"
-        subtext="From dealer apps to loyalty portals and enterprise dashboards — get a tailored, scalable application built exactly for your business."
-        primaryCta="Start Your Project"
-        secondaryCta="Book Free Consultation"
-        primaryLink="/contact"
-        secondaryLink="/contact"
-      />
-    </div>
+            {/* Technology & Delivery Highlights */}
+            <div className="mt-12 grid md:grid-cols-2 gap-8">
+              <motion.div
+                className="bg-linear-to-br from-amber-50 to-orange-50 p-8 rounded-2xl border border-amber-100 shadow-sm"
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                  Technology Stack
+                </h3>
+                <p className="text-lg text-gray-700">
+                  {product.technology ||
+                    "Cloud-native, scalable, secure architecture built for performance and future growth."}
+                </p>
+              </motion.div>
+
+              <motion.div
+                className="bg-linear-to-br from-amber-50 to-orange-50 p-8 rounded-2xl border border-amber-100 shadow-sm"
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                  Delivery Model
+                </h3>
+                <p className="text-lg text-gray-700">
+                  {product.delivery ||
+                    "Agile development with clear milestones, regular demos, and transparent progress tracking."}
+                </p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Key Capabilities */}
+        <section
+          id="capabilities"
+          className="py-20 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-gray-50 to-white"
+        >
+          <div className="max-w-6xl mx-auto">
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-5">
+                Key Application Types
+              </h2>
+              <p className="text-xl text-gray-600">
+                Tailored solutions for your exact business needs
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {product.keyCapabilities.map((cap, idx) => (
+                <motion.div
+                  key={idx}
+                  className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-md hover:border-amber-200 transition-all duration-300 group"
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: idx * 0.1 }}
+                >
+                  <div className="flex items-start gap-4">
+                    {idx === 0 && (
+                      <Smartphone className="w-7 h-7 text-amber-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                    )}
+                    {idx === 1 && (
+                      <Monitor className="w-7 h-7 text-amber-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                    )}
+                    {idx === 2 && (
+                      <Code className="w-7 h-7 text-amber-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                    )}
+                    {idx === 3 && (
+                      <Cloud className="w-7 h-7 text-amber-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                    )}
+                    <span className="text-lg font-medium text-gray-800">
+                      {cap}
+                    </span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Our Projects Gallery */}
+        <ProjectGallery projects={projectArray} />
+
+        {/* Final CTA */}
+        <CTASection
+          headline="Ready to Build Your Custom Solution?"
+          subtext="From dealer apps to loyalty portals and enterprise dashboards — get a tailored, scalable application built exactly for your business."
+          primaryCta="Start Your Project"
+          secondaryCta="Book Free Consultation"
+          primaryLink="/contact"
+          secondaryLink="/contact"
+        />
+      </div>
+    </>
   );
 }

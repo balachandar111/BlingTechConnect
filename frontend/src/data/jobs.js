@@ -7,7 +7,7 @@ export const jobs = [
     department: "Engineering",
     location: "Remote",
     experience: "5+ years",
-    salary: "120,000 - 150,000",
+    // salary: "120,000 - 150,000",
     description:
       "We're looking for an experienced Full Stack Developer to build scalable web applications using React and Node.js.",
     responsibilities: [
@@ -39,7 +39,7 @@ export const jobs = [
     department: "Infrastructure",
     location: "Hybrid",
     experience: "3+ years",
-    salary: "100,000 - 130,000",
+    // salary: "100,000 - 130,000",
     description:
       "Join our DevOps team to manage and optimize our cloud infrastructure using AWS and Docker.",
     responsibilities: [
@@ -71,7 +71,7 @@ export const jobs = [
     department: "Engineering",
     location: "On-site",
     experience: "2+ years",
-    salary: "90,000 - 120,000",
+    // salary: "90,000 - 120,000",
     description:
       "Develop innovative mobile applications for iOS and Android platforms using React Native.",
     responsibilities: [
@@ -105,7 +105,7 @@ export const jobs = [
     department: "Human Resources",
     location: "Hybrid",
     experience: "5+ years",
-    salary: "70,000 - 95,000",
+    // salary: "70,000 - 95,000",
     description:
       "Lead our HR initiatives, manage talent acquisition, and develop company culture strategies.",
     responsibilities: [
@@ -137,7 +137,7 @@ export const jobs = [
     department: "Human Resources",
     location: "Remote",
     experience: "2+ years",
-    salary: "50,000 - 70,000",
+    // salary: "50,000 - 70,000",
     description:
       "Source and recruit top talent for our growing engineering and business teams.",
     responsibilities: [
@@ -169,7 +169,7 @@ export const jobs = [
     department: "Human Resources",
     location: "On-site",
     experience: "3+ years",
-    salary: "65,000 - 85,000",
+    // salary: "65,000 - 85,000",
     description:
       "Create and deliver training programs to develop our team's skills and competencies.",
     responsibilities: [
@@ -203,7 +203,7 @@ export const jobs = [
     department: "Sales",
     location: "Hybrid",
     experience: "4+ years",
-    salary: "80,000 - 150,000 + Commission",
+    // salary: "80,000 - 150,000 + Commission",
     description:
       "Sell enterprise solutions to large organizations and manage key accounts with significant revenue potential.",
     responsibilities: [
@@ -235,7 +235,7 @@ export const jobs = [
     department: "Sales",
     location: "Remote",
     experience: "1+ years",
-    salary: "45,000 - 65,000 + Commission",
+    // salary: "45,000 - 65,000 + Commission",
     description:
       "Develop new business opportunities by prospecting and qualifying leads for our sales team.",
     responsibilities: [
@@ -267,7 +267,7 @@ export const jobs = [
     department: "Sales",
     location: "On-site",
     experience: "6+ years",
-    salary: "100,000 - 180,000 + Commission",
+    // salary: "100,000 - 180,000 + Commission",
     description:
       "Lead and manage a regional sales team to exceed revenue targets and expand market presence.",
     responsibilities: [

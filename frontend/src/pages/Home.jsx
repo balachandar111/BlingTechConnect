@@ -10,6 +10,7 @@ import ProductsSection from "../components/ProductsSection";
 import IndustriesSection from "../components/IndustriesSection";
 import WhyChooseSection from "../components/WhyChooseSection";
 import SolutionsSection from "../components/SolutionsSection";
+import { Helmet } from "react-helmet-async";
 
 export default function Home() {
   useEffect(() => {
@@ -17,27 +18,48 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
-      <HeroCarousel />
-      <HeroRevolutionSection />
-      <AboutUsSection />
-      <SolutionsSection />
-      <FeaturesSection />
-      <ProductsSection />
-      <HowItWorksSection />
-      <IndustriesSection />
-      <WhyChooseSection />
-      <CaseStudiesSection />
+    <>
+      <Helmet>
+        <title>
+          Bling Tech Connect | Business Automation & Digital Transformation
+          Solutions
+        </title>
 
-      {/* CTA – Updated */}
-      <CTASection
-        headline="Ready to Revolutionize Your Brand’s Trust, Traceability & Loyalty?"
-        subtext="Secure supply chains, engage customers directly via QR, and unlock measurable growth with our QR-based intelligence platform."
-        primaryCta="Get a Demo"
-        secondaryCta="Book Free Consultation"
-        primaryLink="/contact"
-        secondaryLink="/contact"
-      />
-    </div>
+        <meta
+          name="description"
+          content="Bling Tech Connect provides anti-counterfeit systems, track & trace, digital warranty platforms, RFID inventory solutions, AI chatbot, and enterprise software development."
+        />
+
+        <meta
+          name="keywords"
+          content="Bling Tech Connect, digital transformation solutions, RFID inventory system, anti counterfeit solution, digital warranty platform, track and trace system, AI chatbot, enterprise software development"
+        />
+
+        <link rel="canonical" href="https://blingtechconnect.com/" />
+      </Helmet>
+
+      <div className="min-h-screen bg-white">
+        <HeroCarousel />
+        <HeroRevolutionSection />
+        <AboutUsSection />
+        <SolutionsSection />
+        <FeaturesSection />
+        <ProductsSection />
+        <HowItWorksSection />
+        <IndustriesSection />
+        <WhyChooseSection />
+        <CaseStudiesSection />
+
+        {/* CTA – Updated */}
+        <CTASection
+          headline="Ready to Revolutionize Your Brand’s Trust, Traceability & Loyalty?"
+          subtext="Secure supply chains, engage customers directly via QR, and unlock measurable growth with our QR-based intelligence platform."
+          primaryCta="Get a Demo"
+          secondaryCta="Book Free Consultation"
+          primaryLink="/contact"
+          secondaryLink="/contact"
+        />
+      </div>
+    </>
   );
 }
