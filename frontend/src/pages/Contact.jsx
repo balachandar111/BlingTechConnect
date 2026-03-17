@@ -306,6 +306,13 @@ export default function Contact() {
               </AnimatePresence>
             </motion.form>
           </div>
+          <div className="max-w-3xl mx-auto mt-6 px-2">
+            <p className="text-sm text-gray-500 text-center leading-relaxed">
+              By submitting this form, you agree to receive marketing
+              communications via WhatsApp, Email, SMS, or RCS. You can opt out
+              anytime.
+            </p>
+          </div>
         </section>
 
         {/* Google Map Section */}
