@@ -6,15 +6,15 @@ import CTASection from "../../components/CTASection";
 import { services } from "../../data/services";
 import { Helmet } from "react-helmet-async";
 
-import bannerImg from "../../../public/assets/dfb.png";
+import bannerImg from "/assets/dfb.png";
 
 const service = services.find(
   (s) => s.path === "/services/ecommerce-optimization",
 );
 
 const platformLogos = {
-  Amazon: "../../../public/assets/amazon.png",
-  Flipkart: "../../../public/assets/flipkart.png",
+  Amazon: "/assets/amazon.png",
+  Flipkart: "/assets/flipkart.png",
   // Meesho: "/logos/meesho.png",
 };
 

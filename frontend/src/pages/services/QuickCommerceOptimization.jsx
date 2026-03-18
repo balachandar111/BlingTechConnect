@@ -6,16 +6,16 @@ import CTASection from "../../components/CTASection";
 import { services } from "../../data/services";
 import { Helmet } from "react-helmet-async";
 
-import bannerImg from "../../../public/assets/efewrg.png";
+import bannerImg from "/assets/efewrg.png";
 
 const service = services.find(
   (s) => s.path === "/services/quick-commerce-optimization",
 );
 
 const platformLogos = {
-  Blinkit: "../../../public/assets/blinkit.png",
-  Zepto: "../../../public/assets/zepto.png",
-  Instamart: "../../../public/assets/swiggy.png",
+  Blinkit: "/assets/blinkit.png",
+  Zepto: "/assets/zepto.png",
+  Instamart: "/assets/swiggy.png",
 };
 
 export default function QuickCommerceOptimization() {
