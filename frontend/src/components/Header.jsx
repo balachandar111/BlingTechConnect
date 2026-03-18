@@ -15,6 +15,8 @@ import {
   AppWindow,
   Gift,
   ClipboardCheck,
+  ShoppingBag,
+  ShoppingCartIcon,
 } from "lucide-react";
 
 import logoDark from "/assets/logo-dark.png";
@@ -196,6 +198,20 @@ export default function Header() {
                 >
                   <PackageCheck className="w-5 h-5 text-indigo-600" />
                   Technology Gap Analysis
+                </Link>
+                <Link
+                  to="/services/quick-commerce-optimization"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <ShoppingBag className="w-5 h-5 text-indigo-600" />
+                  Quick Commerce Optimization
+                </Link>
+                <Link
+                  to="/services/ecommerce-optimization"
+                  className="flex items-center gap-3 px-5 py-3 hover:bg-indigo-50 transition"
+                >
+                  <ShoppingCartIcon className="w-5 h-5 text-indigo-600" />
+                  E-Commerce Optimization
                 </Link>
                 <Link
                   to="/services/erp-integration"
@@ -568,6 +584,20 @@ export default function Header() {
                             onClick={() => setIsMobileMenuOpen(false)}
                           >
                             Technology Gap Analysis
+                          </Link>
+                          <Link
+                            to="/services/quick-commerce-optimization"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            Quick Commerce Optimization
+                          </Link>
+                          <Link
+                            to="/services/ecommerce-optimization"
+                            className="block py-1 hover:text-indigo-600"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                          >
+                            E-Commerce Optimization
                           </Link>
                           <Link
                             to="/services/erp-integration"

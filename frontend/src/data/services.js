@@ -89,4 +89,43 @@ export const services = [
     ],
     path: "/services/ams",
   },
+  {
+    id: 7,
+    title: "Quick Commerce Optimization",
+    subtitle: "Win the 10-Minute Delivery Economy",
+    description:
+      "We help brands optimize their presence and performance on quick commerce platforms like Swiggy Instamart, Blinkit, and Zepto to drive visibility, conversions, and repeat purchases.",
+    icon: "Zap",
+    servicesInclude: [
+      "Platform onboarding & catalog optimization",
+      "Dark store assortment planning",
+      "Warehouse & inventory management",
+      "Pricing & promotion strategy",
+      "Ad campaign optimization (in-app visibility)",
+      "Fulfillment & last-mile alignment",
+      "Performance analytics & growth insights",
+    ],
+    partnerships: ["Instamart", "Blinkit", "Zepto"],
+    path: "/services/quick-commerce-optimization",
+  },
+  {
+    id: 8,
+    title: "E-commerce Optimization",
+    subtitle: "Maximize Visibility. Improve Conversions. Scale Profitably.",
+    description:
+      "We help brands grow and optimize their performance across leading e-commerce platforms like Amazon and Flipkart through data-driven strategies and operational excellence.",
+    icon: "ShoppingCart",
+    servicesInclude: [
+      "Marketplace onboarding & account management",
+      "Product listing & SEO optimization",
+      "Catalog & content enhancement (images, A+ content)",
+      "Pricing & promotions strategy",
+      "Ad campaign management (Amazon Ads, Flipkart Ads)",
+      "Order management & fulfillment optimization",
+      "Warehouse & inventory management",
+      "Performance analytics & conversion optimization",
+    ],
+    partnerships: ["Amazon", "Flipkart"],
+    path: "/services/ecommerce-optimization",
+  },
 ];

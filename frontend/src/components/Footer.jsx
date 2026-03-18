@@ -202,6 +202,24 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  to="/services/quick-commerce-optimization"
+                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
+                >
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  Quick Commerce Optimization
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/services/ecommerce-optimization"
+                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
+                >
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  E-Commerce Optimization
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/services/erp-integration"
                   className="flex items-center gap-2 hover:text-indigo-400 transition group"
                 >

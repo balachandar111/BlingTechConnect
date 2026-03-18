@@ -37,6 +37,8 @@ import BusinessStrategy from "../pages/services/BusinessStrategy.jsx";
 import ErpIntegration from "../pages/services/ErpIntegration.jsx";
 import CloudServices from "../pages/services/CloudServices.jsx";
 import Ams from "../pages/services/Ams.jsx";
+import QuickCommerceOptimization from "../pages/services/QuickCommerceOptimization.jsx";
+import EcommerceOptimization from "../pages/services/EcommerceOptimization.jsx";
 
 export default function AppRoutes() {
   return (
@@ -91,6 +93,14 @@ export default function AppRoutes() {
           <Route
             path="/services/business-strategy"
             element={<BusinessStrategy />}
+          />
+          <Route
+            path="/services/quick-commerce-optimization"
+            element={<QuickCommerceOptimization />}
+          />
+          <Route
+            path="/services/ecommerce-optimization"
+            element={<EcommerceOptimization />}
           />
 
           <Route

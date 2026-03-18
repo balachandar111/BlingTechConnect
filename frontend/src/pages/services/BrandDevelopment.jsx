@@ -108,7 +108,10 @@ export default function BrandDevelopment() {
         </section>
 
         {/* Services Include */}
-        <section className="py-20 px-5 bg-linear-to-b from-gray-50 to-white">
+        <section
+          id="services-in"
+          className="py-20 px-5 bg-linear-to-b from-gray-50 to-white"
+        >
           <div className="max-w-6xl mx-auto">
             <motion.h2
               className="text-4xl md:text-5xl font-bold text-center mb-12"
