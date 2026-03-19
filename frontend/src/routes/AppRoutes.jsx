@@ -115,8 +115,6 @@ export default function AppRoutes() {
           <Route path="/industries" element={<Industries />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/contact" element={<Contact />} />
-
-          {/* Optional: About page (add later when you create About.jsx) */}
           {/* <Route path="/about" element={<About />} /> */}
 
           <Route path="/terms" element={<TermsAndConditions />} />
