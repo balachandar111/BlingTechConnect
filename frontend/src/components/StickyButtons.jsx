@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUp, Mail, MessageCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
@@ -15,17 +15,37 @@ const StickyButtons = () => {
     navigate("/contact");
   };
 
-  // Show buttons only after scroll
+  const handleTawkClick = () => {
+    if (window.Tawk_API && window.Tawk_API.maximize) {
+      window.Tawk_API.maximize();
+    }
+  };
+
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 100);
     };
 
     window.addEventListener("scroll", handleScroll);
+
+    if (!document.getElementById("tawk-script")) {
+      window.Tawk_API = window.Tawk_API || {};
+      window.Tawk_LoadStart = new Date();
+      window.Tawk_API.onLoad = function () {
+        if (window.Tawk_API.hideWidget) {
+          window.Tawk_API.hideWidget();
+        }
+      };
+
+      const s1 = document.createElement("script");
+      s1.id = "tawk-script";
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/69c0dec31a2dff1c38b5bb48/1jkcmcb1b";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+      document.body.appendChild(s1);
+    }
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -35,7 +55,6 @@ const StickyButtons = () => {
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >
-      {/* Contact Button */}
       <button
         onClick={handleContactClick}
         className="bg-blue-600 text-[#fffbe9] p-3 rounded-full shadow-lg hover:bg-white hover:text-blue-600 transition-colors duration-300"
@@ -44,19 +63,24 @@ const StickyButtons = () => {
         <Mail className="h-6 w-6" />
       </button>
 
-      {/* WhatsApp Button */}
       <a
         href="https://wa.me/916374055932?text=Hello%20,%20I%20would%20like%20to%20inquire%20about%20your%20services"
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-blue-600 text-[#fffbe9] p-3 rounded-full shadow-lg hover:bg-white hover:text-green-400 transition-colors duration-300 focus:ring-2 focus:ring-offset-2 focus:ring-blue-500
-"
+        className="bg-blue-600 text-[#fffbe9] p-3 rounded-full shadow-lg hover:bg-white hover:text-green-400 transition-colors duration-300 focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
         title="Message us on WhatsApp"
       >
         <FaWhatsapp className="h-6 w-6" />
       </a>
 
-      {/* Scroll to Top Button */}
+      <button
+        onClick={handleTawkClick}
+        className="bg-blue-600 text-[#fffbe9] p-3 rounded-full shadow-lg hover:bg-white hover:text-blue-500 transition-colors duration-300"
+        title="Live Chat"
+      >
+        <MessageCircle className="h-6 w-6" />
+      </button>
+
       <button
         onClick={scrollToTop}
         className="bg-blue-600 text-[#fffbe9] p-3 rounded-full shadow-lg hover:bg-white hover:text-blue-500 transition-colors duration-300"
