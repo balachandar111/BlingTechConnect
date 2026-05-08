@@ -67,8 +67,8 @@ export default function Contact() {
       icon: MapPin,
       title: "Visit Us",
       value:
-        "Olympia Teknos Park, 5th Floor, South Phase,SIDCO Industrial Estate, Guindy, Chennai, Tamil Nadu 600032, India",
-      link: "https://maps.app.goo.gl/kcthqkuYRnEq5p3G6",
+        "SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126, 3rd Floor, 3rd Avenue, Anna Nagar, Chennai – 600 040, Tamil Nadu, India,",
+      link: "https://maps.app.goo.gl/ZeEkFMn7w3qwKE668",
     },
   ];
 
@@ -336,7 +336,7 @@ export default function Contact() {
             >
               <iframe
                 title="Bling Tech Connect"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.3421037813346!2d80.19856301116018!3d13.013873187252424!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526767a5965e53%3A0xf30421f1aa14eed6!2sBling%20Tech%20Connect%20OPC%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1770613076696!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15544.681453342773!2d80.1994007261203!3d13.088387145270227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526424513aab9d%3A0x924a769fbc797c5b!2sSenate%20Space!5e0!3m2!1sen!2sin!4v1778238342687!5m2!1sen!2sin"
                 width="1200"
                 height="450"
                 style={{ border: 0 }}

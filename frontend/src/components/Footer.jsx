@@ -40,6 +40,10 @@ export default function Footer() {
               />
             </Link>
 
+            <h6 className=" font-semibold text-white">
+              Bling Tech Connect OPC Pvt Ltd
+            </h6>
+
             <p className="text-gray-400 leading-relaxed max-w-xs">
               Empowering brands with QR-based traceability, anti-counterfeiting,
               and meaningful customer engagement.
@@ -305,8 +309,8 @@ export default function Footer() {
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-indigo-400 mt-1 shrink-0" />
                 <span>
-                  Olympia Teknos Park, 5th Floor, South Phase,SIDCO Industrial
-                  Estate, Guindy, Chennai, Tamil Nadu 600032, India
+                  SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126, 3rd Floor,
+                  3rd Avenue, Anna Nagar, Chennai – 600 040, Tamil Nadu, India,
                 </span>
               </div>
             </div>
@@ -315,7 +319,9 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
-          <p>© {currentYear} BlingTech Connect. All rights reserved.</p>
+          <p>
+            © {currentYear} Bling Tech Connect OPC Pvt Ltd. All rights reserved.
+          </p>
           <p className="mt-2 text-gray-400">
             Building trust, traceability, and loyalty — one QR scan at a time.
           </p>
