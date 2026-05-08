@@ -347,8 +347,8 @@ export default function Contact() {
             </motion.div>
 
             <p className="text-center text-gray-600 mt-6">
-              Olympia Teknos Park, 5th Floor, SIDCO Industrial Estate, Guindy,
-              Chennai – 600032
+              SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126, 3rd Floor, 3rd
+              Avenue, Anna Nagar, Chennai – 600 040, Tamil Nadu, India,
             </p>
           </div>
         </section>

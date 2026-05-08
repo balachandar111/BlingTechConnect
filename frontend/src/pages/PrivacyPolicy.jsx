@@ -329,11 +329,11 @@ export default function PrivacyPolicy() {
                                 Address
                               </p>
                               <p className="text-gray-700 dark:text-gray-300">
-                                Bling Tech Connect Pvt Ltd
+                                Bling Tech Connect OPC Pvt Ltd
                                 <br />
-                                Olympia Teknos Park, 5th Floor, South
-                                Phase,SIDCO Industrial Estate, Guindy, Chennai,
-                                Tamil Nadu 600032, India,
+                                SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126,
+                                3rd Floor, 3rd Avenue, Anna Nagar, Chennai – 600
+                                040, Tamil Nadu, India,
                               </p>
                             </div>
                           </div>
@@ -357,8 +357,8 @@ export default function PrivacyPolicy() {
 
         {/* Footer */}
         <div className="mt-16 pt-10 border-t border-gray-200 dark:border-gray-700 text-center text-sm text-gray-500 dark:text-gray-400">
-          © {new Date().getFullYear()} Bling Tech Connect Pvt Ltd. All rights
-          reserved.
+          © {new Date().getFullYear()} Bling Tech Connect OPC Pvt Ltd. All
+          rights reserved.
           <div className="mt-2">
             <Link
               to="/terms-and-conditions"
