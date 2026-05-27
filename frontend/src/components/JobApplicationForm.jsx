@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { X, Upload, CheckCircle, AlertCircle } from "lucide-react";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 export default function JobApplicationForm({ job, onClose, onSubmit }) {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -125,10 +127,10 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
       submitData.append("coverLetter", formData.coverLetter);
       submitData.append("resume", formData.resume);
 
-      // const response = await fetch('/api/applications', {
-      //   method: 'POST',
-      //   body: submitData,
-      // });
+      const res = await fetch(`${BASE_URL}/careers`, {
+        method: "POST",
+        body: submitData,
+      });
 
       setSubmitStatus("success");
       setTimeout(() => {

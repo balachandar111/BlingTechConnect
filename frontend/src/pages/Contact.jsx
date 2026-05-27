@@ -13,6 +13,8 @@ import {
 import CTASection from "../components/CTASection";
 import { Helmet } from "react-helmet-async";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 export default function Contact() {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -21,6 +23,7 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
     message: "",
   });
@@ -34,20 +37,33 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    try {
+      const res = await fetch(`${BASE_URL}/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
-    // Simulate API call (replace with real fetch/axios later)
-    setTimeout(() => {
-      console.log("Form submitted:", formData);
+      if (res.ok) {
+        setSubmitted(true);
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          company: "",
+          message: "",
+        });
+      } else {
+        setSuccess(false);
+      }
+    } catch (err) {
+      setSubmitted(false);
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-      setTimeout(() => {
-        setFormData({ name: "", email: "", company: "", message: "" });
-        setSubmitted(false);
-      }, 4000);
-    }, 1200);
+    }
   };
 
   const contactInfo = [
@@ -244,6 +260,20 @@ export default function Contact() {
                   onChange={handleChange}
                   className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
                   placeholder="Your Company Name"
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  phone
+                </label>
+                <input
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
+                  placeholder="Your phone Number"
                 />
               </div>
 
