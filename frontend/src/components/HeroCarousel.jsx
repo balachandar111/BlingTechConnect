@@ -11,6 +11,14 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const slides = [
   {
+    id: 0,
+    image: "/assets/7016010.jpg",
+    title: "Custom Digital Solutions",
+    subtitle: "Build, automate & scale with custom software.",
+    ctaText: "Get Started",
+    ctaLink: "/contact?type=demo",
+  },
+  {
     id: 1,
     image: "/assets/secure-your-products-mobile.png",
     title: "Secure Your Products",

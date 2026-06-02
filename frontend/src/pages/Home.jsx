@@ -11,6 +11,7 @@ import IndustriesSection from "../components/IndustriesSection";
 import WhyChooseSection from "../components/WhyChooseSection";
 import SolutionsSection from "../components/SolutionsSection";
 import { Helmet } from "react-helmet-async";
+import TechnologyOverview from "../components/TechnologyOverview";
 
 export default function Home() {
   useEffect(() => {
@@ -40,6 +41,7 @@ export default function Home() {
 
       <div className="min-h-screen bg-white">
         <HeroCarousel />
+        <TechnologyOverview />
         <HeroRevolutionSection />
         <AboutUsSection />
         <SolutionsSection />

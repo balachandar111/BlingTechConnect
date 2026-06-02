@@ -39,6 +39,7 @@ import CloudServices from "../pages/services/CloudServices.jsx";
 import Ams from "../pages/services/Ams.jsx";
 import QuickCommerceOptimization from "../pages/services/QuickCommerceOptimization.jsx";
 import EcommerceOptimization from "../pages/services/EcommerceOptimization.jsx";
+import SocialIntelligence from "../pages/solutions/SocialIntelligence.jsx";
 
 export default function AppRoutes() {
   return (
@@ -63,6 +64,10 @@ export default function AppRoutes() {
           <Route
             path="/solutions/retail-intelligence"
             element={<RetailIntelligence />}
+          />
+          <Route
+            path="/solutions/social-intelligence"
+            element={<SocialIntelligence />}
           />
           <Route
             path="/solutions/digital-warranty"
