@@ -17,6 +17,7 @@ import Careers from "../pages/Careers.jsx";
 
 import TermsAndConditions from "../pages/TermsAndConditions.jsx";
 import PrivacyPolicy from "../pages/PrivacyPolicy.jsx";
+import RefundPolicy from "../pages/RefundPolicy.jsx";
 import NotFound from "../pages/NotFound.jsx";
 
 import AntiCounterfeiting from "../pages/solutions/AntiCounterfeiting.jsx";
@@ -124,6 +125,7 @@ export default function AppRoutes() {
 
           <Route path="/terms" element={<TermsAndConditions />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/refund" element={<RefundPolicy />} />
 
           {/* Fallback */}
           <Route path="*" element={<NotFound />} />

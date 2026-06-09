@@ -366,6 +366,12 @@ export default function PrivacyPolicy() {
             >
               Terms & Conditions
             </Link>
+            <Link
+              to="refund policy"
+              className="text-indigo-600 dark:text-indigo-400 hover:underline mx-3"
+            >
+              Refund Policy
+            </Link>
             <span className="text-gray-400 dark:text-gray-600">•</span>
             <Link
               to="/contact"

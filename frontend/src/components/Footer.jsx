@@ -298,6 +298,14 @@ export default function Footer() {
                     Terms of Service
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    to="/refund"
+                    className="hover:text-indigo-400 transition"
+                  >
+                    Refund Policy
+                  </Link>
+                </li>
               </ul>
             </div>
 
