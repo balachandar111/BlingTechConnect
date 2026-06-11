@@ -20,7 +20,7 @@ const slides = [
   },
   {
     id: 1,
-    image: "/assets/secure-your-product.png",
+    image: "/assets/secure-your-product-light.png",
     title: "Secure Your Products",
     subtitle:
       "Advanced anti-counterfeiting & brand protection powered by intelligent QR & NFC",
