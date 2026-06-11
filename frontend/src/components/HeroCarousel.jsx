@@ -12,7 +12,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 const slides = [
   {
     id: 0,
-    image: "/assets/7016010.jpg",
+    image: "/assets/custom-solutions.png",
     title: "Custom Digital Solutions",
     subtitle: "Build, automate & scale with custom software.",
     ctaText: "Get Started",
@@ -20,7 +20,7 @@ const slides = [
   },
   {
     id: 1,
-    image: "/assets/secure-your-products-mobile.png",
+    image: "/assets/secure-your-product.png",
     title: "Secure Your Products",
     subtitle:
       "Advanced anti-counterfeiting & brand protection powered by intelligent QR & NFC",
@@ -38,7 +38,7 @@ const slides = [
   },
   {
     id: 3,
-    image: "/assets/engage-and-reward-customers.png",
+    image: "/assets/custom-reward.png",
     title: "Engage & Reward Customers",
     subtitle:
       "Turn scans into loyalty — personalized rewards, gamification & insights",
