@@ -62,9 +62,8 @@ const StickyButtons = () => {
       >
         <Mail className="h-6 w-6" />
       </button>
-
       <a
-        href="https://wa.me/916374055932?text=Hello%20,%20I%20would%20like%20to%20inquire%20about%20your%20services"
+        href="https://wa.me/917871190213?text=Hello%20,%20I%20would%20like%20to%20inquire%20about%20your%20services"
         target="_blank"
         rel="noopener noreferrer"
         className="bg-blue-600 text-[#fffbe9] p-3 rounded-full shadow-lg hover:bg-white hover:text-green-400 transition-colors duration-300 focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
@@ -72,7 +71,6 @@ const StickyButtons = () => {
       >
         <FaWhatsapp className="h-6 w-6" />
       </a>
-
       <button
         onClick={handleTawkClick}
         className="bg-blue-600 text-[#fffbe9] p-3 rounded-full shadow-lg hover:bg-white hover:text-blue-500 transition-colors duration-300"
@@ -80,7 +78,6 @@ const StickyButtons = () => {
       >
         <MessageCircle className="h-6 w-6" />
       </button>
-
       <button
         onClick={scrollToTop}
         className="bg-blue-600 text-[#fffbe9] p-3 rounded-full shadow-lg hover:bg-white hover:text-blue-500 transition-colors duration-300"
