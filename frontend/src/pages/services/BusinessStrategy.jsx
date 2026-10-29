@@ -39,7 +39,9 @@ export default function BusinessStrategy() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero */}
-      <section className="relative py-8 md:py-10 lg:py-12 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-emerald-50 via-teal-50 to-cyan-50">
+      <section className="relative py-14 md:py-16 lg:py-20 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-emerald-50 via-teal-50 to-cyan-50">
+        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
+        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-emerald-300/25 blur-3xl animate-blob" aria-hidden />
         <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -47,7 +49,7 @@ export default function BusinessStrategy() {
             transition={{ duration: 0.9 }}
             className="w-full text-center md:text-left"
           >
-            <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white/70 backdrop-blur-sm rounded-full text-teal-700 font-medium border border-teal-100 shadow-sm">
+            <div className="inline-flex items-center gap-2.5 mb-6 pl-4 pr-5 py-2 bg-white/90 backdrop-blur rounded-full text-teal-700 text-sm font-semibold uppercase tracking-wider border border-teal-100 shadow-sm">
               <LineChart className="w-5 h-5" />
               Strategy & Growth Service
             </div>
@@ -56,15 +58,15 @@ export default function BusinessStrategy() {
               {service.title}
             </h1>
 
-            <p className="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto md:mx-0 leading-relaxed mb-10">
+            <p className="text-xl md:text-2xl text-slate-700 max-w-4xl mx-auto md:mx-0 leading-relaxed mb-10">
               {service.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-5 justify-center md:justify-start">
               <motion.a
                 href="/contact"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-teal-600 to-cyan-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:from-teal-700 hover:to-cyan-700 transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
+                className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-linear-to-r from-teal-600 to-cyan-600 text-white rounded-xl font-semibold shadow-lg shadow-teal-600/25 ring-1 ring-inset ring-white/15 hover:shadow-xl hover:from-teal-700 hover:to-cyan-700 transition-all duration-300"
+                whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
               >
                 Start Strategy Session
@@ -73,8 +75,8 @@ export default function BusinessStrategy() {
 
               <motion.a
                 href="#focus-areas"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-teal-600 text-teal-700 rounded-xl font-semibold hover:bg-teal-50 transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
+                className="inline-flex items-center justify-center gap-3 px-7 py-3.5 border border-slate-300 text-slate-800 rounded-xl font-semibold bg-white/80 shadow-sm hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700 transition-all duration-300"
+                whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
               >
                 See Focus Areas
@@ -85,10 +87,10 @@ export default function BusinessStrategy() {
       </section>
 
       {/* Main Description */}
-      <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
+      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
         <div className="max-w-5xl mx-auto">
           <motion.p
-            className="text-xl md:text-2xl leading-relaxed text-gray-700 text-center max-w-4xl mx-auto"
+            className="text-xl md:text-2xl leading-relaxed text-slate-700 text-center max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -102,7 +104,7 @@ export default function BusinessStrategy() {
       {/* Focus Areas */}
       <section
         id="focus-areas"
-        className="py-20 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-gray-50 to-white"
+        className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-slate-50 to-white"
       >
         <div className="max-w-6xl mx-auto">
           <motion.div
@@ -111,10 +113,10 @@ export default function BusinessStrategy() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-5">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
               Focus Areas
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg text-slate-600 leading-relaxed">
               Key pillars we build into every strategic plan
             </p>
           </motion.div>
@@ -123,7 +125,7 @@ export default function BusinessStrategy() {
             {service.focusAreas.map((area, idx) => (
               <motion.div
                 key={idx}
-                className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-md hover:border-teal-200 transition-all duration-300 group"
+                className="bg-white rounded-2xl p-7 shadow-soft border border-slate-200/80 hover:-translate-y-1 hover:shadow-lift hover:border-teal-200 transition-all duration-300 group"
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -131,7 +133,7 @@ export default function BusinessStrategy() {
               >
                 <div className="flex items-start gap-4">
                   <Target className="w-7 h-7 text-teal-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-                  <span className="text-lg font-medium text-gray-800">
+                  <span className="text-lg font-medium text-slate-800">
                     {area}
                   </span>
                 </div>

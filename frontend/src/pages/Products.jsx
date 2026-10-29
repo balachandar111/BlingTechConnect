@@ -1,175 +1,136 @@
-import { motion } from "framer-motion";
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import {
+  Boxes,
+  ShieldCheck,
+  BarChart3,
+  Plug,
+  ArrowRight,
+  QrCode,
+  Nfc,
+  Fingerprint,
+  Link2,
+  Radio,
+  MessageSquare,
+  Globe,
+  Smartphone,
+} from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import CTASection from "../components/CTASection";
+import PageHeader, { btnPrimary, btnSecondary } from "../components/ui/PageHeader";
+import SectionHeading from "../components/ui/SectionHeading";
+import Reveal from "../components/ui/Reveal";
 import { products } from "../data/products";
+
+const pillars = [
+  { icon: ShieldCheck, title: "Authentication", text: "Verify product authenticity" },
+  { icon: BarChart3, title: "Analytics", text: "Gain actionable insights" },
+  { icon: Plug, title: "API", text: "Easy integration" },
+];
+
+const methods = [
+  { icon: QrCode, label: "QR Code" },
+  { icon: Nfc, label: "NFC" },
+  { icon: Fingerprint, label: "Hologram" },
+  { icon: Link2, label: "Blockchain" },
+  { icon: Radio, label: "RFID" },
+  { icon: MessageSquare, label: "SMS" },
+  { icon: Globe, label: "Web Portal" },
+  { icon: Smartphone, label: "Mobile App" },
+];
 
 export default function Products() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
   return (
     <div className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-br from-blue-50 to-indigo-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.h1
-            className="text-5xl sm:text-6xl font-bold text-gray-900 mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            Our Product Suite
-          </motion.h1>
-          <motion.p
-            className="text-2xl text-gray-600 mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            Integrated solutions for complete brand protection and product
-            verification
-          </motion.p>
-        </div>
-      </section>
+      <PageHeader
+        icon={Boxes}
+        eyebrow="Product Suite"
+        title="Our Product"
+        highlight="Suite"
+        subtitle="Integrated solutions for complete brand protection and product verification."
+        crumbs={[{ label: "Products" }]}
+      >
+        <a href="#products" className={btnPrimary}>
+          Browse Products
+          <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+        </a>
+        <Link to="/contact" className={btnSecondary}>
+          Talk to Sales
+        </Link>
+      </PageHeader>
 
-      {/* Products Grid */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
+      {/* Products grid */}
+      <section id="products" className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 scroll-mt-20">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            {products.map((product) => (
-              <motion.div key={product.id} variants={itemVariants}>
+          <SectionHeading
+            eyebrow="What we offer"
+            title="Everything you need to"
+            highlight="protect & grow"
+            subtitle="Pick a single product or combine them into one connected platform."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {products.map((product, i) => (
+              <Reveal key={product.id} delay={(i % 4) * 0.07} className="h-full">
                 <ProductCard {...product} />
-              </motion.div>
+              </Reveal>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Integration Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <motion.h2
-            className="text-4xl font-bold text-gray-900 mb-12 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Seamless Integration
-          </motion.h2>
-
-          <motion.div
-            className="bg-white rounded-xl p-12 shadow-lg border border-gray-200"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="text-lg text-gray-600 mb-8 text-center leading-relaxed">
-              All our products work together seamlessly to provide a unified
-              brand protection ecosystem. Integrate one component or build a
-              complete solution tailored to your needs.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🔐</span>
+      {/* Integration */}
+      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-slate-50 to-white">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeading
+            eyebrow="One ecosystem"
+            title="Seamless"
+            highlight="Integration"
+            subtitle="All our products work together to provide a unified brand protection ecosystem. Integrate one component or build a complete solution tailored to your needs."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {pillars.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.08}>
+                <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:border-indigo-200">
+                  <span className="mx-auto grid place-items-center w-14 h-14 rounded-xl bg-indigo-50 text-indigo-600">
+                    <p.icon className="w-7 h-7" strokeWidth={1.8} />
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold text-slate-900">{p.title}</h3>
+                  <p className="mt-1.5 text-slate-600">{p.text}</p>
                 </div>
-                <h3 className="font-bold text-gray-900 mb-2">Authentication</h3>
-                <p className="text-gray-600">Verify product authenticity</p>
-              </div>
-              <div className="text-center">
-                <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">📊</span>
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">Analytics</h3>
-                <p className="text-gray-600">Gain actionable insights</p>
-              </div>
-              <div className="text-center">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🔗</span>
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">API</h3>
-                <p className="text-gray-600">Easy integration</p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Supported Methods */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <motion.h2
-            className="text-4xl font-bold text-gray-900 mb-12 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Verification Methods
-          </motion.h2>
-
-          <motion.div
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {[
-              "QR Code",
-              "NFC",
-              "Hologram",
-              "Blockchain",
-              "RFID",
-              "SMS",
-              "Web Portal",
-              "Mobile App",
-            ].map((method, idx) => (
-              <motion.div
-                key={idx}
-                className="bg-linear-to-br from-blue-50 to-indigo-50 rounded-xl p-6 text-center border border-blue-200"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              >
-                <p className="font-semibold text-gray-900">{method}</p>
-              </motion.div>
+              </Reveal>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* Verification methods */}
+      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12">
+        <div className="max-w-5xl mx-auto">
+          <SectionHeading
+            eyebrow="Flexible by design"
+            title="Verification"
+            highlight="Methods"
+            subtitle="Choose the technology that fits your product and your customers."
+          />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+            {methods.map((m, i) => (
+              <Reveal key={m.label} delay={(i % 4) * 0.06}>
+                <div className="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lift">
+                  <span className="grid place-items-center w-10 h-10 shrink-0 rounded-lg bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
+                    <m.icon className="w-5 h-5" />
+                  </span>
+                  <span className="font-semibold text-slate-900">{m.label}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CTASection
         headline="Ready to Implement BlingTech?"
         subtext="Choose the products that fit your brand protection needs and get started today"

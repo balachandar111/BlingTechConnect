@@ -108,8 +108,7 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
                 <span className="text-slate-400 leading-relaxed">
-                  SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126, 3rd Floor, 3rd
-                  Avenue, Anna Nagar, Chennai – 600 040, Tamil Nadu, India
+                  Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial Estate, Saidapet, Chennai – 600 032, Tamil Nadu, India
                 </span>
               </li>
             </ul>

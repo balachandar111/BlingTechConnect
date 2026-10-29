@@ -41,26 +41,28 @@ export default function RefundPolicy() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-gray-50 to-white dark:from-gray-950 dark:to-gray-900">
+    <div className="min-h-screen bg-linear-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100 dark:bg-indigo-950 mb-4">
-            <Wallet className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
+        <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-indigo-600 via-blue-600 to-purple-700 px-6 py-12 md:px-12 md:py-16 text-center mb-12 shadow-2xl shadow-indigo-900/20">
+          <div className="absolute inset-0 bg-dots opacity-20" aria-hidden />
+          <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-white/10 blur-3xl" aria-hidden />
+          <div className="relative">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/15 ring-1 ring-white/30 backdrop-blur mb-5">
+              <Wallet className="w-8 h-8 text-white" />
+            </div>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+              Refund Policy
+            </h1>
+            <p className="mt-4 inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-indigo-50 ring-1 ring-white/25">
+              Last updated: June 09, 2026
+            </p>
           </div>
-
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white tracking-tight">
-            Refund Policy
-          </h1>
-
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
-            Last updated: June 09, 2026
-          </p>
         </div>
 
         {/* Quick Navigation */}
-        <div className="mb-12 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+        <div className="mb-12 p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+          <h2 className="text-xl font-semibold mb-4 text-slate-900 dark:text-white">
             <span className="text-indigo-600 dark:text-indigo-400">
               Quick Navigation
             </span>
@@ -71,7 +73,7 @@ export default function RefundPolicy() {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="px-4 py-2.5 rounded-lg bg-gray-50 dark:bg-gray-700/50 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-gray-700 dark:text-gray-300 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors text-sm"
+                className="px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-700/50 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors text-sm"
               >
                 {section.title}
               </a>
@@ -81,7 +83,7 @@ export default function RefundPolicy() {
 
         {/* Intro */}
         <div className="prose prose-indigo dark:prose-invert max-w-none mb-8">
-          <p className="text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+          <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">
             This Refund Policy explains the terms governing deposits, reward
             funds, subscriptions, and other payments made to Bling Tech Connect
             OPC Pvt Ltd ("Bling Tech Connect", "we", "our", or "us").
@@ -94,28 +96,28 @@ export default function RefundPolicy() {
             <div
               key={section.id}
               id={section.id}
-              className="scroll-mt-24 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden"
+              className="scroll-mt-24 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden"
             >
               <button
                 onClick={() => toggleSection(section.id)}
-                className="w-full px-6 py-5 flex items-center justify-between text-left bg-linear-to-r from-gray-50 to-white dark:from-gray-800 dark:to-gray-800 hover:from-indigo-50 dark:hover:from-indigo-950/30 transition-colors"
+                className="w-full px-6 py-5 flex items-center justify-between text-left bg-linear-to-r from-slate-50 to-white dark:from-slate-800 dark:to-slate-800 hover:from-indigo-50 dark:hover:from-indigo-950/30 transition-colors"
               >
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
                   {section.title}
                 </h2>
 
                 {openSections.has(section.id) ? (
                   <ChevronUp className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
                 ) : (
-                  <ChevronDown className="w-6 h-6 text-gray-500 dark:text-gray-400" />
+                  <ChevronDown className="w-6 h-6 text-slate-500 dark:text-slate-400" />
                 )}
               </button>
 
               {openSections.has(section.id) && (
-                <div className="px-6 pb-6 pt-2 border-t border-gray-100 dark:border-gray-700">
+                <div className="px-6 pb-6 pt-2 border-t border-slate-100 dark:border-slate-700">
                   {/* INTRO */}
                   {section.id === "intro" && (
-                    <p className="text-gray-700 dark:text-gray-300">
+                    <p className="text-slate-700 dark:text-slate-300">
                       By using our reward management platform, QR-based customer
                       engagement programs, SaaS solutions, or related services,
                       you agree to this Refund Policy.
@@ -124,7 +126,7 @@ export default function RefundPolicy() {
 
                   {/* REWARD FUNDS */}
                   {section.id === "reward-funds" && (
-                    <div className="space-y-4 text-gray-700 dark:text-gray-300">
+                    <div className="space-y-4 text-slate-700 dark:text-slate-300">
                       <p>
                         Organizations, brands, manufacturers, distributors, and
                         other business customers may deposit funds into their
@@ -141,7 +143,7 @@ export default function RefundPolicy() {
 
                   {/* DISTRIBUTION */}
                   {section.id === "distribution" && (
-                    <div className="space-y-4 text-gray-700 dark:text-gray-300">
+                    <div className="space-y-4 text-slate-700 dark:text-slate-300">
                       <p>
                         Rewards are distributed to eligible end customers after
                         successful verification of:
@@ -165,7 +167,7 @@ export default function RefundPolicy() {
 
                   {/* UNUSED BALANCES */}
                   {section.id === "unused-balances" && (
-                    <div className="space-y-4 text-gray-700 dark:text-gray-300">
+                    <div className="space-y-4 text-slate-700 dark:text-slate-300">
                       <p>
                         Clients may request a refund of unused and unallocated
                         reward balances subject to:
@@ -190,7 +192,7 @@ export default function RefundPolicy() {
 
                   {/* NON REFUNDABLE */}
                   {section.id === "non-refundable" && (
-                    <ul className="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
+                    <ul className="list-disc pl-6 space-y-2 text-slate-700 dark:text-slate-300">
                       <li>Rewards already distributed</li>
                       <li>Subscription fees</li>
                       <li>Platform setup fees</li>
@@ -204,7 +206,7 @@ export default function RefundPolicy() {
 
                   {/* FRAUD */}
                   {section.id === "fraud" && (
-                    <div className="space-y-4 text-gray-700 dark:text-gray-300">
+                    <div className="space-y-4 text-slate-700 dark:text-slate-300">
                       <p>
                         We reserve the right to reject, reverse, suspend, or
                         investigate reward claims that are determined to be:
@@ -227,7 +229,7 @@ export default function RefundPolicy() {
 
                   {/* CANCELLATION */}
                   {section.id === "cancellation" && (
-                    <div className="space-y-4 text-gray-700 dark:text-gray-300">
+                    <div className="space-y-4 text-slate-700 dark:text-slate-300">
                       <p>If a client elects to cancel a campaign:</p>
 
                       <ul className="list-disc pl-6 space-y-2">
@@ -245,7 +247,7 @@ export default function RefundPolicy() {
 
                   {/* PROCESSING */}
                   {section.id === "processing" && (
-                    <p className="text-gray-700 dark:text-gray-300">
+                    <p className="text-slate-700 dark:text-slate-300">
                       Approved refunds are typically processed within 15–30
                       business days, subject to financial reconciliation,
                       account verification, banking procedures, and applicable
@@ -255,7 +257,7 @@ export default function RefundPolicy() {
 
                   {/* DISPUTES */}
                   {section.id === "disputes" && (
-                    <div className="space-y-4 text-gray-700 dark:text-gray-300">
+                    <div className="space-y-4 text-slate-700 dark:text-slate-300">
                       <p>
                         Clients agree to contact Bling Tech Connect before
                         initiating any chargeback or payment dispute.
@@ -274,7 +276,7 @@ export default function RefundPolicy() {
 
                   {/* CHANGES */}
                   {section.id === "changes" && (
-                    <p className="text-gray-700 dark:text-gray-300">
+                    <p className="text-slate-700 dark:text-slate-300">
                       We may modify this Refund Policy at any time. Updates will
                       be posted on this page together with a revised "Last
                       Updated" date.
@@ -284,7 +286,7 @@ export default function RefundPolicy() {
                   {/* CONTACT */}
                   {section.id === "contact" && (
                     <div className="space-y-6">
-                      <p className="text-gray-700 dark:text-gray-300">
+                      <p className="text-slate-700 dark:text-slate-300">
                         For refund requests or reward fund settlement inquiries,
                         contact us:
                       </p>
@@ -293,7 +295,7 @@ export default function RefundPolicy() {
                         <div className="flex items-start gap-4 p-5 bg-indigo-50/50 dark:bg-indigo-950/30 rounded-lg">
                           <Mail className="w-6 h-6 text-indigo-600 dark:text-indigo-400 mt-1" />
                           <div>
-                            <p className="font-medium text-gray-900 dark:text-white">
+                            <p className="font-medium text-slate-900 dark:text-white">
                               Email
                             </p>
                             <a
@@ -308,16 +310,14 @@ export default function RefundPolicy() {
                         <div className="flex items-start gap-4 p-5 bg-indigo-50/50 dark:bg-indigo-950/30 rounded-lg">
                           <MapPin className="w-6 h-6 text-indigo-600 dark:text-indigo-400 mt-1" />
                           <div>
-                            <p className="font-medium text-gray-900 dark:text-white">
+                            <p className="font-medium text-slate-900 dark:text-white">
                               Address
                             </p>
 
-                            <p className="text-gray-700 dark:text-gray-300">
+                            <p className="text-slate-700 dark:text-slate-300">
                               Bling Tech Connect OPC Pvt Ltd
                               <br />
-                              SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126,
-                              3rd Floor, 3rd Avenue, Anna Nagar, Chennai –
-                              600040, Tamil Nadu, India
+                              Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial Estate, Saidapet, Chennai – 600 032, Tamil Nadu, India
                             </p>
                           </div>
                         </div>
@@ -339,7 +339,7 @@ export default function RefundPolicy() {
         </div>
 
         {/* Footer */}
-        <div className="mt-16 pt-10 border-t border-gray-200 dark:border-gray-700 text-center text-sm text-gray-500 dark:text-gray-400">
+        <div className="mt-16 pt-10 border-t border-slate-200 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400">
           © {new Date().getFullYear()} Bling Tech Connect OPC Pvt Ltd. All
           rights reserved.
           <div className="mt-2">
@@ -350,7 +350,7 @@ export default function RefundPolicy() {
               Privacy Policy
             </Link>
 
-            <span className="text-gray-400 dark:text-gray-600">•</span>
+            <span className="text-slate-400 dark:text-slate-600">•</span>
 
             <Link
               to="/terms-and-conditions"

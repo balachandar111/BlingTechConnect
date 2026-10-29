@@ -4,6 +4,7 @@ import { Briefcase, Users, TrendingUp } from "lucide-react";
 import JobCard from "../components/JobCard";
 import JobApplicationForm from "../components/JobApplicationForm";
 import CTASection from "../components/CTASection";
+import PageHeader from "../components/ui/PageHeader";
 import { jobs, jobCategories } from "../data/jobs";
 import { Helmet } from "react-helmet-async";
 
@@ -95,27 +96,14 @@ export default function Careers() {
       </Helmet>
       <div className="min-h-screen bg-white">
         {/* Hero Section */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-br from-blue-50 to-indigo-50">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.h1
-              className="text-5xl sm:text-6xl font-bold text-gray-900 mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              Join Our Team
-            </motion.h1>
-            <motion.p
-              className="text-2xl text-gray-600 mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              Build the future with us. We're looking for talented individuals
-              to join our growing team.
-            </motion.p>
-          </div>
-        </section>
+        <PageHeader
+          icon={Briefcase}
+          eyebrow="Careers"
+          title="Join Our"
+          highlight="Team"
+          subtitle="Build the future with us. We're looking for talented individuals to join our growing team."
+          crumbs={[{ label: "Careers" }]}
+        />
 
         {/* Stats Section */}
         <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
@@ -133,7 +121,7 @@ export default function Careers() {
                   <motion.div
                     key={idx}
                     variants={itemVariants}
-                    className={`bg-linear-to-br ${stat.color} rounded-2xl p-6 md:p-8 border border-gray-200 shadow-md hover:shadow-lg transition-shadow duration-300`}
+                    className={`bg-linear-to-br ${stat.color} rounded-2xl p-6 md:p-8 border border-slate-200/80 shadow-soft hover:shadow-lift transition-all duration-300`}
                   >
                     <div className="flex items-center gap-4">
                       <div className="p-3 rounded-xl bg-white">
@@ -142,10 +130,10 @@ export default function Careers() {
                         />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-gray-600">
+                        <p className="text-sm font-medium text-slate-600">
                           {stat.label}
                         </p>
-                        <p className="text-3xl font-bold text-gray-900">
+                        <p className="text-3xl font-bold text-slate-900">
                           {stat.value}
                         </p>
                       </div>
@@ -158,10 +146,10 @@ export default function Careers() {
         </section>
 
         {/* Filter Section */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <section id="job-listings" className="py-12 px-4 sm:px-6 lg:px-8 bg-slate-50 scroll-mt-20">
           <div className="max-w-6xl mx-auto">
             <motion.h2
-              className="text-3xl md:text-4xl font-bold text-gray-900 mb-8 text-center"
+              className="text-3xl md:text-4xl font-bold text-slate-900 mb-8 text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -180,12 +168,12 @@ export default function Careers() {
             >
               <motion.button
                 onClick={() => setSelectedCategory("All")}
-                className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
+                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                   selectedCategory === "All"
-                    ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white shadow-lg"
-                    : "bg-white text-gray-900 border-2 border-gray-300 hover:border-indigo-600"
+                    ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/25"
+                    : "bg-white text-slate-700 border border-slate-300 hover:border-indigo-400 hover:text-indigo-700"
                 }`}
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
               >
                 All Positions ({jobs.length})
@@ -199,12 +187,12 @@ export default function Careers() {
                   <motion.button
                     key={category}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
+                    className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                       selectedCategory === category
-                        ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white shadow-lg"
-                        : "bg-white text-gray-900 border-2 border-gray-300 hover:border-indigo-600"
+                        ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/25"
+                        : "bg-white text-slate-700 border border-slate-300 hover:border-indigo-400 hover:text-indigo-700"
                     }`}
-                    whileHover={{ scale: 1.05 }}
+                    whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.95 }}
                   >
                     {category} ({categoryCount})
@@ -238,11 +226,11 @@ export default function Careers() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
-                <Briefcase className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                <Briefcase className="w-16 h-16 text-slate-400 mx-auto mb-4" />
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">
                   No Positions Available
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-slate-600">
                   Check back soon for new opportunities!
                 </p>
               </motion.div>
@@ -251,10 +239,10 @@ export default function Careers() {
         </section>
 
         {/* Culture Section */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
           <div className="max-w-6xl mx-auto">
             <motion.h2
-              className="text-4xl font-bold text-gray-900 mb-12 text-center"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 mb-12 text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -305,12 +293,12 @@ export default function Careers() {
                 <motion.div
                   key={idx}
                   variants={itemVariants}
-                  className="bg-white rounded-2xl p-6 md:p-8 shadow-md hover:shadow-xl border border-gray-200 transition-all duration-300"
+                  className="bg-white rounded-2xl p-6 md:p-8 shadow-soft hover:shadow-lift hover:-translate-y-1 border border-slate-200/80 transition-all duration-300"
                 >
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  <h3 className="text-xl font-bold text-slate-900 mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-gray-700 leading-relaxed">
+                  <p className="text-slate-700 leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>

@@ -41,8 +41,10 @@ export default function EcommerceOptimization() {
 
       <div className="min-h-screen bg-white text-slate-800">
         {/* Hero */}
-        <section className="relative py-8 md:py-10 lg:py-12 bg-linear-to-b from-blue-50 to-white overflow-hidden">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <section className="relative py-14 md:py-16 lg:py-20 bg-linear-to-b from-blue-50 via-white to-white overflow-hidden">
+        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
+        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-blue-300/25 blur-3xl animate-blob" aria-hidden />
+          <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* LEFT CONTENT */}
               <motion.div
@@ -56,10 +58,10 @@ export default function EcommerceOptimization() {
                   E-commerce Optimization
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold leading-tight mb-6 text-gray-900">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-slate-900">
                   {service?.title ?? "E-commerce Optimization"}
                 </h1>
-                <p className="text-lg md:text-xl text-gray-700 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
+                <p className="text-lg md:text-xl text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
                   {service?.subtitle ??
                     "Win more sales on Amazon and Flipkart with optimized catalog, advertising, and conversion improvements."}
                 </p>
@@ -67,8 +69,8 @@ export default function EcommerceOptimization() {
                 <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
                   <motion.a
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
-                    whileHover={{ scale: 1.05 }}
+                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg shadow-blue-600/25 ring-1 ring-inset ring-white/15 hover:shadow-xl transition-all duration-300"
+                    whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
                   >
                     Scale Your Sales
@@ -76,9 +78,9 @@ export default function EcommerceOptimization() {
                   </motion.a>
                   <motion.a
                     href="#services-in"
-                    whileHover={{ scale: 1.05 }}
+                    whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
-                    className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-blue-600 text-blue-700 rounded-xl font-semibold bg-white hover:bg-blue-50 transition-all duration-300"
+                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 border border-slate-300 text-slate-800 rounded-xl font-semibold bg-white/80 shadow-sm hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition-all duration-300"
                   >
                     Explore Services
                   </motion.a>
@@ -102,10 +104,10 @@ export default function EcommerceOptimization() {
         </section>
 
         {/* Main Description */}
-        <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
           <div className="max-w-5xl mx-auto">
             <motion.p
-              className="text-xl md:text-2xl leading-relaxed text-gray-700 text-center max-w-4xl mx-auto"
+              className="text-xl md:text-2xl leading-relaxed text-slate-700 text-center max-w-4xl mx-auto"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -118,11 +120,11 @@ export default function EcommerceOptimization() {
 
         <section
           id="services-in"
-          className="py-20 px-5 bg-linear-to-b from-gray-50 to-white"
+          className="py-20 px-5 bg-linear-to-b from-slate-50 to-white"
         >
           <div className="max-w-6xl mx-auto">
             <motion.h2
-              className="text-4xl md:text-5xl font-bold text-center mb-12"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 text-center mb-12"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
             >
@@ -152,7 +154,7 @@ export default function EcommerceOptimization() {
         <section className="py-20 px-5 sm:px-8 bg-white text-center">
           <div className="max-w-5xl mx-auto">
             <motion.h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-gray-900"
+              className="text-3xl md:text-4xl font-bold mb-4 text-slate-900"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
             >

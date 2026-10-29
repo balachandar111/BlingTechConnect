@@ -11,6 +11,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import CTASection from "../components/CTASection";
+import PageHeader from "../components/ui/PageHeader";
 import { Helmet } from "react-helmet-async";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
@@ -83,8 +84,8 @@ export default function Contact() {
       icon: MapPin,
       title: "Visit Us",
       value:
-        "SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126, 3rd Floor, 3rd Avenue, Anna Nagar, Chennai – 600 040, Tamil Nadu, India,",
-      link: "https://maps.app.goo.gl/ZeEkFMn7w3qwKE668",
+        "Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial Estate, Saidapet, Chennai – 600 032, Tamil Nadu, India",
+      link: "https://www.google.com/maps/search/?api=1&query=Awfis%20Olympia%20Crystal%2C%2011-14%2C%20Thiru%20Vi%20Ka%20Industrial%20Estate%2C%20Saidapet%2C%20Chennai%2C%20Tamil%20Nadu%20600032",
     },
   ];
 
@@ -137,32 +138,17 @@ export default function Contact() {
       </Helmet>
       <div className="min-h-screen bg-white">
         {/* Hero */}
-        <section className="relative py-24 md:py-32 px-5 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-indigo-50 via-blue-50 to-purple-50">
-          <div className="max-w-5xl mx-auto text-center relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9 }}
-            >
-              <div className="inline-flex items-center gap-3 mb-6 px-6 py-2.5 bg-white/70 backdrop-blur-sm rounded-full text-indigo-700 font-medium border border-indigo-100 shadow-sm">
-                <Mail className="w-5 h-5" />
-                We're Here to Help
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6">
-                Get in Touch
-              </h1>
-
-              <p className="text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed">
-                Have questions about brand protection, traceability, loyalty, or
-                any of our solutions? Our team is ready to assist.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+        <PageHeader
+          icon={Mail}
+          eyebrow="We're Here to Help"
+          title="Get in"
+          highlight="Touch"
+          subtitle="Have questions about brand protection, traceability, loyalty, or any of our solutions? Our team is ready to assist."
+          crumbs={[{ label: "Contact" }]}
+        />
 
         {/* Contact Information */}
-        <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
               {contactInfo.map((info, idx) => {
@@ -171,7 +157,7 @@ export default function Contact() {
                   <motion.a
                     key={idx}
                     href={info.link}
-                    className="group bg-linear-to-br from-gray-50 to-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:border-indigo-200 transition-all duration-300 text-center flex flex-col items-center"
+                    className="group bg-linear-to-br from-slate-50 to-white rounded-2xl p-8 shadow-soft border border-slate-200/80 hover:shadow-lift hover:border-indigo-200 transition-all duration-300 text-center flex flex-col items-center"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -181,7 +167,7 @@ export default function Contact() {
                     <div className="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center mb-6 group-hover:bg-indigo-100 transition-colors">
                       <Icon className="w-8 h-8 text-indigo-600" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">
                       {info.title}
                     </h3>
                     <p className="text-indigo-600 font-medium group-hover:text-indigo-700 transition-colors">
@@ -195,10 +181,10 @@ export default function Contact() {
         </section>
 
         {/* Contact Form */}
-        <section className="py-20 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-gray-50 to-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-slate-50 to-white">
           <div className="max-w-3xl mx-auto">
             <motion.h2
-              className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-12 text-center"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -208,7 +194,7 @@ export default function Contact() {
 
             <motion.form
               onSubmit={handleSubmit}
-              className="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-gray-100"
+              className="bg-white rounded-3xl shadow-2xl shadow-indigo-900/10 p-8 md:p-12 border border-slate-200/70 ring-1 ring-slate-900/5"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -217,7 +203,7 @@ export default function Contact() {
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 {/* Name */}
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
                     Full Name *
                   </label>
                   <input
@@ -226,14 +212,14 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
+                    className="w-full px-5 py-4 border border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
                     placeholder="John Doe"
                   />
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-slate-700 mb-2">
                     Email Address *
                   </label>
                   <input
@@ -242,7 +228,7 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
+                    className="w-full px-5 py-4 border border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -250,7 +236,7 @@ export default function Contact() {
 
               {/* Company */}
               <div className="mb-6">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Company Name
                 </label>
                 <input
@@ -258,13 +244,13 @@ export default function Contact() {
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
-                  className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
+                  className="w-full px-5 py-4 border border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
                   placeholder="Your Company Name"
                 />
               </div>
 
               <div className="mb-6">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   phone
                 </label>
                 <input
@@ -272,14 +258,14 @@ export default function Contact() {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
+                  className="w-full px-5 py-4 border border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base"
                   placeholder="Your phone Number"
                 />
               </div>
 
               {/* Message */}
               <div className="mb-8">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Your Message *
                 </label>
                 <textarea
@@ -288,7 +274,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   rows="6"
-                  className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base resize-none"
+                  className="w-full px-5 py-4 border border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition text-base resize-none"
                   placeholder="Tell us about your brand protection needs, project scope, or any questions..."
                 />
               </div>
@@ -299,7 +285,7 @@ export default function Contact() {
                 disabled={loading || submitted}
                 className={`w-full py-4 px-8 rounded-xl font-bold text-lg shadow-md transition-all flex items-center justify-center gap-3 ${
                   loading
-                    ? "bg-gray-400 text-gray-700 cursor-wait"
+                    ? "bg-slate-400 text-slate-700 cursor-wait"
                     : submitted
                       ? "bg-green-600 text-white cursor-default"
                       : "bg-linear-to-r from-indigo-600 to-blue-600 text-white hover:from-indigo-700 hover:to-blue-700 hover:shadow-xl"
@@ -337,7 +323,7 @@ export default function Contact() {
             </motion.form>
           </div>
           <div className="max-w-3xl mx-auto mt-6 px-2">
-            <p className="text-sm text-gray-500 text-center leading-relaxed">
+            <p className="text-sm text-slate-500 text-center leading-relaxed">
               By submitting this form, you agree to receive marketing
               communications via WhatsApp, Email, SMS, or RCS. You can opt out
               anytime.
@@ -346,10 +332,10 @@ export default function Contact() {
         </section>
 
         {/* Google Map Section */}
-        <section className="py-20 px-5 sm:px-8 lg:px-12 bg-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
           <div className="max-w-6xl mx-auto">
             <motion.h2
-              className="text-4xl md:text-5xl font-bold text-gray-900 mb-10 text-center"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-10 text-center"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -358,7 +344,7 @@ export default function Contact() {
             </motion.h2>
 
             <motion.div
-              className="w-full h-105 rounded-2xl overflow-hidden shadow-xl border border-gray-100"
+              className="w-full h-105 rounded-2xl overflow-hidden shadow-xl border border-slate-100"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -366,7 +352,7 @@ export default function Contact() {
             >
               <iframe
                 title="Bling Tech Connect"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15544.681453342773!2d80.1994007261203!3d13.088387145270227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526424513aab9d%3A0x924a769fbc797c5b!2sSenate%20Space!5e0!3m2!1sen!2sin!4v1778238342687!5m2!1sen!2sin"
+                src="https://www.google.com/maps?q=Awfis%20Olympia%20Crystal%2C%2011-14%2C%20Thiru%20Vi%20Ka%20Industrial%20Estate%2C%20Saidapet%2C%20Chennai%2C%20Tamil%20Nadu%20600032&output=embed"
                 width="1200"
                 height="450"
                 style={{ border: 0 }}
@@ -376,18 +362,17 @@ export default function Contact() {
               ></iframe>
             </motion.div>
 
-            <p className="text-center text-gray-600 mt-6">
-              SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126, 3rd Floor, 3rd
-              Avenue, Anna Nagar, Chennai – 600 040, Tamil Nadu, India,
+            <p className="text-center text-slate-600 mt-6">
+              Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial Estate, Saidapet, Chennai – 600 032, Tamil Nadu, India
             </p>
           </div>
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 px-5 sm:px-8 lg:px-12 bg-gray-50">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-slate-50">
           <div className="max-w-4xl mx-auto">
             <motion.h2
-              className="text-4xl md:text-5xl font-bold text-gray-900 mb-12 text-center"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-12 text-center"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -399,7 +384,7 @@ export default function Contact() {
               {faqs.map((faq, idx) => (
                 <motion.div
                   key={idx}
-                  className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden"
+                  className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -407,13 +392,13 @@ export default function Contact() {
                 >
                   <button
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full px-6 py-5 text-left flex justify-between items-center font-medium text-lg text-gray-900 hover:bg-gray-50 transition"
+                    className="w-full px-6 py-5 text-left flex justify-between items-center font-medium text-lg text-slate-900 hover:bg-slate-50 transition"
                   >
                     {faq.question}
                     {openFaq === idx ? (
                       <ChevronUp className="w-6 h-6 text-indigo-600" />
                     ) : (
-                      <ChevronDown className="w-6 h-6 text-gray-500" />
+                      <ChevronDown className="w-6 h-6 text-slate-500" />
                     )}
                   </button>
 
@@ -426,7 +411,7 @@ export default function Contact() {
                         transition={{ duration: 0.3 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-5 text-gray-700 leading-relaxed">
+                        <div className="px-6 pb-5 text-slate-700 leading-relaxed">
                           {faq.answer}
                         </div>
                       </motion.div>
