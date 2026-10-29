@@ -17,7 +17,7 @@ import { Helmet } from "react-helmet-async";
 
 import bannerMobileImg from "/assets/ai-chatbot-banner-mobile.png";
 
-const product = products.find((p) => p.path === "/products/ai-chatbot");
+let product = products.find((p) => p.path === "/products/ai-chatbot");
 
 if (!product) {
   // Fallback in case data is missing

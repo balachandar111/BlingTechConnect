@@ -19,7 +19,7 @@ import { Helmet } from "react-helmet-async";
 import bannerImg from "/assets/engage-and-reward-customers.png";
 import workflowImg from "/assets/Customer-Engagement-Loyalty-Engine-workflow.png";
 
-const solution = solutions.find(
+let solution = solutions.find(
   (s) => s.path === "/solutions/customer-engagement",
 );
 

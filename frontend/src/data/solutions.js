@@ -98,7 +98,7 @@ export const solutions = [
       "Distributor scorecards",
       "Real-time sales signals",
     ],
-    path: "/solutions/retail-push",
+    path: "/solutions/retail-intelligence",
   },
   {
     id: 5,

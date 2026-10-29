@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight, CalendarCheck } from "lucide-react";
+import Reveal from "./ui/Reveal";
 
 export default function CTASection({
   headline = "Ready to Revolutionize Your Brand’s Trust, Traceability & Loyalty?",
@@ -10,82 +11,42 @@ export default function CTASection({
   secondaryLink = "/contact?type=consultation",
 }) {
   return (
-    <motion.section
-      className="relative py-20 md:py-28 px-5 sm:px-8 lg:px-12 overflow-hidden bg-linear-to-br from-indigo-600 via-blue-600 to-purple-700 text-white"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8 }}
-    >
-      {/* Subtle animated overlay for depth */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(255,255,255,0.15)_0%,transparent_50%)]"></div>
-      </div>
+    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-blue-600 to-purple-700 text-white">
+      <div className="absolute inset-0 bg-dots opacity-20" aria-hidden />
+      <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-white/10 blur-3xl animate-blob" aria-hidden />
+      <div className="absolute -bottom-32 -right-16 w-[28rem] h-[28rem] rounded-full bg-purple-400/20 blur-3xl animate-blob animation-delay-2000" aria-hidden />
 
-      <div className="relative max-w-5xl mx-auto text-center z-10">
-        <motion.h2
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight tracking-tight drop-shadow-md"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-        >
-          {headline}
-        </motion.h2>
+      <div className="relative max-w-4xl mx-auto px-6 py-20 md:py-28 text-center">
+        <Reveal>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight">
+            {headline}
+          </h2>
+          <p className="mt-6 text-lg md:text-xl text-indigo-100 leading-relaxed max-w-3xl mx-auto">
+            {subtext}
+          </p>
+        </Reveal>
 
-        <motion.p
-          className="text-lg sm:text-xl md:text-2xl font-light opacity-95 max-w-3xl mx-auto mb-10 md:mb-12 leading-relaxed"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          {subtext}
-        </motion.p>
-
-        <motion.div
-          className="flex flex-col sm:flex-row gap-5 md:gap-6 justify-center items-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-        >
-          {/* Primary CTA */}
-          <motion.a
-            href={primaryLink}
-            className="group relative inline-flex items-center gap-3 px-10 py-5 bg-white text-indigo-700 font-bold text-lg rounded-xl shadow-2xl hover:shadow-3xl hover:bg-linear-to-r hover:from-white hover:to-gray-50 transition-all duration-300 overflow-hidden"
-            whileHover={{ scale: 1.06, y: -4 }}
-            whileTap={{ scale: 0.97 }}
+        <Reveal delay={0.15} className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link
+            to={primaryLink}
+            className="group inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 text-lg font-semibold text-indigo-700 shadow-2xl shadow-indigo-950/30 hover:-translate-y-0.5 hover:bg-indigo-50 transition-all"
           >
-            <span>{primaryCta}</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-          </motion.a>
+            {primaryCta}
+            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link
+            to={secondaryLink}
+            className="group inline-flex items-center gap-2 rounded-xl border-2 border-white/70 px-8 py-4 text-lg font-semibold text-white hover:bg-white/15 hover:border-white transition-all"
+          >
+            <CalendarCheck className="w-5 h-5" />
+            {secondaryCta}
+          </Link>
+        </Reveal>
 
-          {/* Secondary CTA */}
-          {secondaryCta && (
-            <motion.a
-              href={secondaryLink}
-              className="group inline-flex items-center gap-3 px-10 py-5 border-2 border-white/80 text-white font-bold text-lg rounded-xl hover:bg-white/15 hover:border-white transition-all duration-300 backdrop-blur-sm"
-              whileHover={{ scale: 1.06, y: -4 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <CalendarCheck className="w-5 h-5" />
-              {secondaryCta}
-              <ArrowRight className="w-5 h-5 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-            </motion.a>
-          )}
-        </motion.div>
-
-        {/* Optional small trust line below buttons */}
-        <motion.p
-          className="mt-8 text-sm md:text-base opacity-80"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          No credit card required • Free consultation • Quick setup
-        </motion.p>
+        <p className="mt-8 text-sm text-indigo-100/80">
+          Talk to our team — we’ll map the platform to your brand.
+        </p>
       </div>
-    </motion.section>
+    </section>
   );
 }

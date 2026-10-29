@@ -1,10 +1,12 @@
-// src/components/CaseStudiesSection.jsx
-import { motion } from "framer-motion";
-import { TrendingUp, Package, Users, BarChart3 } from "lucide-react";
+import { TrendingUp } from "lucide-react";
+import SectionHeading from "./ui/SectionHeading";
+import Counter from "./ui/Counter";
+import Reveal from "./ui/Reveal";
 
 const caseStudies = [
   {
     title: "Tea Brand & Restock Campaign",
+    tag: "FMCG · Restock",
     stats: [
       "20% uplift in repeat orders within 30 days",
       "35% scan participation rate",
@@ -13,6 +15,7 @@ const caseStudies = [
   },
   {
     title: "Regional FMCG + Scratch Rewards",
+    tag: "FMCG · Rewards",
     stats: [
       "18% incremental purchase lift from scratch coupons",
       "12% new customer acquisition via referrals",
@@ -20,120 +23,55 @@ const caseStudies = [
   },
 ];
 
-const statIcons = {
-  uplift: TrendingUp,
-  conversion: TrendingUp,
-  participation: Users,
-  acquisition: Users,
-  orders: Package,
-  lift: TrendingUp,
-  rate: BarChart3,
-};
-
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.18 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 100, damping: 15 },
-  },
+// "20% uplift in…" -> { n: 20, suffix: "%", label: "uplift in…" }
+const parse = (s) => {
+  const m = s.match(/^(\d+)(%?)\s+(.*)$/);
+  return m ? { n: +m[1], suffix: m[2], label: m[3] } : { n: null, label: s };
 };
 
 export default function CaseStudiesSection() {
   return (
-    <section className="py-20 lg:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          className="text-center mb-16 lg:mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.9 }}
-        >
-          <span className="inline-block px-5 py-2 mb-5 text-sm font-semibold tracking-wider uppercase bg-green-100 text-green-700 rounded-full">
-            Real Results
-          </span>
+    <section id="results" className="relative py-20 lg:py-28 bg-slate-900 overflow-hidden">
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[50rem] h-[28rem] rounded-full bg-indigo-600/30 blur-3xl" aria-hidden />
+      <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
+        <SectionHeading
+          light
+          eyebrow="Real Results"
+          title="Proven"
+          highlight="Results"
+          subtitle="Real brands, real impact — see how our QR-powered solutions deliver measurable growth."
+        />
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-5 leading-tight">
-            Proven Results
-          </h2>
+        <div className="grid gap-6 lg:grid-cols-2">
+          {caseStudies.map((c, i) => (
+            <Reveal key={c.title} delay={i * 0.1}>
+              <article className="h-full rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur p-8 lg:p-10 transition-colors hover:bg-white/[0.07] hover:border-indigo-400/40">
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="text-xl lg:text-2xl font-bold text-white">{c.title}</h3>
+                  <span className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-200">
+                    <TrendingUp className="w-3.5 h-3.5" /> {c.tag}
+                  </span>
+                </div>
 
-          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
-            Real brands, real impact — see how our QR-powered solutions deliver
-            measurable growth.
-          </p>
-        </motion.div>
-
-        {/* Case studies grid */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12"
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {caseStudies.map((study, index) => (
-            <motion.div
-              key={index}
-              variants={item}
-              className="group relative bg-linear-to-br from-gray-50 to-white rounded-2xl p-8 lg:p-10 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100/70 flex flex-col"
-            >
-              {/* Accent line */}
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-green-400 via-emerald-500 to-teal-500 rounded-t-2xl" />
-
-              <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-8 group-hover:text-green-700 transition-colors">
-                {study.title}
-              </h3>
-
-              <ul className="space-y-5 grow">
-                {study.stats.map((stat, idx) => {
-                  // Simple keyword-based icon matching
-                  let Icon = TrendingUp;
-                  if (
-                    stat.toLowerCase().includes("conversion") ||
-                    stat.toLowerCase().includes("rate")
-                  ) {
-                    Icon = TrendingUp;
-                  } else if (
-                    stat.toLowerCase().includes("participation") ||
-                    stat.toLowerCase().includes("acquisition")
-                  ) {
-                    Icon = Users;
-                  } else if (
-                    stat.toLowerCase().includes("orders") ||
-                    stat.toLowerCase().includes("lift")
-                  ) {
-                    Icon = Package;
-                  }
-
-                  return (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-4 text-lg text-gray-700 leading-relaxed"
-                    >
-                      <div className="mt-1 shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
-                        <Icon
-                          className="w-5 h-5 text-green-600"
-                          strokeWidth={2.5}
-                        />
+                <dl className="mt-8 divide-y divide-white/10">
+                  {c.stats.map((s) => {
+                    const p = parse(s);
+                    return (
+                      <div key={s} className="flex items-center gap-5 py-4">
+                        {p.n !== null && (
+                          <dt className="w-28 shrink-0 text-4xl lg:text-5xl font-bold tabular-nums bg-gradient-to-r from-indigo-300 to-blue-300 bg-clip-text text-transparent">
+                            <Counter to={p.n} suffix={p.suffix} />
+                          </dt>
+                        )}
+                        <dd className="text-indigo-100 leading-snug">{p.label}</dd>
                       </div>
-                      <span>{stat}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </motion.div>
+                    );
+                  })}
+                </dl>
+              </article>
+            </Reveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -18,7 +18,7 @@ import { Helmet } from "react-helmet-async";
 
 import bannerImg from "/assets/rfid-inventory-management-banner-mobile.png";
 
-const product = products.find((p) => p.path === "/products/rfid-inventory");
+let product = products.find((p) => p.path === "/products/rfid-inventory");
 
 if (!product) {
   // Fallback in case data is missing

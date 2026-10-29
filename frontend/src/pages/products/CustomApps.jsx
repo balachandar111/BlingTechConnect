@@ -18,7 +18,7 @@ import { Helmet } from "react-helmet-async";
 import bannerImg from "/assets/custom-application-development-banner-mobile.png";
 import ProjectGallery from "../../components/ProjectGallery";
 
-const product = products.find((p) => p.path === "/products/custom-apps");
+let product = products.find((p) => p.path === "/products/custom-apps");
 
 if (!product) {
   // Fallback in case data is missing

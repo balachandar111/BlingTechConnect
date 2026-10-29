@@ -17,7 +17,7 @@ import { Helmet } from "react-helmet-async";
 import bannerImg from "/assets/retail-intelligence-banner-mobile.png";
 import workflowImg from "/assets/Retail-Push-Distributor-Intelligence-workflow.png";
 
-const solution = solutions.find((s) => s.path === "/solutions/retail-push");
+let solution = solutions.find((s) => s.path === "/solutions/retail-push");
 
 if (!solution) {
   // Fallback if data is missing

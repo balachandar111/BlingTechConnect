@@ -1,103 +1,49 @@
-import { motion } from "framer-motion";
-import * as LucideIcons from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import Icon from "./ui/Icon";
+import SpotlightCard from "./ui/SpotlightCard";
 
 export default function ProductCard({
   title,
   subtitle,
   description,
   icon,
-  keyCapabilities = [],
   bestFor = [],
-  businessImpact,
   cta = "Learn More",
   path,
 }) {
-  // Dynamic Lucide icon with fallback
-  const IconComponent = LucideIcons[icon] || LucideIcons.Package;
-
-  const navigate = useNavigate();
-
   return (
-    <motion.div
-      className="bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 h-full flex flex-col transition-all duration-300 group hover:shadow-2xl hover:border-indigo-200 hover:-translate-y-2"
-      whileHover={{ scale: 1.03 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ duration: 0.25 }}
+    <SpotlightCard
+      as={Link}
+      to={path}
+      className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-200 hover:shadow-lift"
     >
-      {/* Icon */}
-      <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-xl bg-linear-to-br from-indigo-50 to-blue-50 text-indigo-600 group-hover:from-indigo-100 group-hover:to-blue-100 transition-colors duration-300">
-        <IconComponent className="w-8 h-8" strokeWidth={1.8} />
-      </div>
+      <span className="grid place-items-center w-14 h-14 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+        <Icon name={icon} fallback="Package" className="w-7 h-7" strokeWidth={1.8} />
+      </span>
 
-      {/* Title & Subtitle */}
-      <h3 className="text-2xl font-bold text-gray-900 mb-2 group-hover:text-indigo-700 transition-colors">
+      <h3 className="mt-6 text-xl font-bold leading-snug text-slate-900 group-hover:text-indigo-700 transition-colors">
         {title}
       </h3>
-      {subtitle && (
-        <p className="text-lg font-medium text-indigo-600 mb-4">{subtitle}</p>
+      {subtitle && <p className="mt-1.5 font-medium text-indigo-600">{subtitle}</p>}
+      {description && (
+        <p className="mt-3 text-slate-600 leading-relaxed line-clamp-3">{description}</p>
       )}
 
-      {/* Description */}
-      {/* <p className="text-gray-600 leading-relaxed mb-6 grow">{description}</p> */}
-
-      {/* Key Capabilities (bullets) */}
-      {/* {keyCapabilities.length > 0 && (
-        <div className="mb-6">
-          <p className="text-sm font-semibold text-gray-500 mb-3">
-            Key Capabilities
-          </p>
-          <ul className="space-y-2 text-sm text-gray-700">
-            {keyCapabilities.slice(0, 5).map(
-              (
-                cap,
-                idx, // limit for space
-              ) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <LucideIcons.CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                  <span>{cap}</span>
-                </li>
-              ),
-            )}
-          </ul>
+      {bestFor?.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {bestFor.slice(0, 3).map((t) => (
+            <span key={t} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+              {t}
+            </span>
+          ))}
         </div>
-      )} */}
+      )}
 
-      {/* Business Impact / Best For */}
-      {/* {(businessImpact || bestFor?.length > 0) && (
-        <div className="mb-6">
-          {businessImpact && (
-            <p className="text-sm text-gray-700 mb-3 italic">
-              <span className="font-semibold">Impact:</span> {businessImpact}
-            </p>
-          )}
-          {bestFor?.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {bestFor.map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-medium"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      )} */}
-
-      {/* CTA */}
-
-      <motion.button
-        type="button"
-        onClick={() => navigate(path)}
-        className="w-full px-6 py-3 bg-linear-to-r from-indigo-600 to-blue-600 text-white rounded-xl font-semibold shadow-md hover:shadow-lg flex items-center justify-center gap-2"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-      >
+      <span className="mt-auto pt-6 inline-flex items-center font-semibold text-indigo-600 group-hover:text-indigo-800">
         {cta}
-        <LucideIcons.ArrowRight className="w-5 h-5" />
-      </motion.button>
-    </motion.div>
+        <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1.5" />
+      </span>
+    </SpotlightCard>
   );
 }

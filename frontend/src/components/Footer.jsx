@@ -1,349 +1,126 @@
-// src/components/Footer.jsx
-import { motion } from "framer-motion";
-import {
-  Twitter,
-  Instagram,
-  Linkedin,
-  Mail,
-  Phone,
-  MapPin,
-  ChevronRight,
-  ShieldCheck,
-  ShoppingCart,
-  Wrench,
-} from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { navSolutions, navProducts, navServices } from "../data/navigation";
 
 import logoLight from "/assets/logo_light.png";
 
+const linkCls =
+  "group inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white transition-colors";
+
+function Column({ title, items }) {
+  return (
+    <div>
+      <h4 className="text-sm font-semibold uppercase tracking-wider text-white">{title}</h4>
+      <ul className="mt-5 space-y-3">
+        {items.map((it) => (
+          <li key={it.to}>
+            <Link to={it.to} className={linkCls}>
+              <span className="relative">
+                {it.label}
+                <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-indigo-400 transition-all duration-300 group-hover:w-full" />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <motion.footer
-      className="bg-linear-to-b from-gray-900 to-gray-950 text-gray-300"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10 lg:gap-12">
-          {/* Brand & Tagline + Socials */}
-          <div className="space-y-6 md:col-span-1">
-            <Link to="/" className="flex items-center gap-2 group">
-              <img
-                src={logoLight}
-                alt="Bling Tech Connect"
-                width={100}
-                height={40}
-              />
+    <footer className="relative bg-slate-950 text-slate-300 overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent" />
+      <div className="absolute -top-40 right-0 w-[32rem] h-[32rem] rounded-full bg-indigo-700/10 blur-3xl" aria-hidden />
+
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-8">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
+          {/* Brand */}
+          <div className="space-y-5">
+            <Link to="/" aria-label="Bling Tech Connect – Home" className="inline-block">
+              <img src={logoLight} alt="Bling Tech Connect" width={100} height={40} />
             </Link>
-
-            <h6 className=" font-semibold text-white">
-              Bling Tech Connect OPC Pvt Ltd
-            </h6>
-
-            <p className="text-gray-400 leading-relaxed max-w-xs">
+            <p className="font-semibold text-white">Bling Tech Connect OPC Pvt Ltd</p>
+            <p className="text-sm leading-relaxed text-slate-400 max-w-xs">
               Empowering brands with QR-based traceability, anti-counterfeiting,
               and meaningful customer engagement.
             </p>
-
-            <div className="flex gap-6">
+            <div className="flex gap-3">
               <a
                 href="https://www.instagram.com/bling_reward/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-pink-400 transition-colors duration-200"
+                aria-label="Instagram"
+                className="grid place-items-center w-10 h-10 rounded-full border border-white/10 text-slate-400 hover:text-white hover:bg-pink-500/80 hover:border-transparent transition-all"
               >
-                <Instagram className="w-5 h-5" />
+                <FaInstagram className="w-4 h-4" />
               </a>
               <a
                 href="https://www.linkedin.com/company/bling-tech-connect-pvt-ltd/?originalSubdomain=in"
                 target="_blank"
-                rel="oopsenerr"
-                className="hover:text-indigo-400 transition-colors duration-200"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="grid place-items-center w-10 h-10 rounded-full border border-white/10 text-slate-400 hover:text-white hover:bg-indigo-600 hover:border-transparent transition-all"
               >
-                <Linkedin className="w-5 h-5" />
+                <FaLinkedinIn className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Solutions */}
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-indigo-400" />
-              Solutions
-            </h4>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <Link
-                  to="/solutions/anti-counterfeiting"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Anti-Counterfeiting
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/solutions/track-trace"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Track & Trace
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/solutions/customer-engagement"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Customer Engagement
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/solutions/retail-intelligence"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Retail Intelligence
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/solutions/social-intelligence"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Social Intelligence
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/solutions/digital-warranty"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Digital Warranty
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <Column title="Solutions" items={navSolutions} />
+          <Column title="Products" items={[{ label: "All Products", to: "/products" }, ...navProducts]} />
+          <Column title="Services" items={navServices} />
 
-          {/* Products */}
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-              <ShoppingCart className="w-5 h-5 text-indigo-400" />
-              Products
-            </h4>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <Link
-                  to="/products"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group font-medium"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  All Products →
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/products/dealer-order-management"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Dealer Order Management
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/products/ai-chatbot"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  AI Chatbot
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/products/rfid-inventory"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  RFID Inventory management
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/products/custom-apps"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Custom Application Development
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Services - NEW */}
-          <div>
-            <h4 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-              <Wrench className="w-5 h-5 text-indigo-400" />
-              Services
-            </h4>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <Link
-                  to="/services/brand-development"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Brand Development
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/tech-gap-analysis"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Technology Gap Analysis
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/quick-commerce-optimization"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Quick Commerce Optimization
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/ecommerce-optimization"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  E-Commerce Optimization
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/erp-integration"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  SAP / ERP Integration
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/cloud-services"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  Cloud Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/ams"
-                  className="flex items-center gap-2 hover:text-indigo-400 transition group"
-                >
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                  AMS
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company + Contact */}
+          {/* Company + contact */}
           <div className="space-y-8">
             <div>
-              <h4 className="text-lg font-semibold text-white mb-6">Company</h4>
-              <ul className="space-y-3 text-sm">
-                {/* <li>
-                  <Link
-                    to="/about"
-                    className="hover:text-indigo-400 transition"
-                  >
-                    About Us
-                  </Link>
-                </li> */}
-                <li>
-                  <Link
-                    to="/contact"
-                    className="hover:text-indigo-400 transition"
-                  >
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/privacy"
-                    className="hover:text-indigo-400 transition"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/terms"
-                    className="hover:text-indigo-400 transition"
-                  >
-                    Terms of Service
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/refund"
-                    className="hover:text-indigo-400 transition"
-                  >
-                    Refund Policy
-                  </Link>
-                </li>
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-white">Company</h4>
+              <ul className="mt-5 space-y-3">
+                {[
+                  ["/industries", "Industries"],
+                  ["/careers", "Careers"],
+                  ["/contact", "Contact Us"],
+                  ["/privacy", "Privacy Policy"],
+                  ["/terms", "Terms of Service"],
+                  ["/refund", "Refund Policy"],
+                ].map(([to, label]) => (
+                  <li key={to}>
+                    <Link to={to} className={linkCls}>{label}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            <div className="space-y-4 text-sm">
-              <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-indigo-400 shrink-0" />
-                <a
-                  href="mailto:support@blingreward.com"
-                  className="hover:text-indigo-400 transition wrap-break-words"
-                >
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-indigo-400 shrink-0" />
+                <a href="mailto:support@blingreward.com" className="hover:text-white transition-colors break-all">
                   support@blingreward.com
                 </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-indigo-400 shrink-0" />
-                <span>+91 7871190213</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-indigo-400 mt-1 shrink-0" />
-                <span>
-                  SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126, 3rd Floor,
-                  3rd Avenue, Anna Nagar, Chennai – 600 040, Tamil Nadu, India,
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-indigo-400 shrink-0" />
+                <a href="tel:+917871190213" className="hover:text-white transition-colors">+91 7871190213</a>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+                <span className="text-slate-400 leading-relaxed">
+                  SENATE SPACE (INDIA) PRIVATE LIMITED, No. W-126, 3rd Floor, 3rd
+                  Avenue, Anna Nagar, Chennai – 600 040, Tamil Nadu, India
                 </span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
-          <p>
-            © {currentYear} Bling Tech Connect OPC Pvt Ltd. All rights reserved.
-          </p>
-          <p className="mt-2 text-gray-400">
-            Building trust, traceability, and loyalty — one QR scan at a time.
-          </p>
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500">
+          <p>© {year} Bling Tech Connect OPC Pvt Ltd. All rights reserved.</p>
+          <p className="text-slate-400">Building trust, traceability, and loyalty — one QR scan at a time.</p>
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 }

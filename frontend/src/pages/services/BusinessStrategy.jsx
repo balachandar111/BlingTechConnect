@@ -12,7 +12,7 @@ import {
 import CTASection from "../../components/CTASection";
 import { services } from "../../data/services";
 
-const service = services.find((s) => s.path === "/services/business-strategy");
+let service = services.find((s) => s.path === "/services/business-strategy");
 
 if (!service) {
   // Fallback if data is missing

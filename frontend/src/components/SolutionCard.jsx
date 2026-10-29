@@ -1,65 +1,29 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import * as LucideIcons from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Icon from "./ui/Icon";
+import SpotlightCard from "./ui/SpotlightCard";
 
-export default function SolutionCard({
-  title,
-  subtitle,
-  description,
-  icon,
-  benefits = [],
-  path,
-}) {
-  // Dynamic Lucide icon
-  const IconComponent = LucideIcons[icon] || LucideIcons.Shield; // fallback
-
+export default function SolutionCard({ title, subtitle, description, icon, path }) {
   return (
-    <Link to={path} className="block h-full group">
-      <motion.div
-        className="bg-white rounded-2xl p-6 md:p-8 shadow-md border border-gray-100 h-full flex flex-col transition-all duration-300 group-hover:shadow-2xl group-hover:border-indigo-200 group-hover:-translate-y-2"
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.98 }}
-        transition={{ duration: 0.25 }}
-      >
-        {/* Icon */}
-        <div className="mb-6 inline-flex items-center justify-center w-14 h-14 rounded-xl bg-linear-to-br from-indigo-50 to-blue-50 text-indigo-600 group-hover:from-indigo-100 group-hover:to-blue-100 transition-colors duration-300">
-          <IconComponent className="w-8 h-8" strokeWidth={1.8} />
-        </div>
-
-        {/* Title & Subtitle */}
-        <h3 className="text-2xl font-bold text-gray-900 mb-2 group-hover:text-indigo-700 transition-colors">
-          {title}
-        </h3>
-        {subtitle && (
-          <p className="text-lg font-medium text-indigo-600 mb-4">{subtitle}</p>
-        )}
-
-        {/* Short description */}
-        {/* <p className="text-gray-600 leading-relaxed mb-6 grow">{description}</p> */}
-
-        {/* Benefits bullets (if provided) */}
-        {/* {benefits.length > 0 && (
-          <ul className="space-y-2 mb-6 text-sm text-gray-700">
-            {benefits.slice(0, 4).map(
-              (
-                benefit,
-                idx, // limit to 4 for space
-              ) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <LucideIcons.CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                  <span>{benefit}</span>
-                </li>
-              ),
-            )}
-          </ul>
-        )} */}
-
-        {/* CTA */}
-        <div className="flex items-center text-indigo-600 font-semibold group-hover:text-indigo-800 transition-colors mt-auto">
-          Learn More
-          <LucideIcons.ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
-        </div>
-      </motion.div>
-    </Link>
+    <SpotlightCard
+      as={Link}
+      to={path}
+      className="group block h-full rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-200 hover:shadow-lift"
+    >
+      <span className="grid place-items-center w-14 h-14 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+        <Icon name={icon} fallback="Shield" className="w-7 h-7" strokeWidth={1.8} />
+      </span>
+      <h3 className="mt-6 text-xl font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
+        {title}
+      </h3>
+      {subtitle && <p className="mt-1.5 font-medium text-indigo-600">{subtitle}</p>}
+      {description && (
+        <p className="mt-3 text-slate-600 leading-relaxed line-clamp-3">{description}</p>
+      )}
+      <span className="mt-6 inline-flex items-center font-semibold text-indigo-600 group-hover:text-indigo-800">
+        Learn More
+        <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1.5" />
+      </span>
+    </SpotlightCard>
   );
 }

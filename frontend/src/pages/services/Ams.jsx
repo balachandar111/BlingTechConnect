@@ -15,7 +15,7 @@ import { Helmet } from "react-helmet-async";
 
 import bannerImg from "/assets/AMS-mobile.png";
 
-const service = services.find((s) => s.path === "/services/ams");
+let service = services.find((s) => s.path === "/services/ams");
 
 if (!service) {
   // Fallback if data is missing

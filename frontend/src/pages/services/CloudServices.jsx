@@ -16,7 +16,7 @@ import { Helmet } from "react-helmet-async";
 
 import bannerImg from "/assets/Cloud-Services-mobile.png";
 
-const service = services.find((s) => s.path === "/services/cloud-services");
+let service = services.find((s) => s.path === "/services/cloud-services");
 
 if (!service) {
   // Fallback if data is missing

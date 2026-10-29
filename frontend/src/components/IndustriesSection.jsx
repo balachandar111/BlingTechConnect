@@ -1,65 +1,62 @@
-// src/components/IndustriesSection.jsx
-import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import IndustryCard from "./IndustryCard";
 import { industries } from "../data/industries";
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
 
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.14 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 110, damping: 14 },
-  },
-};
+const INITIAL = 8;
 
 export default function IndustriesSection() {
+  const [all, setAll] = useState(false);
+  const list = useMemo(() => (all ? industries : industries.slice(0, INITIAL)), [all]);
+
   return (
-    <section className="py-20 lg:py-28 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          className="text-center mb-16 lg:mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.9 }}
-        >
-          <span className="inline-block px-5 py-2 mb-5 text-sm font-semibold tracking-wider uppercase bg-purple-100 text-purple-700 rounded-full">
-            Who We Serve
-          </span>
+    <section id="industries" className="py-20 lg:py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Who We Serve"
+          title="Industries We"
+          highlight="Empower"
+          subtitle="Delivering QR-based traceability, anti-counterfeiting, and engagement solutions across high-value sectors."
+        />
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-5 leading-tight">
-            Industries We Empower
-          </h2>
-
-          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Delivering QR-based traceability, anti-counterfeiting, and
-            engagement solutions across high-value sectors.
-          </p>
+        <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <AnimatePresence>
+            {list.map((ind, i) => (
+              <motion.div
+                layout
+                key={ind.id}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
+              >
+                <IndustryCard {...ind} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </motion.div>
 
-        {/* Industries Grid */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 lg:gap-10"
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {industries.map((industry) => (
-            <motion.div key={industry.id} variants={item}>
-              <IndustryCard {...industry} />
-            </motion.div>
-          ))}
-        </motion.div>
+        <Reveal className="mt-12 flex flex-wrap items-center justify-center gap-4">
+          {industries.length > INITIAL && (
+            <button
+              onClick={() => setAll((v) => !v)}
+              className="rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all"
+            >
+              {all ? "Show fewer" : `Show all ${industries.length} industries`}
+            </button>
+          )}
+          <Link
+            to="/industries"
+            className="group inline-flex items-center gap-2 font-semibold text-indigo-600 hover:text-indigo-800"
+          >
+            Industry details
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,65 +1,46 @@
-// src/components/ProductsSection.jsx
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import ProductCard from "./ProductCard";
 import { products } from "../data/products";
-
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 110, damping: 14 },
-  },
-};
+import SectionHeading from "./ui/SectionHeading";
+import Reveal from "./ui/Reveal";
 
 export default function ProductsSection() {
   return (
-    <section className="py-20 lg:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          className="text-center mb-16 lg:mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.9 }}
-        >
-          <span className="inline-block px-5 py-2 mb-5 text-sm font-semibold tracking-wider uppercase bg-blue-100 text-blue-700 rounded-full">
-            Modular Tools
-          </span>
+    <section id="products" className="py-20 lg:py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Modular Tools"
+          title="Our"
+          highlight="Product Suite"
+          subtitle="From QR-powered loyalty to AI automation and RFID tracking — modular tools built for scalable growth."
+        />
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-5 leading-tight">
-            Our Product Suite
-          </h2>
+        {/* 6-col grid: rows of 3, and a last row of 2 stretches to fill (5 products) */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+          {products.map((p, i) => {
+            const lastTwo = products.length % 3 === 2 && i >= products.length - 2;
+            return (
+              <Reveal
+                key={p.id}
+                delay={(i % 3) * 0.08}
+                className={lastTwo ? "lg:col-span-3" : "lg:col-span-2"}
+              >
+                <ProductCard {...p} />
+              </Reveal>
+            );
+          })}
+        </div>
 
-          <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            From QR-powered loyalty to AI automation and RFID tracking — modular
-            tools built for scalable growth.
-          </p>
-        </motion.div>
-
-        {/* Products Grid */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {products.map((product) => (
-            <motion.div key={product.id} variants={item}>
-              <ProductCard {...product} />
-            </motion.div>
-          ))}
-        </motion.div>
+        <Reveal className="mt-12 text-center">
+          <Link
+            to="/products"
+            className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all"
+          >
+            View all products
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

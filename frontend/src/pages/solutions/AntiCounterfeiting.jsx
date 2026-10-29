@@ -16,7 +16,7 @@ import { Helmet } from "react-helmet-async";
 import bannerImg from "/assets/anti-counterfeiting-banner-mobile.png";
 import workflowImg from "/assets/Product-Authentication-Anti-Counterfeiting-workflow.png";
 
-const solution = solutions.find(
+let solution = solutions.find(
   (s) => s.path === "/solutions/anti-counterfeiting",
 );
 

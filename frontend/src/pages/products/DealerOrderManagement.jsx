@@ -15,7 +15,7 @@ import { Helmet } from "react-helmet-async";
 
 import bannerImg from "/assets/dealer-order-management-banner-mobile.png";
 
-const product = products.find(
+let product = products.find(
   (p) => p.path === "/products/dealer-order-management",
 );
 

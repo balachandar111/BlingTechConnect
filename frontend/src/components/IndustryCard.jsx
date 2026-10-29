@@ -1,29 +1,24 @@
-import { motion } from "framer-motion";
-import * as LucideIcons from "lucide-react";
+import Icon from "./ui/Icon";
 
 export default function IndustryCard({ title, icon, description }) {
-  // Dynamic Lucide icon with fallback
-  const IconComponent = LucideIcons[icon] || LucideIcons.Building2;
-
   return (
-    <motion.div
-      className="bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 text-center h-full flex flex-col transition-all duration-300 group hover:shadow-2xl hover:border-purple-200 hover:-translate-y-2"
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ duration: 0.25 }}
+    <div
+      tabIndex={0}
+      className="group h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-200 hover:shadow-lift focus-visible:border-indigo-300"
     >
-      {/* Icon with background accent */}
-      <div className="mx-auto mb-6 inline-flex items-center justify-center w-16 h-16 rounded-xl bg-linear-to-br from-purple-50 to-indigo-50 text-purple-600 group-hover:from-purple-100 group-hover:to-indigo-100 transition-colors duration-300">
-        <IconComponent className="w-9 h-9" strokeWidth={1.6} />
-      </div>
-
-      {/* Title */}
-      <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-purple-700 transition-colors">
+      <span className="grid place-items-center w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+        <Icon name={icon} fallback="Building2" className="w-6 h-6" strokeWidth={1.7} />
+      </span>
+      <h3 className="mt-5 text-lg font-bold leading-snug text-slate-900 group-hover:text-indigo-700 transition-colors">
         {title}
       </h3>
-
-      {/* Description */}
-      {/* <p className="text-gray-600 leading-relaxed grow">{description}</p> */}
-    </motion.div>
+      {description && (
+        <p
+          className="text-sm text-slate-600 leading-relaxed overflow-hidden transition-all duration-300 max-h-0 opacity-0 mt-0 group-hover:max-h-40 group-hover:opacity-100 group-hover:mt-2 group-focus-visible:max-h-40 group-focus-visible:opacity-100 group-focus-visible:mt-2 [@media(hover:none)]:max-h-40 [@media(hover:none)]:opacity-100 [@media(hover:none)]:mt-2"
+        >
+          {description}
+        </p>
+      )}
+    </div>
   );
 }

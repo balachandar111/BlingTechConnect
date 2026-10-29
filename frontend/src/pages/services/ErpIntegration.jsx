@@ -15,7 +15,7 @@ import { Helmet } from "react-helmet-async";
 
 import bannerImg from "/assets/SAP-ERP-Integration-mobile.png";
 
-const service = services.find((s) => s.path === "/services/erp-integration");
+let service = services.find((s) => s.path === "/services/erp-integration");
 
 if (!service) {
   // Fallback if data is missing

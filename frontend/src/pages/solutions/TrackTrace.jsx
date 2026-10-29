@@ -20,7 +20,7 @@ import bannerImg from "/assets/end-to-end-traceability.png";
 
 import workflowImg from "/assets/Track_trace_workflow_2.png";
 
-const solution = solutions.find((s) => s.path === "/solutions/track-trace");
+let solution = solutions.find((s) => s.path === "/solutions/track-trace");
 
 if (!solution) {
   // Fallback if data not found
