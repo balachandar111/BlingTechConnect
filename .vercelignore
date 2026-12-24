@@ -1,0 +1,9 @@
+.git
+.vscode
+backend
+frontend-redesign
+update-backups
+**/node_modules
+**/dist
+**/.env*
+**/*.zip

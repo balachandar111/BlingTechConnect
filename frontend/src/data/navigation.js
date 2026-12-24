@@ -3,9 +3,9 @@ export const navSolutions = [
   { label: "Anti-Counterfeiting", to: "/solutions/anti-counterfeiting", icon: "ShieldCheck", desc: "Encrypted QR authentication" },
   { label: "Track & Trace", to: "/solutions/track-trace", icon: "PackageCheck", desc: "Real-time supply chain visibility" },
   { label: "Customer Engagement", to: "/solutions/customer-engagement", icon: "HeartHandshake", desc: "Loyalty, rewards & campaigns" },
-  { label: "Retail Intelligence", to: "/solutions/retail-intelligence", icon: "BarChart3", desc: "Distributor & retail insights" },
-  { label: "Social Intelligence", to: "/solutions/social-intelligence", icon: "Share2", desc: "Social & community analytics" },
   { label: "Digital Warranty", to: "/solutions/digital-warranty", icon: "ClipboardCheck", desc: "Registration & service made simple" },
+  { label: "AI Dashboard", to: "/solutions/ai-dashboard", icon: "Sparkles", desc: "Real-time predictive intelligence" },
+  { label: "Social Intelligence", to: "/solutions/social-intelligence", icon: "Share2", desc: "Social & community analytics" },
 ];
 
 export const navProducts = [
@@ -20,6 +20,7 @@ export const navServices = [
   { label: "Brand Development", to: "/services/brand-development", icon: "Sparkles", desc: "Identity & digital presence" },
   { label: "Technology Gap Analysis", to: "/services/tech-gap-analysis", icon: "SearchCheck", desc: "Find where tech holds you back" },
   { label: "Business Strategy", to: "/services/business-strategy", icon: "Compass", desc: "Roadmaps that drive growth" },
+  { label: "Quick Commerce Hub", to: "/quick-commerce", icon: "Zap", desc: "Platforms, services & playbooks" },
   { label: "Quick Commerce Optimization", to: "/services/quick-commerce-optimization", icon: "Zap", desc: "Win on fast-delivery platforms" },
   { label: "E-Commerce Optimization", to: "/services/ecommerce-optimization", icon: "ShoppingBag", desc: "Grow marketplace sales" },
   { label: "SAP / ERP Integration", to: "/services/erp-integration", icon: "Database", desc: "Connect your core systems" },

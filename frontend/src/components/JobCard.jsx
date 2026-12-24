@@ -15,20 +15,20 @@ export default function JobCard({ job, onApply }) {
 
   const getCategoryColor = (category) => {
     const colors = {
-      IT: "from-blue-50 to-indigo-50",
-      HR: "from-green-50 to-emerald-50",
-      Sales: "from-orange-50 to-amber-50",
+      IT: "from-surface-2 to-surface-2",
+      HR: "from-surface-2 to-surface-2",
+      Sales: "from-surface-2 to-surface-2",
     };
-    return colors[category] || "from-slate-50 to-slate-100";
+    return colors[category] || "from-canvas-alt to-surface-2";
   };
 
   const getBadgeColor = (category) => {
     const colors = {
-      IT: "bg-blue-100 text-blue-800",
-      HR: "bg-green-100 text-green-800",
-      Sales: "bg-orange-100 text-orange-800",
+      IT: "bg-surface-2 text-accent-copy",
+      HR: "bg-green-500/10 text-status-green",
+      Sales: "bg-orange-500/10 text-status-orange",
     };
-    return colors[category] || "bg-slate-100 text-slate-800";
+    return colors[category] || "bg-surface-2 text-foreground";
   };
 
   const containerVariants = {
@@ -45,7 +45,7 @@ export default function JobCard({ job, onApply }) {
       variants={containerVariants}
       className={`bg-linear-to-br ${getCategoryColor(
         job.category,
-      )} rounded-2xl p-6 md:p-8 shadow-soft border border-slate-200/80 transition-all duration-300 hover:shadow-lift hover:-translate-y-0.5`}
+      )} rounded-2xl p-6 md:p-8 shadow-soft border border-line transition-all duration-300 hover:shadow-lift hover:-translate-y-0.5`}
     >
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
@@ -58,42 +58,42 @@ export default function JobCard({ job, onApply }) {
             >
               {job.category}
             </span>
-            <span className="text-sm font-medium text-slate-600">
+            <span className="text-sm font-medium text-muted">
               {job.department}
             </span>
           </div>
 
-          <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+          <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
             {job.position}
           </h3>
 
-          <p className="text-slate-700 leading-relaxed mb-4">
+          <p className="text-foreground leading-relaxed mb-4">
             {job.description}
           </p>
 
           {/* Quick Info */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="flex items-center gap-2">
-              <MapPin className="w-5 h-5 text-slate-600" />
-              <span className="text-sm font-medium text-slate-700">
+              <MapPin className="w-5 h-5 text-muted" />
+              <span className="text-sm font-medium text-foreground">
                 {job.location}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Briefcase className="w-5 h-5 text-slate-600" />
-              <span className="text-sm font-medium text-slate-700">
+              <Briefcase className="w-5 h-5 text-muted" />
+              <span className="text-sm font-medium text-foreground">
                 {job.experience}
               </span>
             </div>
             {/* <div className="flex items-center gap-2">
-              <IndianRupee className="w-5 h-5 text-slate-600" />
-              <span className="text-sm font-medium text-slate-700">
+              <IndianRupee className="w-5 h-5 text-muted" />
+              <span className="text-sm font-medium text-foreground">
                 {job.salary}
               </span>
             </div> */}
             <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-slate-600" />
-              <span className="text-sm font-medium text-slate-700">
+              <Clock className="w-5 h-5 text-muted" />
+              <span className="text-sm font-medium text-foreground">
                 Full-time
               </span>
             </div>
@@ -103,14 +103,14 @@ export default function JobCard({ job, onApply }) {
         {/* Expand Button */}
         <motion.button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-4 md:mt-0 shrink-0 px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 transition-colors duration-200"
+          className="mt-4 md:mt-0 shrink-0 px-4 py-2 rounded-lg bg-surface hover:bg-canvas-alt border border-line transition-colors duration-200"
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.95 }}
         >
           {isExpanded ? (
-            <ChevronUp className="w-5 h-5 text-slate-600" />
+            <ChevronUp className="w-5 h-5 text-muted" />
           ) : (
-            <ChevronDown className="w-5 h-5 text-slate-600" />
+            <ChevronDown className="w-5 h-5 text-muted" />
           )}
         </motion.button>
       </div>
@@ -125,18 +125,18 @@ export default function JobCard({ job, onApply }) {
         transition={{ duration: 0.3 }}
         className="overflow-hidden"
       >
-        <div className="pt-6 border-t border-slate-300 space-y-6">
+        <div className="pt-6 border-t border-line space-y-6">
           {/* Responsibilities */}
           {job.responsibilities && job.responsibilities.length > 0 && (
             <div>
-              <h4 className="text-lg font-bold text-slate-900 mb-4">
+              <h4 className="text-lg font-bold text-foreground mb-4">
                 Key Responsibilities
               </h4>
               <ul className="space-y-3">
                 {job.responsibilities.map((responsibility, idx) => (
                   <li key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-                    <span className="text-slate-700">{responsibility}</span>
+                    <CheckCircle2 className="w-5 h-5 text-status-green shrink-0 mt-0.5" />
+                    <span className="text-foreground">{responsibility}</span>
                   </li>
                 ))}
               </ul>
@@ -146,14 +146,14 @@ export default function JobCard({ job, onApply }) {
           {/* Requirements */}
           {job.requirements && job.requirements.length > 0 && (
             <div>
-              <h4 className="text-lg font-bold text-slate-900 mb-4">
+              <h4 className="text-lg font-bold text-foreground mb-4">
                 Requirements
               </h4>
               <ul className="space-y-3">
                 {job.requirements.map((requirement, idx) => (
                   <li key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-                    <span className="text-slate-700">{requirement}</span>
+                    <CheckCircle2 className="w-5 h-5 text-accent-copy shrink-0 mt-0.5" />
+                    <span className="text-foreground">{requirement}</span>
                   </li>
                 ))}
               </ul>
@@ -163,14 +163,14 @@ export default function JobCard({ job, onApply }) {
           {/* Benefits */}
           {job.benefits && job.benefits.length > 0 && (
             <div>
-              <h4 className="text-lg font-bold text-slate-900 mb-4">
+              <h4 className="text-lg font-bold text-foreground mb-4">
                 What We Offer
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {job.benefits.map((benefit, idx) => (
                   <div key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="text-slate-700">{benefit}</span>
+                    <CheckCircle2 className="w-5 h-5 text-status-emerald shrink-0 mt-0.5" />
+                    <span className="text-foreground">{benefit}</span>
                   </div>
                 ))}
               </div>

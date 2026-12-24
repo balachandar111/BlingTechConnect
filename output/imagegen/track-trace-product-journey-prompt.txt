@@ -1,0 +1,11 @@
+Tool: built-in image_gen
+Asset: frontend/public/assets/track-trace-product-journey.png
+
+Use case: infographic-diagram.
+Asset type: polished marketing hero image for a Track & Trace Platform website.
+Create a completely redesigned, attractive PRODUCT JOURNEY visual to replace a car battery illustration. Landscape 3:2 composition, high resolution. Premium isometric 3D supply-chain illustration with a crisp integrated interface, restrained sophisticated detail, generous whitespace, extremely clear hierarchy.
+Background: very pale icy blue studio surface, subtle blue glow and soft realistic shadows. Palette: royal blue #4f7cff, deep navy #101835, cyan, white, warm neutral cardboard.
+Large clear heading at top left exactly "Product Journey"; small pill top right "LIVE TRACKING".
+Main composition: one continuous elegant blue/cyan route connecting four beautifully rendered miniature stations in sequence across the image in a gentle sweeping S curve: modern factory with a conveyor and small generic sealed cardboard product parcels; warehouse with stacked parcels; delivery truck with parcels; retail store with a verified parcel. Integrate location pins, small QR-label motifs on parcels, and understated green check marks at the checkpoints. All objects belong to the same coherent premium isometric scene.
+Four bold legible short labels near corresponding stations, exactly "Manufacturing", "Warehouse", "Distribution", "Retail". Small clean bottom status strip with a check icon and text exactly "Tracked at every step". Typography should be crisp modern sans serif and readable when image is displayed at 500px wide; avoid tiny text. Ensure sequence is visually unambiguous, no crossing route lines. Keep generous 6 percent safe margins.
+Constraints: absolutely no batteries, no car battery, no automobiles except the delivery truck, no real brands, no watermarks, no dates, no numbers or fabricated metrics, no extra headings. Opaque background. Finish as professional website-ready artwork.

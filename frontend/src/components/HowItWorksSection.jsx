@@ -19,7 +19,7 @@ function QrVisual() {
   const finder = (r, c) =>
     (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
   return (
-    <div className="relative w-56 h-56 rounded-2xl bg-white p-5 shadow-xl border border-slate-100">
+    <div className="relative w-56 h-56 rounded-2xl bg-white p-5 shadow-xl border border-line">
       <div className="grid grid-cols-9 gap-[3px] w-full h-full">
         {cells.map((on, i) => {
           const r = Math.floor(i / 9), c = i % 9;
@@ -29,12 +29,12 @@ function QrVisual() {
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.008 }}
-              className={`rounded-[2px] ${finder(r, c) || on ? "bg-slate-900" : "bg-slate-100"}`}
+              className={`rounded-[2px] ${finder(r, c) || on ? "theme-dark bg-ink" : "bg-white"}`}
             />
           );
         })}
       </div>
-      <span className="absolute left-3 right-3 h-0.5 rounded bg-indigo-500 shadow-[0_0_12px_2px_rgba(99,102,241,0.7)] animate-scan" />
+      <span className="absolute left-3 right-3 h-0.5 rounded bg-brand-500 shadow-[0_0_12px_2px_rgba(79,124,255,0.7)] animate-scan" />
     </div>
   );
 }
@@ -47,8 +47,8 @@ function TrackVisual() {
     ["Customer", "Verified & rewarded"],
   ];
   return (
-    <div className="w-72 rounded-2xl bg-white p-5 shadow-xl border border-slate-100">
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Live scan events</p>
+    <div className="w-72 rounded-2xl bg-surface p-5 shadow-xl border border-line">
+      <p className="text-xs font-semibold uppercase tracking-wider text-muted">Live scan events</p>
       <ul className="mt-4 space-y-4">
         {events.map(([a, b], i) => (
           <motion.li
@@ -58,12 +58,12 @@ function TrackVisual() {
             transition={{ delay: i * 0.25 }}
             className="flex items-center gap-3"
           >
-            <span className="grid place-items-center w-8 h-8 rounded-full bg-indigo-50 text-indigo-600">
+            <span className="grid place-items-center w-8 h-8 rounded-full bg-surface-2 text-accent-copy">
               <MapPin className="w-4 h-4" />
             </span>
             <span>
-              <span className="block text-sm font-semibold text-slate-900">{a}</span>
-              <span className="block text-xs text-slate-500">{b}</span>
+              <span className="block text-sm font-semibold text-foreground">{a}</span>
+              <span className="block text-xs text-muted">{b}</span>
             </span>
           </motion.li>
         ))}
@@ -84,10 +84,10 @@ function CampaignVisual() {
           initial={{ opacity: 0, y: 14, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.2 + i * 0.5 }}
-          className="rounded-2xl rounded-tl-sm bg-white p-4 text-sm text-slate-700 shadow-xl border border-slate-100"
+          className="rounded-2xl rounded-tl-sm bg-surface p-4 text-sm text-foreground shadow-xl border border-line"
         >
           {t}
-          <span className="mt-2 flex items-center gap-1 text-[11px] text-slate-400">
+          <span className="mt-2 flex items-center gap-1 text-[11px] text-muted">
             <Check className="w-3 h-3 text-green-500" /> Delivered via WhatsApp
           </span>
         </motion.div>
@@ -99,10 +99,10 @@ function CampaignVisual() {
 function GrowthVisual() {
   const bars = [28, 40, 36, 54, 66, 82];
   return (
-    <div className="w-72 rounded-2xl bg-white p-5 shadow-xl border border-slate-100">
+    <div className="w-72 rounded-2xl bg-surface p-5 shadow-xl border border-line">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Repeat orders</p>
-        <span className="rounded-full bg-green-50 px-2 py-0.5 text-xs font-semibold text-green-600">↑ growing</span>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted">Repeat orders</p>
+        <span className="rounded-full bg-green-500/10 px-2 py-0.5 text-xs font-semibold text-status-green">↑ growing</span>
       </div>
       <div className="mt-5 flex h-36 items-end gap-2">
         {bars.map((h, i) => (
@@ -111,7 +111,7 @@ function GrowthVisual() {
             initial={{ height: 0 }}
             animate={{ height: `${h}%` }}
             transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
-            className="flex-1 rounded-t-md bg-gradient-to-t from-indigo-600 to-blue-400"
+            className="flex-1 rounded-t-md bg-gradient-to-t from-brand-600 to-brand-300"
           />
         ))}
       </div>
@@ -136,7 +136,7 @@ export default function HowItWorksSection() {
   const Visual = visuals[active];
 
   return (
-    <section id="how-it-works" ref={ref} className="py-20 lg:py-28 bg-slate-50">
+    <section id="how-it-works" ref={ref} className="py-20 lg:py-28 bg-canvas-alt">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeading
           eyebrow="Simple 4-Step Flow"
@@ -158,32 +158,32 @@ export default function HowItWorksSection() {
                   <button
                     onClick={() => setActive(i)}
                     aria-current={on}
-                    className={`relative w-full text-left flex gap-4 rounded-2xl border p-5 transition-all duration-300 overflow-hidden ${
+                    className={`relative w-full text-left flex gap-4 rounded-3xl border p-5 transition-all duration-300 overflow-hidden ${
                       on
-                        ? "bg-white border-indigo-200 shadow-lg shadow-indigo-900/5"
-                        : "bg-white/50 border-transparent hover:bg-white"
+                        ? "bg-surface border-line shadow-lg shadow-ink/5"
+                        : "bg-surface/50 border-transparent hover:bg-surface"
                     }`}
                   >
                     <span
-                      className={`grid place-items-center w-11 h-11 shrink-0 rounded-xl font-bold transition-colors ${
-                        on ? "bg-indigo-600 text-white" : "bg-white border border-slate-200 text-slate-400"
+                      className={`grid place-items-center w-11 h-11 shrink-0 rounded-2xl font-bold transition-colors ${
+                        on ? "theme-dark bg-ink text-brand-copy" : "bg-surface border border-line text-muted"
                       }`}
                     >
                       {i < active ? <Check className="w-5 h-5" /> : <s.icon className="w-5 h-5" />}
                     </span>
                     <span>
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-indigo-500">
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-accent-copy">
                         Step {i + 1}
                       </span>
-                      <span className={`block text-lg font-bold ${on ? "text-slate-900" : "text-slate-600"}`}>
+                      <span className={`block text-lg font-bold ${on ? "text-foreground" : "text-muted"}`}>
                         {s.title}
                       </span>
-                      <span className="block mt-1 text-slate-600 leading-snug">{s.desc}</span>
+                      <span className="block mt-1 text-muted leading-snug">{s.desc}</span>
                     </span>
                     {on && !hover && inView && (
                       <motion.span
                         key={active}
-                        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-indigo-600 to-blue-500"
+                        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-brand-500 to-blue-500"
                         initial={{ width: 0 }}
                         animate={{ width: "100%" }}
                         transition={{ duration: STEP_MS / 1000, ease: "linear" }}
@@ -195,8 +195,8 @@ export default function HowItWorksSection() {
             })}
           </ol>
 
-          <div className="relative min-h-[22rem] rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-purple-700 grid place-items-center overflow-hidden p-8">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.18),transparent_55%)]" aria-hidden />
+          <div className="relative min-h-[22rem] rounded-[2rem] bg-ink-glow grid place-items-center overflow-hidden p-8 shadow-xl shadow-ink/20">
+            <div className="absolute inset-0 bg-grid-dark" aria-hidden />
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}

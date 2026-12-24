@@ -44,10 +44,10 @@ const StickyButtons = () => {
   }, []);
 
   const base =
-    "group relative grid place-items-center w-12 h-12 rounded-full bg-white text-indigo-600 shadow-lg shadow-indigo-900/15 ring-1 ring-slate-200 hover:bg-indigo-600 hover:text-white hover:ring-indigo-600 hover:-translate-y-0.5 transition-all duration-200";
+    "group relative grid place-items-center w-12 h-12 rounded-full theme-dark bg-ink text-brand-copy shadow-lg shadow-ink/30 ring-1 ring-white/10 hover:bg-brand-300 hover:text-ink hover:ring-brand-300 hover:-translate-y-0.5 transition-all duration-200";
 
   const Tip = ({ children }) => (
-    <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all">
+    <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg theme-dark bg-ink px-3 py-1.5 text-xs font-medium text-white opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all">
       {children}
     </span>
   );
@@ -63,7 +63,7 @@ const StickyButtons = () => {
         href="https://wa.me/917871190213?text=Hello%20,%20I%20would%20like%20to%20inquire%20about%20your%20services"
         target="_blank"
         rel="noopener noreferrer"
-        className={`${base} hover:!bg-green-500 hover:!ring-green-500`}
+        className={`${base} hover:!bg-[#25D366] hover:!text-white hover:!ring-[#25D366]`}
         aria-label="Message us on WhatsApp"
       >
         <FaWhatsapp className="w-5 h-5" />
@@ -82,7 +82,7 @@ const StickyButtons = () => {
             initial={{ opacity: 0, scale: 0.6, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6, y: 10 }}
-            className="group relative grid place-items-center w-12 h-12 rounded-full bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-600/30 hover:-translate-y-0.5 transition-transform"
+            className="group relative grid place-items-center w-12 h-12 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-lg shadow-brand-600/30 hover:-translate-y-0.5 transition-transform"
             aria-label="Scroll to top"
           >
             <ArrowUp className="w-5 h-5" />

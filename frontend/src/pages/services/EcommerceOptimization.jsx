@@ -39,11 +39,11 @@ export default function EcommerceOptimization() {
         />
       </Helmet>
 
-      <div className="min-h-screen bg-white text-slate-800">
+      <div className="min-h-screen bg-surface text-foreground">
         {/* Hero */}
-        <section className="relative py-14 md:py-16 lg:py-20 bg-linear-to-b from-blue-50 via-white to-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
-        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-blue-300/25 blur-3xl animate-blob" aria-hidden />
+        <section className="relative py-14 md:py-16 lg:py-20 bg-ink-glow text-white overflow-hidden">
+        <div className="absolute inset-0 bg-grid-dark" aria-hidden />
+        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-brand-500/20 blur-3xl animate-blob" aria-hidden />
           <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* LEFT CONTENT */}
@@ -53,15 +53,15 @@ export default function EcommerceOptimization() {
                 transition={{ duration: 0.8 }}
                 className="text-center lg:text-left"
               >
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full text-amber-700 border border-amber-200 text-sm font-medium shadow-sm mb-4">
+                <div className="inline-flex items-center gap-2 px-4 py-2 glass rounded-full text-brand-copy text-sm font-medium mb-4">
                   <ShoppingCart className="w-4 h-4" />
                   E-commerce Optimization
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-slate-900">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-white">
                   {service?.title ?? "E-commerce Optimization"}
                 </h1>
-                <p className="text-lg md:text-xl text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
+                <p className="text-lg md:text-xl text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
                   {service?.subtitle ??
                     "Win more sales on Amazon and Flipkart with optimized catalog, advertising, and conversion improvements."}
                 </p>
@@ -69,7 +69,7 @@ export default function EcommerceOptimization() {
                 <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
                   <motion.a
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg shadow-blue-600/25 ring-1 ring-inset ring-white/15 hover:shadow-xl transition-all duration-300"
+                    className="btn btn-mint !gap-3 !px-7 !py-3.5"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
                   >
@@ -80,7 +80,7 @@ export default function EcommerceOptimization() {
                     href="#services-in"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
-                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 border border-slate-300 text-slate-800 rounded-xl font-semibold bg-white/80 shadow-sm hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition-all duration-300"
+                    className="btn btn-outline-dark !gap-3 !px-7 !py-3.5"
                   >
                     Explore Services
                   </motion.a>
@@ -96,7 +96,7 @@ export default function EcommerceOptimization() {
                 <img
                   src={bannerImg}
                   alt="Ecommerce Optimization"
-                  className="w-full max-w-md object-contain"
+                  className="w-full max-w-md object-contain rounded-3xl bg-surface p-5 shadow-glow ring-1 ring-white/20"
                 />
               </motion.div>
             </div>
@@ -104,10 +104,10 @@ export default function EcommerceOptimization() {
         </section>
 
         {/* Main Description */}
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-surface">
           <div className="max-w-5xl mx-auto">
             <motion.p
-              className="text-xl md:text-2xl leading-relaxed text-slate-700 text-center max-w-4xl mx-auto"
+              className="text-xl md:text-2xl leading-relaxed text-foreground text-center max-w-4xl mx-auto"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -120,11 +120,11 @@ export default function EcommerceOptimization() {
 
         <section
           id="services-in"
-          className="py-20 px-5 bg-linear-to-b from-slate-50 to-white"
+          className="py-20 px-5 bg-linear-to-b from-canvas-alt to-surface"
         >
           <div className="max-w-6xl mx-auto">
             <motion.h2
-              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 text-center mb-12"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-foreground text-center mb-12"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
             >
@@ -139,10 +139,10 @@ export default function EcommerceOptimization() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm flex gap-3 items-start"
+                  className="p-5 bg-surface border border-line rounded-2xl shadow-sm flex gap-3 items-start"
                 >
-                  <CheckCircle2 className="w-6 h-6 text-green-600 shrink-0 mt-1" />
-                  <span className="text-slate-700 text-lg font-medium">
+                  <CheckCircle2 className="w-6 h-6 text-status-green shrink-0 mt-1" />
+                  <span className="text-foreground text-lg font-medium">
                     {item}
                   </span>
                 </motion.div>
@@ -151,10 +151,10 @@ export default function EcommerceOptimization() {
           </div>
         </section>
 
-        <section className="py-20 px-5 sm:px-8 bg-white text-center">
+        <section className="py-20 px-5 sm:px-8 bg-surface text-center">
           <div className="max-w-5xl mx-auto">
             <motion.h2
-              className="text-3xl md:text-4xl font-bold mb-4 text-slate-900"
+              className="text-3xl md:text-4xl font-bold mb-4 text-foreground"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
             >
@@ -162,7 +162,7 @@ export default function EcommerceOptimization() {
             </motion.h2>
 
             <motion.p
-              className="text-base sm:text-lg text-slate-600 mb-12"
+              className="text-base sm:text-lg text-muted mb-12"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
@@ -190,7 +190,7 @@ export default function EcommerceOptimization() {
                       whileHover={{ scale: 1.1 }}
                     />
 
-                    <span className="mt-3 text-sm text-slate-500 group-hover:text-slate-800 transition">
+                    <span className="mt-3 text-sm text-muted group-hover:text-foreground transition">
                       {platform}
                     </span>
                   </motion.div>

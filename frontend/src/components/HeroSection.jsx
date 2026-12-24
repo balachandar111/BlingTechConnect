@@ -3,11 +3,11 @@ import { ArrowRight, QrCode, ShieldCheck, UsersRound } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-linear-to-br from-blue-50 via-indigo-50/50 to-purple-50/30">
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-linear-to-br from-surface-2 via-surface-2/50 to-surface-2/30">
       {/* Background blobs */}
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl animate-pulse" />
       <div className="absolute top-1/3 right-10 w-80 h-80 bg-purple-300/20 rounded-full blur-3xl animate-pulse delay-1000" />
-      <div className="absolute bottom-10 left-1/4 w-64 h-64 bg-green-300/15 rounded-full blur-3xl animate-pulse delay-2000" />
+      <div className="absolute bottom-10 left-1/4 w-64 h-64 bg-brand-300/15 rounded-full blur-3xl animate-pulse delay-2000" />
 
       {/* QR texture overlay */}
       <div
@@ -45,7 +45,7 @@ export default function HeroSection() {
 
         {/* Subtitle */}
         <motion.p
-          className="text-lg sm:text-xl md:text-2xl text-gray-700 font-medium max-w-4xl mx-auto mb-12"
+          className="text-lg sm:text-xl md:text-2xl text-foreground font-medium max-w-4xl mx-auto mb-12"
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.15 }}
@@ -71,7 +71,7 @@ export default function HeroSection() {
 
           <a
             href="/contact?type=consultation"
-            className="inline-flex items-center gap-3 px-10 py-5 border-2 border-indigo-600 text-indigo-700 font-semibold text-lg rounded-xl hover:bg-indigo-50 transition"
+            className="inline-flex items-center gap-3 px-10 py-5 border-2 border-indigo-600 text-accent-copy font-semibold text-lg rounded-xl hover:bg-surface-2 transition"
           >
             Free Consultation
             <ArrowRight className="w-5 h-5" />
@@ -80,21 +80,21 @@ export default function HeroSection() {
 
         {/* Trust signals */}
         <motion.div
-          className="mt-16 flex flex-wrap justify-center gap-10 text-gray-700"
+          className="mt-16 flex flex-wrap justify-center gap-10 text-foreground"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
         >
           <div className="flex items-center gap-3">
-            <ShieldCheck className="w-6 h-6 text-green-600" />
+            <ShieldCheck className="w-6 h-6 text-status-green" />
             Counterfeit Protection
           </div>
           <div className="flex items-center gap-3">
-            <QrCode className="w-6 h-6 text-indigo-600" />
+            <QrCode className="w-6 h-6 text-accent-copy" />
             QR Traceability
           </div>
           <div className="flex items-center gap-3">
-            <UsersRound className="w-6 h-6 text-purple-600" />
+            <UsersRound className="w-6 h-6 text-violet-copy" />
             Customer Loyalty
           </div>
         </motion.div>

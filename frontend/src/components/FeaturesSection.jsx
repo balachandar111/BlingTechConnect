@@ -9,8 +9,7 @@ const features = [
     title: "Secure & Scalable QR Technology",
     desc: "Unique, encrypted, single-use & dynamic QR codes that prevent cloning.",
     span: "lg:col-span-2",
-    tone: "from-indigo-600 to-blue-600",
-    dark: true,
+    variant: "dark",
   },
   {
     icon: Database,
@@ -27,12 +26,19 @@ const features = [
     title: "Automation & AI-Driven Rules Engine",
     desc: "Adaptive logic for rewards, notifications & campaigns.",
     span: "lg:col-span-2",
+    variant: "brand",
   },
 ];
 
+const styles = {
+  dark: "bg-ink-glow text-white border-white/10 shadow-xl shadow-ink/20",
+  brand: "theme-dark bg-gradient-to-br from-brand-600 via-brand-700 to-blue-800 text-white border-transparent shadow-xl shadow-brand-700/25",
+  light: "bg-canvas-alt border-line hover:border-brand-300 hover:shadow-lift",
+};
+
 export default function FeaturesSection() {
   return (
-    <section id="advantages" className="py-20 lg:py-28 bg-white">
+    <section id="advantages" className="py-20 lg:py-28 bg-surface">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeading
           eyebrow="What Sets Us Apart"
@@ -42,31 +48,36 @@ export default function FeaturesSection() {
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.07} className={f.span || ""}>
-              <SpotlightCard
-                className={`group h-full rounded-3xl p-8 lg:p-10 border transition-all duration-300 hover:-translate-y-1 ${
-                  f.dark
-                    ? `bg-gradient-to-br ${f.tone} text-white border-transparent shadow-xl shadow-indigo-600/25`
-                    : "bg-white border-slate-200 shadow-soft hover:shadow-lift hover:border-indigo-200"
-                }`}
-              >
-                <span
-                  className={`grid place-items-center w-12 h-12 rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${
-                    f.dark ? "bg-white/15 text-white" : "bg-indigo-50 text-indigo-600"
-                  }`}
+          {features.map((f, i) => {
+            const v = f.variant || "light";
+            const onDark = v !== "light";
+            return (
+              <Reveal key={f.title} delay={i * 0.07} className={f.span || ""}>
+                <SpotlightCard
+                  dark={onDark}
+                  className={`group relative h-full overflow-hidden rounded-3xl p-8 lg:p-10 border transition-all duration-300 hover:-translate-y-1 ${styles[v]}`}
                 >
-                  <f.icon className="w-6 h-6" />
-                </span>
-                <h3 className={`mt-6 text-xl lg:text-2xl font-bold ${f.dark ? "text-white" : "text-slate-900"}`}>
-                  {f.title}
-                </h3>
-                <p className={`mt-3 leading-relaxed ${f.dark ? "text-indigo-100" : "text-slate-600"}`}>
-                  {f.desc}
-                </p>
-              </SpotlightCard>
-            </Reveal>
-          ))}
+                  {onDark && <div className="absolute inset-0 bg-grid-dark opacity-60" aria-hidden />}
+                  <span className="font-display absolute right-7 top-6 text-6xl font-bold text-current opacity-[0.06]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={`relative grid place-items-center w-12 h-12 rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${
+                      onDark ? "bg-white/10 text-brand-copy ring-1 ring-white/10" : "bg-surface-2 text-accent-copy"
+                    }`}
+                  >
+                    <f.icon className="w-6 h-6" />
+                  </span>
+                  <h3 className={`relative mt-6 text-xl lg:text-2xl font-bold ${onDark ? "text-white" : "text-foreground"}`}>
+                    {f.title}
+                  </h3>
+                  <p className={`relative mt-3 leading-relaxed ${v === "brand" ? "text-white" : "text-muted"}`}>
+                    {f.desc}
+                  </p>
+                </SpotlightCard>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -164,7 +164,7 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
       onClick={onClose}
     >
       <motion.div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-8"
+        className="bg-surface rounded-2xl shadow-2xl w-full max-w-2xl my-8"
         variants={formVariants}
         initial="hidden"
         animate="visible"
@@ -177,7 +177,7 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
             <h2 className="text-2xl md:text-3xl font-bold mb-2">
               Apply for {job.position}
             </h2>
-            <p className="text-indigo-100">{job.department}</p>
+            <p className="text-brand-copy">{job.department}</p>
           </div>
           <motion.button
             onClick={onClose}
@@ -197,11 +197,11 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
-              <CheckCircle className="w-16 h-16 text-green-600 mb-4" />
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">
+              <CheckCircle className="w-16 h-16 text-status-green mb-4" />
+              <h3 className="text-2xl font-bold text-foreground mb-2">
                 Application Submitted!
               </h3>
-              <p className="text-gray-600 text-center">
+              <p className="text-muted text-center">
                 Thank you for your interest in {job.position}. We'll review your
                 application and get back to you soon.
               </p>
@@ -212,11 +212,11 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
-              <AlertCircle className="w-16 h-16 text-red-600 mb-4" />
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">
+              <AlertCircle className="w-16 h-16 text-status-red mb-4" />
+              <h3 className="text-2xl font-bold text-foreground mb-2">
                 Submission Error
               </h3>
-              <p className="text-gray-600 text-center mb-4">
+              <p className="text-muted text-center mb-4">
                 Something went wrong. Please try again.
               </p>
               <motion.button
@@ -232,8 +232,8 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Full Name */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
-                  Full Name <span className="text-red-600">*</span>
+                <label className="block text-sm font-semibold text-foreground mb-2">
+                  Full Name <span className="text-status-red">*</span>
                 </label>
                 <input
                   type="text"
@@ -243,20 +243,20 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                   placeholder="John Doe"
                   className={`w-full px-4 py-3 rounded-lg border-2 transition-colors duration-200 focus:outline-none ${
                     errors.fullName
-                      ? "border-red-500 bg-red-50"
-                      : "border-gray-300 focus:border-indigo-500"
+                      ? "border-red-500 bg-red-500/10"
+                      : "border-line focus:border-indigo-500"
                   }`}
                 />
                 {errors.fullName && (
-                  <p className="text-red-600 text-sm mt-1">{errors.fullName}</p>
+                  <p className="text-status-red text-sm mt-1">{errors.fullName}</p>
                 )}
               </div>
 
               {/* Email & Phone */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Email <span className="text-red-600">*</span>
+                  <label className="block text-sm font-semibold text-foreground mb-2">
+                    Email <span className="text-status-red">*</span>
                   </label>
                   <input
                     type="email"
@@ -266,18 +266,18 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                     placeholder="john@example.com"
                     className={`w-full px-4 py-3 rounded-lg border-2 transition-colors duration-200 focus:outline-none ${
                       errors.email
-                        ? "border-red-500 bg-red-50"
-                        : "border-gray-300 focus:border-indigo-500"
+                        ? "border-red-500 bg-red-500/10"
+                        : "border-line focus:border-indigo-500"
                     }`}
                   />
                   {errors.email && (
-                    <p className="text-red-600 text-sm mt-1">{errors.email}</p>
+                    <p className="text-status-red text-sm mt-1">{errors.email}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Phone <span className="text-red-600">*</span>
+                  <label className="block text-sm font-semibold text-foreground mb-2">
+                    Phone <span className="text-status-red">*</span>
                   </label>
                   <input
                     type="tel"
@@ -287,12 +287,12 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                     placeholder="+1 (555) 123-4567"
                     className={`w-full px-4 py-3 rounded-lg border-2 transition-colors duration-200 focus:outline-none ${
                       errors.phone
-                        ? "border-red-500 bg-red-50"
-                        : "border-gray-300 focus:border-indigo-500"
+                        ? "border-red-500 bg-red-500/10"
+                        : "border-line focus:border-indigo-500"
                     }`}
                   />
                   {errors.phone && (
-                    <p className="text-red-600 text-sm mt-1">{errors.phone}</p>
+                    <p className="text-status-red text-sm mt-1">{errors.phone}</p>
                   )}
                 </div>
               </div>
@@ -300,8 +300,8 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
               {/* Current Position & Experience */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Current Position <span className="text-red-600">*</span>
+                  <label className="block text-sm font-semibold text-foreground mb-2">
+                    Current Position <span className="text-status-red">*</span>
                   </label>
                   <input
                     type="text"
@@ -311,20 +311,20 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                     placeholder="e.g., Senior Developer"
                     className={`w-full px-4 py-3 rounded-lg border-2 transition-colors duration-200 focus:outline-none ${
                       errors.currentPosition
-                        ? "border-red-500 bg-red-50"
-                        : "border-gray-300 focus:border-indigo-500"
+                        ? "border-red-500 bg-red-500/10"
+                        : "border-line focus:border-indigo-500"
                     }`}
                   />
                   {errors.currentPosition && (
-                    <p className="text-red-600 text-sm mt-1">
+                    <p className="text-status-red text-sm mt-1">
                       {errors.currentPosition}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
-                    Years of Experience <span className="text-red-600">*</span>
+                  <label className="block text-sm font-semibold text-foreground mb-2">
+                    Years of Experience <span className="text-status-red">*</span>
                   </label>
                   <input
                     type="text"
@@ -334,12 +334,12 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                     placeholder="e.g., 5 years"
                     className={`w-full px-4 py-3 rounded-lg border-2 transition-colors duration-200 focus:outline-none ${
                       errors.experience
-                        ? "border-red-500 bg-red-50"
-                        : "border-gray-300 focus:border-indigo-500"
+                        ? "border-red-500 bg-red-500/10"
+                        : "border-line focus:border-indigo-500"
                     }`}
                   />
                   {errors.experience && (
-                    <p className="text-red-600 text-sm mt-1">
+                    <p className="text-status-red text-sm mt-1">
                       {errors.experience}
                     </p>
                   )}
@@ -348,9 +348,9 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
 
               {/* LinkedIn Profile */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-foreground mb-2">
                   LinkedIn Profile{" "}
-                  <span className="text-gray-400">(Optional)</span>
+                  <span className="text-muted">(Optional)</span>
                 </label>
                 <input
                   type="url"
@@ -358,20 +358,20 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                   value={formData.linkedinProfile}
                   onChange={handleChange}
                   placeholder="https://linkedin.com/in/johndoe"
-                  className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-indigo-500 focus:outline-none transition-colors duration-200"
+                  className="w-full px-4 py-3 rounded-lg border-2 border-line focus:border-indigo-500 focus:outline-none transition-colors duration-200"
                 />
               </div>
 
               {/* Resume Upload */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
-                  Upload Resume <span className="text-red-600">*</span>
+                <label className="block text-sm font-semibold text-foreground mb-2">
+                  Upload Resume <span className="text-status-red">*</span>
                 </label>
                 <div
                   className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors duration-200 ${
                     errors.resume
-                      ? "border-red-500 bg-red-50"
-                      : "border-gray-300 hover:border-indigo-500 hover:bg-indigo-50"
+                      ? "border-red-500 bg-red-500/10"
+                      : "border-line hover:border-indigo-500 hover:bg-surface-2"
                   }`}
                 >
                   <input
@@ -382,22 +382,22 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                     className="hidden"
                   />
                   <label htmlFor="resume" className="cursor-pointer block">
-                    <Upload className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+                    <Upload className="w-8 h-8 mx-auto mb-2 text-muted" />
                     {formData.resume ? (
                       <div>
-                        <p className="font-semibold text-gray-900">
+                        <p className="font-semibold text-foreground">
                           {formData.resume.name}
                         </p>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-muted">
                           ({(formData.resume.size / 1024).toFixed(2)} KB)
                         </p>
                       </div>
                     ) : (
                       <div>
-                        <p className="font-semibold text-gray-900">
+                        <p className="font-semibold text-foreground">
                           Drop your resume here
                         </p>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-muted">
                           or click to browse (PDF, DOC, DOCX - Max 5MB)
                         </p>
                       </div>
@@ -405,14 +405,14 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                   </label>
                 </div>
                 {errors.resume && (
-                  <p className="text-red-600 text-sm mt-1">{errors.resume}</p>
+                  <p className="text-status-red text-sm mt-1">{errors.resume}</p>
                 )}
               </div>
 
               {/* Cover Letter */}
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
-                  Cover Letter <span className="text-gray-400">(Optional)</span>
+                <label className="block text-sm font-semibold text-foreground mb-2">
+                  Cover Letter <span className="text-muted">(Optional)</span>
                 </label>
                 <textarea
                   name="coverLetter"
@@ -420,7 +420,7 @@ export default function JobApplicationForm({ job, onClose, onSubmit }) {
                   onChange={handleChange}
                   placeholder="Tell us why you're interested in this position..."
                   rows="5"
-                  className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-indigo-500 focus:outline-none transition-colors duration-200 resize-none"
+                  className="w-full px-4 py-3 rounded-lg border-2 border-line focus:border-indigo-500 focus:outline-none transition-colors duration-200 resize-none"
                 />
               </div>
 

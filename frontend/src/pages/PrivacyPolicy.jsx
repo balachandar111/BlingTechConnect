@@ -40,7 +40,7 @@ export default function PrivacyPolicy() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
+    <div className="min-h-screen bg-linear-to-b from-canvas-alt to-surface">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         {/* Header */}
         <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-indigo-600 via-blue-600 to-purple-700 px-6 py-12 md:px-12 md:py-16 text-center mb-12 shadow-2xl shadow-indigo-900/20">
@@ -60,9 +60,9 @@ export default function PrivacyPolicy() {
         </div>
 
         {/* Table of Contents */}
-        <div className="mb-12 p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
-          <h2 className="text-xl font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-            <span className="text-indigo-600 dark:text-indigo-400">
+        <div className="mb-12 p-6 bg-surface rounded-xl shadow-sm border border-line">
+          <h2 className="text-xl font-semibold mb-4 text-foreground flex items-center gap-2">
+            <span className="text-accent-copy">
               Quick Navigation
             </span>
           </h2>
@@ -71,7 +71,7 @@ export default function PrivacyPolicy() {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-700/50 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors flex items-center gap-2 text-sm"
+                className="px-4 py-2.5 rounded-lg bg-canvas-alt hover:bg-surface-2 text-foreground hover:text-accent-copy transition-colors flex items-center gap-2 text-sm"
               >
                 {section.title}
               </a>
@@ -81,8 +81,8 @@ export default function PrivacyPolicy() {
 
         {/* Main Content */}
         <div className="space-y-8">
-          <div className="prose prose-indigo dark:prose-invert max-w-none">
-            <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300 mb-10">
+          <div className="prose prose-indigo max-w-none">
+            <p className="text-lg leading-relaxed text-foreground mb-10">
               Bling Tech Connect ("we", "us", or "our") is committed to
               protecting your privacy. This Privacy Policy explains how we
               collect, use, disclose, and safeguard your information when you
@@ -93,28 +93,28 @@ export default function PrivacyPolicy() {
               <div
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-24 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden"
+                className="scroll-mt-24 bg-surface rounded-xl shadow-sm border border-line overflow-hidden"
               >
                 <button
                   onClick={() => toggleSection(section.id)}
-                  className="w-full px-6 py-5 flex items-center justify-between text-left bg-linear-to-r from-slate-50 to-white dark:from-slate-800 dark:to-slate-800 hover:from-indigo-50 dark:hover:from-indigo-950/30 transition-colors"
+                  className="w-full px-6 py-5 flex items-center justify-between text-left bg-linear-to-r from-canvas-alt to-surface hover:from-surface-2 transition-colors"
                 >
-                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+                  <h2 className="text-xl font-semibold text-foreground">
                     {section.title}
                   </h2>
                   {openSections.has(section.id) ? (
-                    <ChevronUp className="w-6 h-6 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                    <ChevronUp className="w-6 h-6 text-accent-copy shrink-0" />
                   ) : (
-                    <ChevronDown className="w-6 h-6 text-slate-500 dark:text-slate-400 shrink-0" />
+                    <ChevronDown className="w-6 h-6 text-muted shrink-0" />
                   )}
                 </button>
 
                 {openSections.has(section.id) && (
-                  <div className="px-6 pb-6 pt-2 border-t border-slate-100 dark:border-slate-700">
+                  <div className="px-6 pb-6 pt-2 border-t border-line">
                     {/* Content for each section */}
 
                     {section.id === "intro" && (
-                      <p className="text-slate-700 dark:text-slate-300">
+                      <p className="text-foreground">
                         We encourage you to read this policy carefully. By using
                         our services, you consent to the practices described
                         here.
@@ -122,7 +122,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "info-collected" && (
-                      <div className="space-y-6 text-slate-700 dark:text-slate-300">
+                      <div className="space-y-6 text-foreground">
                         <h3 className="text-lg font-semibold">
                           Personal Information You Provide
                         </h3>
@@ -174,7 +174,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "how-we-use" && (
-                      <ul className="list-disc pl-6 space-y-3 text-slate-700 dark:text-slate-300">
+                      <ul className="list-disc pl-6 space-y-3 text-foreground">
                         <li>
                           To provide, operate, maintain, and improve our
                           services
@@ -197,7 +197,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "sharing" && (
-                      <div className="space-y-4 text-slate-700 dark:text-slate-300">
+                      <div className="space-y-4 text-foreground">
                         <p className="font-medium">
                           We do not sell your personal information.
                         </p>
@@ -220,7 +220,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "security" && (
-                      <p className="text-slate-700 dark:text-slate-300">
+                      <p className="text-foreground">
                         We use commercially reasonable technical,
                         administrative, and organizational measures to protect
                         your data (encryption in transit & at rest, access
@@ -230,7 +230,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "retention" && (
-                      <p className="text-slate-700 dark:text-slate-300">
+                      <p className="text-foreground">
                         We keep personal data only for as long as necessary to
                         fulfill the purposes outlined in this policy, to meet
                         legal or contractual obligations, or to resolve disputes
@@ -239,7 +239,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "your-rights" && (
-                      <div className="space-y-4 text-slate-700 dark:text-slate-300">
+                      <div className="space-y-4 text-foreground">
                         <p>
                           Depending on your location and applicable law, you may
                           have the right to:
@@ -266,7 +266,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "transfers" && (
-                      <p className="text-slate-700 dark:text-slate-300">
+                      <p className="text-foreground">
                         Your information may be transferred to and processed in
                         India or other countries where our affiliates or service
                         providers operate. We ensure appropriate safeguards
@@ -276,7 +276,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "cookies" && (
-                      <p className="text-slate-700 dark:text-slate-300">
+                      <p className="text-foreground">
                         We use essential, functional, analytics, and (where
                         permitted) marketing cookies. You can manage your
                         preferences through our cookie banner or your browser
@@ -286,7 +286,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "children" && (
-                      <p className="text-slate-700 dark:text-slate-300">
+                      <p className="text-foreground">
                         Our services are not intended for individuals under 18
                         years of age. We do not knowingly collect personal
                         information from children.
@@ -294,7 +294,7 @@ export default function PrivacyPolicy() {
                     )}
 
                     {section.id === "changes" && (
-                      <p className="text-slate-700 dark:text-slate-300">
+                      <p className="text-foreground">
                         We may update this Privacy Policy from time to time.
                         Changes will be posted on this page with an updated
                         “Last updated” date. We encourage you to review this
@@ -304,35 +304,35 @@ export default function PrivacyPolicy() {
 
                     {section.id === "contact" && (
                       <div className="space-y-6">
-                        <p className="text-slate-700 dark:text-slate-300">
+                        <p className="text-foreground">
                           If you have questions or concerns about this Privacy
                           Policy or our data practices, please contact our
                           privacy team:
                         </p>
 
                         <div className="grid gap-4 sm:grid-cols-2">
-                          <div className="flex items-start gap-4 p-5 bg-indigo-50/50 dark:bg-indigo-950/30 rounded-lg">
-                            <Mail className="w-6 h-6 text-indigo-600 dark:text-indigo-400 mt-1" />
+                          <div className="flex items-start gap-4 p-5 bg-surface-2/50 rounded-lg">
+                            <Mail className="w-6 h-6 text-accent-copy mt-1" />
                             <div>
-                              <p className="font-medium text-slate-900 dark:text-white">
+                              <p className="font-medium text-foreground">
                                 Email
                               </p>
                               <a
                                 href="mailto:privacy@blingtechconnect.com"
-                                className="text-indigo-600 dark:text-indigo-400 hover:underline"
+                                className="text-accent-copy hover:underline"
                               >
                                 privacy@blingtechconnect.com
                               </a>
                             </div>
                           </div>
 
-                          <div className="flex items-start gap-4 p-5 bg-indigo-50/50 dark:bg-indigo-950/30 rounded-lg">
-                            <MapPin className="w-6 h-6 text-indigo-600 dark:text-indigo-400 mt-1" />
+                          <div className="flex items-start gap-4 p-5 bg-surface-2/50 rounded-lg">
+                            <MapPin className="w-6 h-6 text-accent-copy mt-1" />
                             <div>
-                              <p className="font-medium text-slate-900 dark:text-white">
+                              <p className="font-medium text-foreground">
                                 Address
                               </p>
-                              <p className="text-slate-700 dark:text-slate-300">
+                              <p className="text-foreground">
                                 Bling Tech Connect OPC Pvt Ltd
                                 <br />
                                 Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial Estate, Saidapet, Chennai – 600 032, Tamil Nadu, India
@@ -341,8 +341,8 @@ export default function PrivacyPolicy() {
                           </div>
                         </div>
 
-                        <div className="mt-6 p-5 bg-yellow-50 dark:bg-yellow-950/30 border border-yellow-200 dark:border-yellow-800 rounded-lg">
-                          <p className="text-sm text-yellow-800 dark:text-yellow-200 flex items-center gap-2">
+                        <div className="mt-6 p-5 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
+                          <p className="text-sm text-status-yellow flex items-center gap-2">
                             <Lock className="w-5 h-5" />
                             For urgent security or data breach concerns, please
                             contact us immediately.
@@ -358,26 +358,26 @@ export default function PrivacyPolicy() {
         </div>
 
         {/* Footer */}
-        <div className="mt-16 pt-10 border-t border-slate-200 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div className="mt-16 pt-10 border-t border-line text-center text-sm text-muted">
           © {new Date().getFullYear()} Bling Tech Connect OPC Pvt Ltd. All
           rights reserved.
           <div className="mt-2">
             <Link
               to="/terms-and-conditions"
-              className="text-indigo-600 dark:text-indigo-400 hover:underline mx-3"
+              className="text-accent-copy hover:underline mx-3"
             >
               Terms & Conditions
             </Link>
             <Link
               to="refund policy"
-              className="text-indigo-600 dark:text-indigo-400 hover:underline mx-3"
+              className="text-accent-copy hover:underline mx-3"
             >
               Refund Policy
             </Link>
-            <span className="text-slate-400 dark:text-slate-600">•</span>
+            <span className="text-muted">•</span>
             <Link
               to="/contact"
-              className="text-indigo-600 dark:text-indigo-400 hover:underline mx-3"
+              className="text-accent-copy hover:underline mx-3"
             >
               Contact Us
             </Link>

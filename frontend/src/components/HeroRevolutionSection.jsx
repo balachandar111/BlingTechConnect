@@ -1,50 +1,56 @@
+import { Link } from "react-router-dom";
+import { ShieldCheck, PackageCheck, Gift, ArrowUpRight } from "lucide-react";
 import Reveal from "./ui/Reveal";
 
-const keywords = [
-  "QR Authentication",
-  "Track & Trace",
-  "Anti-Counterfeiting",
-  "Loyalty & Rewards",
-  "Digital Warranty",
-  "RFID Inventory",
-  "AI Chatbot",
-  "Retail Intelligence",
-  "ERP Integration",
-  "Custom Apps",
+const pillars = [
+  {
+    icon: ShieldCheck,
+    kicker: "01 — Trust",
+    title: "Product authenticity",
+    text: "Tamper-evident, encrypted QR codes that customers can verify in a single scan.",
+    to: "/solutions/anti-counterfeiting",
+  },
+  {
+    icon: PackageCheck,
+    kicker: "02 — Traceability",
+    title: "Supply-chain visibility",
+    text: "Batch-level tracking from the factory floor to the retail shelf, audit-ready.",
+    to: "/solutions/track-trace",
+  },
+  {
+    icon: Gift,
+    kicker: "03 — Engagement",
+    title: "Loyalty that repeats",
+    text: "Scan-to-reward campaigns and WhatsApp nudges that bring buyers back.",
+    to: "/solutions/customer-engagement",
+  },
 ];
 
-/** Statement band: the brand promise + a pausable marquee of capabilities. */
+/** Overlaps the hero with a rounded edge: the brand promise in three pillars. */
 export default function HeroRevolutionSection() {
-  const loop = [...keywords, ...keywords];
   return (
-    <section className="bg-slate-50 border-y border-slate-200/70 py-16 md:py-20">
-      <div className="max-w-5xl mx-auto px-6 text-center">
-        <Reveal>
-          <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold leading-tight tracking-tight text-slate-900">
-            Revolutionize Your Brand’s{" "}
-            <span className="gradient-text">Product Trust, Traceability</span> &amp;{" "}
-            <span className="gradient-text">Engagement</span>
-          </h2>
-          <p className="mt-6 text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
-            Secure your supply chain, engage customers, and build loyalty with a
-            next-gen QR product intelligence and rewards platform.
-          </p>
-        </Reveal>
-      </div>
-
-      <div
-        className="marquee mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]"
-        aria-hidden
-      >
-        <div className="marquee-track gap-3 pr-3">
-          {loop.map((k, i) => (
-            <span
-              key={i}
-              className="shrink-0 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-700 shadow-sm"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-              {k}
-            </span>
+    <section className="relative z-10 -mt-12 rounded-t-[2.5rem] bg-surface pt-14 pb-6 md:pt-16">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="grid gap-5 md:grid-cols-3">
+          {pillars.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.08}>
+              <Link
+                to={p.to}
+                className="group relative flex h-full flex-col rounded-3xl border border-line bg-surface p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-lift"
+              >
+                <div className="flex items-start justify-between">
+                  <span className="grid place-items-center w-12 h-12 rounded-2xl theme-dark bg-ink text-brand-copy transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white">
+                    <p.icon className="w-6 h-6" strokeWidth={1.7} />
+                  </span>
+                  <span className="grid place-items-center w-9 h-9 rounded-full border border-line text-muted transition-all group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </div>
+                <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-accent-copy">{p.kicker}</p>
+                <h3 className="mt-2 text-xl font-bold text-foreground">{p.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{p.text}</p>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </div>

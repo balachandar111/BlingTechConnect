@@ -58,22 +58,22 @@ export default function Careers() {
       icon: Briefcase,
       label: "Open Positions",
       value: jobs.length,
-      color: "from-blue-50 to-indigo-50",
-      iconColor: "text-blue-600",
+      color: "from-surface-2 to-surface-2",
+      iconColor: "text-accent-copy",
     },
     {
       icon: Users,
       label: "Team Members",
       value: "500+",
-      color: "from-green-50 to-emerald-50",
-      iconColor: "text-green-600",
+      color: "from-surface-2 to-surface-2",
+      iconColor: "text-status-green",
     },
     {
       icon: TrendingUp,
       label: "Growth Rate",
       value: "40% YoY",
-      color: "from-orange-50 to-amber-50",
-      iconColor: "text-orange-600",
+      color: "from-surface-2 to-surface-2",
+      iconColor: "text-status-orange",
     },
   ];
 
@@ -94,7 +94,7 @@ export default function Careers() {
 
         <link rel="canonical" href="https://blingtechconnect.com/careers" />
       </Helmet>
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-surface">
         {/* Hero Section */}
         <PageHeader
           icon={Briefcase}
@@ -106,7 +106,7 @@ export default function Careers() {
         />
 
         {/* Stats Section */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-surface">
           <div className="max-w-6xl mx-auto">
             <motion.div
               className="grid grid-cols-1 md:grid-cols-3 gap-6"
@@ -121,19 +121,19 @@ export default function Careers() {
                   <motion.div
                     key={idx}
                     variants={itemVariants}
-                    className={`bg-linear-to-br ${stat.color} rounded-2xl p-6 md:p-8 border border-slate-200/80 shadow-soft hover:shadow-lift transition-all duration-300`}
+                    className={`bg-linear-to-br ${stat.color} rounded-2xl p-6 md:p-8 border border-line shadow-soft hover:shadow-lift transition-all duration-300`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="p-3 rounded-xl bg-white">
+                      <div className="p-3 rounded-xl bg-surface">
                         <IconComponent
                           className={`w-6 h-6 ${stat.iconColor}`}
                         />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-slate-600">
+                        <p className="text-sm font-medium text-muted">
                           {stat.label}
                         </p>
-                        <p className="text-3xl font-bold text-slate-900">
+                        <p className="text-3xl font-bold text-foreground">
                           {stat.value}
                         </p>
                       </div>
@@ -146,10 +146,10 @@ export default function Careers() {
         </section>
 
         {/* Filter Section */}
-        <section id="job-listings" className="py-12 px-4 sm:px-6 lg:px-8 bg-slate-50 scroll-mt-20">
+        <section id="job-listings" className="py-12 px-4 sm:px-6 lg:px-8 bg-canvas-alt scroll-mt-20">
           <div className="max-w-6xl mx-auto">
             <motion.h2
-              className="text-3xl md:text-4xl font-bold text-slate-900 mb-8 text-center"
+              className="text-3xl md:text-4xl font-bold text-foreground mb-8 text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -171,7 +171,7 @@ export default function Careers() {
                 className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                   selectedCategory === "All"
                     ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/25"
-                    : "bg-white text-slate-700 border border-slate-300 hover:border-indigo-400 hover:text-indigo-700"
+                    : "bg-surface text-foreground border border-line hover:border-indigo-400 hover:text-accent-copy"
                 }`}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
@@ -190,7 +190,7 @@ export default function Careers() {
                     className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
                       selectedCategory === category
                         ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/25"
-                        : "bg-white text-slate-700 border border-slate-300 hover:border-indigo-400 hover:text-indigo-700"
+                        : "bg-surface text-foreground border border-line hover:border-indigo-400 hover:text-accent-copy"
                     }`}
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.95 }}
@@ -204,7 +204,7 @@ export default function Careers() {
         </section>
 
         {/* Jobs Grid */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-surface">
           <div className="max-w-6xl mx-auto">
             {filteredJobs.length > 0 ? (
               <motion.div
@@ -226,11 +226,11 @@ export default function Careers() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
-                <Briefcase className="w-16 h-16 text-slate-400 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                <Briefcase className="w-16 h-16 text-muted mx-auto mb-4" />
+                <h3 className="text-2xl font-bold text-foreground mb-2">
                   No Positions Available
                 </h3>
-                <p className="text-slate-600">
+                <p className="text-muted">
                   Check back soon for new opportunities!
                 </p>
               </motion.div>
@@ -239,10 +239,10 @@ export default function Careers() {
         </section>
 
         {/* Culture Section */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
+        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-canvas-alt">
           <div className="max-w-6xl mx-auto">
             <motion.h2
-              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 mb-12 text-center"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-foreground mb-12 text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -293,12 +293,12 @@ export default function Careers() {
                 <motion.div
                   key={idx}
                   variants={itemVariants}
-                  className="bg-white rounded-2xl p-6 md:p-8 shadow-soft hover:shadow-lift hover:-translate-y-1 border border-slate-200/80 transition-all duration-300"
+                  className="bg-surface rounded-2xl p-6 md:p-8 shadow-soft hover:shadow-lift hover:-translate-y-1 border border-line transition-all duration-300"
                 >
-                  <h3 className="text-xl font-bold text-slate-900 mb-3">
+                  <h3 className="text-xl font-bold text-foreground mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-slate-700 leading-relaxed">
+                  <p className="text-foreground leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>

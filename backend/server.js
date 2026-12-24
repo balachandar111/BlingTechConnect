@@ -24,7 +24,7 @@ app.use(express.json());
 
 // Contact form endpoint
 app.post("/api/contact", async (req, res) => {
-  const { name, email, phone, company, message } = req.body;
+  const { productTitle = "blingtech", leadId = "", name, email, phone, company, message } = req.body;
 
   // Validate input
   if (!name || !email || !phone || !message) {
@@ -35,11 +35,13 @@ app.post("/api/contact", async (req, res) => {
     from: `"Enquiry Form" <${process.env.EMAIL_USER}>`,
     to: ["support@blingreward.com"],
     replyTo: email,
-    subject: `New Enquiry Form Submission from ${name}`,
-    text: `Name: ${name}
+    subject: `[${productTitle}] New Enquiry (${leadId || "Form"}) from ${name}`,
+    text: `Title: ${productTitle}
+Unique ID: ${leadId || "N/A"}
+Name: ${name}
 Email: ${email}
 Phone: ${phone}
-Company: ${company}
+Company: ${company || "N/A"}
 Message: ${message}`,
     html: `
     <div style="background:#f4f6f8;padding:32px 0;font-family:Arial,Helvetica,sans-serif;">
@@ -58,6 +60,24 @@ Message: ${message}`,
         <!-- Content -->
         <div style="padding:24px;">
           <table width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;color:#111827;">
+            <tr>
+              <td style="padding:8px 0;width:120px;font-weight:600;color:#374151;">
+                Title
+              </td>
+              <td style="padding:8px 0;">
+                ${productTitle}
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:8px 0;font-weight:600;color:#374151;">
+                Unique ID
+              </td>
+              <td style="padding:8px 0;">
+                ${leadId || "N/A"}
+              </td>
+            </tr>
+
             <tr>
               <td style="padding:8px 0;width:120px;font-weight:600;color:#374151;">
                 Name

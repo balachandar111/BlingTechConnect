@@ -1,4 +1,4 @@
-import { Code2, Cloud, Smartphone, Workflow, Database, Shield, ArrowUpRight } from "lucide-react";
+import { Code2, Cloud, Smartphone, Workflow, Database, Shield, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionHeading from "./ui/SectionHeading";
 import SpotlightCard from "./ui/SpotlightCard";
@@ -15,43 +15,44 @@ const capabilities = [
 
 export default function TechnologyOverview() {
   return (
-    <section id="technology" className="py-20 lg:py-28 bg-slate-50">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Technology Services"
-          title="Engineering Digital Products"
-          highlight="That Drive Business Growth"
-          subtitle="We transform ambitious ideas into robust, scalable digital solutions through expert software development, cloud architecture, and enterprise integration."
-        />
+    <section id="technology" className="py-20 lg:py-28 bg-surface">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16 items-start">
+        {/* Sticky intro */}
+        <div className="lg:sticky lg:top-28">
+          <SectionHeading
+            align="left"
+            className="!mb-8"
+            eyebrow="Technology Services"
+            title="Engineering Digital Products"
+            highlight="That Drive Business Growth"
+            subtitle="We transform ambitious ideas into robust, scalable digital solutions through expert software development, cloud architecture, and enterprise integration."
+          />
+          <Reveal>
+            <Link to="/products/custom-apps" className="group btn btn-ink">
+              See what we build
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
+        </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {capabilities.map((c, i) => (
-            <Reveal key={c.title} delay={(i % 3) * 0.08}>
-              <SpotlightCard className="group h-full rounded-2xl border border-slate-200 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-200 hover:shadow-lift">
+            <Reveal key={c.title} delay={(i % 2) * 0.08}>
+              <SpotlightCard className="group h-full rounded-3xl border border-line bg-canvas-alt p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:bg-surface hover:shadow-lift">
                 <div className="flex items-start justify-between">
-                  <span className="grid place-items-center w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                    <c.icon className="w-6 h-6" strokeWidth={1.8} />
+                  <span className="grid place-items-center w-12 h-12 rounded-2xl bg-surface text-accent-copy ring-1 ring-line group-hover:bg-brand-500 group-hover:text-white group-hover:ring-brand-500 transition-colors duration-300">
+                    <c.icon className="w-6 h-6" strokeWidth={1.7} />
                   </span>
-                  <span className="text-sm font-semibold text-slate-300 tabular-nums">
+                  <span className="font-display text-sm font-semibold text-muted tabular-nums">
                     0{i + 1}
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-slate-900">{c.title}</h3>
-                <p className="mt-2 text-slate-600 leading-relaxed">{c.description}</p>
+                <h3 className="mt-5 text-lg font-bold text-foreground">{c.title}</h3>
+                <p className="mt-2 text-muted leading-relaxed">{c.description}</p>
               </SpotlightCard>
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-10 text-center">
-          <Link
-            to="/products/custom-apps"
-            className="group inline-flex items-center gap-2 font-semibold text-indigo-600 hover:text-indigo-800"
-          >
-            See what we build
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </Reveal>
       </div>
     </section>
   );

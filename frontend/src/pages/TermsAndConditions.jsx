@@ -38,7 +38,7 @@ export default function TermsAndConditions() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
+    <div className="min-h-screen bg-linear-to-b from-canvas-alt to-surface">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         {/* Header */}
         <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-indigo-600 via-blue-600 to-purple-700 px-6 py-12 md:px-12 md:py-16 text-center mb-12 shadow-2xl shadow-indigo-900/20">
@@ -58,9 +58,9 @@ export default function TermsAndConditions() {
         </div>
 
         {/* Table of Contents */}
-        <div className="mb-12 p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
-          <h2 className="text-xl font-semibold mb-4 text-slate-900 dark:text-white flex items-center gap-2">
-            <span className="text-indigo-600 dark:text-indigo-400">
+        <div className="mb-12 p-6 bg-surface rounded-xl shadow-sm border border-line">
+          <h2 className="text-xl font-semibold mb-4 text-foreground flex items-center gap-2">
+            <span className="text-accent-copy">
               Quick Navigation
             </span>
           </h2>
@@ -69,7 +69,7 @@ export default function TermsAndConditions() {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-700/50 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors flex items-center gap-2 text-sm"
+                className="px-4 py-2.5 rounded-lg bg-canvas-alt hover:bg-surface-2 text-foreground hover:text-accent-copy transition-colors flex items-center gap-2 text-sm"
               >
                 {section.title}
               </a>
@@ -79,8 +79,8 @@ export default function TermsAndConditions() {
 
         {/* Main Content */}
         <div className="space-y-8">
-          <div className="prose prose-indigo dark:prose-invert max-w-none">
-            <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300 mb-10">
+          <div className="prose prose-indigo max-w-none">
+            <p className="text-lg leading-relaxed text-foreground mb-10">
               Please read these Terms and Conditions carefully before using
               Bling Tech Connect's website, products, solutions, or services.
             </p>
@@ -89,31 +89,31 @@ export default function TermsAndConditions() {
               <div
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-24 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden"
+                className="scroll-mt-24 bg-surface rounded-xl shadow-sm border border-line overflow-hidden"
               >
                 <button
                   onClick={() => toggleSection(section.id)}
-                  className="w-full px-6 py-5 flex items-center justify-between text-left bg-linear-to-r from-slate-50 to-white dark:from-slate-800 dark:to-slate-800 hover:from-indigo-50 dark:hover:from-indigo-950/30 transition-colors"
+                  className="w-full px-6 py-5 flex items-center justify-between text-left bg-linear-to-r from-canvas-alt to-surface hover:from-surface-2 transition-colors"
                 >
-                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+                  <h2 className="text-xl font-semibold text-foreground">
                     {section.title}
                   </h2>
                   {openSections.has(section.id) ? (
-                    <ChevronUp className="w-6 h-6 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                    <ChevronUp className="w-6 h-6 text-accent-copy shrink-0" />
                   ) : (
-                    <ChevronDown className="w-6 h-6 text-slate-500 dark:text-slate-400 shrink-0" />
+                    <ChevronDown className="w-6 h-6 text-muted shrink-0" />
                   )}
                 </button>
 
                 {openSections.has(section.id) && (
-                  <div className="px-6 pb-6 pt-2 border-t border-slate-100 dark:border-slate-700">
+                  <div className="px-6 pb-6 pt-2 border-t border-line">
                     {/* ────────────────────────────────────────────── */}
                     {/* Put your actual content here for each section   */}
                     {/* You can keep most of your original text         */}
                     {/* ────────────────────────────────────────────── */}
 
                     {section.id === "acceptance" && (
-                      <div className="space-y-4 text-slate-700 dark:text-slate-300">
+                      <div className="space-y-4 text-foreground">
                         <p>
                           By accessing or using our services (website, mobile
                           applications, SaaS products, APIs, consulting, etc.),
@@ -124,7 +124,7 @@ export default function TermsAndConditions() {
                     )}
 
                     {section.id === "services" && (
-                      <div className="space-y-4 text-slate-700 dark:text-slate-300">
+                      <div className="space-y-4 text-foreground">
                         <p>
                           Bling Tech Connect provides enterprise solutions
                           including (but not limited to):
@@ -149,33 +149,33 @@ export default function TermsAndConditions() {
 
                     {section.id === "contact" && (
                       <div className="space-y-6">
-                        <p className="text-slate-700 dark:text-slate-300">
+                        <p className="text-foreground">
                           If you have any questions about these Terms, please
                           contact us at:
                         </p>
                         <div className="grid gap-4 sm:grid-cols-2">
-                          <div className="flex items-start gap-4 p-5 bg-indigo-50/50 dark:bg-indigo-950/30 rounded-lg">
-                            <Mail className="w-6 h-6 text-indigo-600 dark:text-indigo-400 mt-1" />
+                          <div className="flex items-start gap-4 p-5 bg-surface-2/50 rounded-lg">
+                            <Mail className="w-6 h-6 text-accent-copy mt-1" />
                             <div>
-                              <p className="font-medium text-slate-900 dark:text-white">
+                              <p className="font-medium text-foreground">
                                 Email
                               </p>
                               <a
                                 href="mailto:legal@blingtechconnect.com"
-                                className="text-indigo-600 dark:text-indigo-400 hover:underline"
+                                className="text-accent-copy hover:underline"
                               >
                                 support@blingreward.com
                               </a>
                             </div>
                           </div>
 
-                          <div className="flex items-start gap-4 p-5 bg-indigo-50/50 dark:bg-indigo-950/30 rounded-lg">
-                            <MapPin className="w-6 h-6 text-indigo-600 dark:text-indigo-400 mt-1" />
+                          <div className="flex items-start gap-4 p-5 bg-surface-2/50 rounded-lg">
+                            <MapPin className="w-6 h-6 text-accent-copy mt-1" />
                             <div>
-                              <p className="font-medium text-slate-900 dark:text-white">
+                              <p className="font-medium text-foreground">
                                 Address
                               </p>
-                              <p className="text-slate-700 dark:text-slate-300">
+                              <p className="text-foreground">
                                 Bling Tech Connect OPC Pvt Ltd
                                 <br />
                                 Awfis Olympia Crystal, 11-14, Thiru Vi Ka Industrial Estate, Saidapet, Chennai – 600 032, Tamil Nadu, India
@@ -193,26 +193,26 @@ export default function TermsAndConditions() {
         </div>
 
         {/* Footer */}
-        <div className="mt-16 pt-10 border-t border-slate-200 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div className="mt-16 pt-10 border-t border-line text-center text-sm text-muted">
           © {new Date().getFullYear()} Bling Tech Connect OPC Pvt Ltd. All
           rights reserved.
           <div className="mt-2">
             <Link
               to="/privacy-policy"
-              className="text-indigo-600 dark:text-indigo-400 hover:underline mx-3"
+              className="text-accent-copy hover:underline mx-3"
             >
               Privacy Policy
             </Link>
             <Link
               to="/refund"
-              className="text-indigo-600 dark:text-indigo-400 hover:underline mx-3"
+              className="text-accent-copy hover:underline mx-3"
             >
               Refund Policy
             </Link>
-            <span className="text-slate-400 dark:text-slate-600">•</span>
+            <span className="text-muted">•</span>
             <Link
               to="/contact"
-              className="text-indigo-600 dark:text-indigo-400 hover:underline mx-3"
+              className="text-accent-copy hover:underline mx-3"
             >
               Contact Us
             </Link>

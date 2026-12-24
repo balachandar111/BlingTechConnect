@@ -68,11 +68,11 @@ export default function CustomerEngagement() {
           content="customer engagement platform, reward campaigns, scratch and win system, brand engagement solutions"
         />
       </Helmet>
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-surface">
         {/* Hero */}
-        <section className="relative py-14 md:py-16 lg:py-20 bg-linear-to-b from-purple-50 via-white to-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
-        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-purple-300/25 blur-3xl animate-blob" aria-hidden />
+        <section className="relative py-14 md:py-16 lg:py-20 bg-ink-glow text-white overflow-hidden">
+        <div className="absolute inset-0 bg-grid-dark" aria-hidden />
+        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-brand-500/20 blur-3xl animate-blob" aria-hidden />
           <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* LEFT CONTENT */}
@@ -82,23 +82,23 @@ export default function CustomerEngagement() {
                 transition={{ duration: 0.8 }}
                 className="text-center lg:text-left"
               >
-                <div className="inline-flex items-center gap-2.5 mb-6 pl-4 pr-5 py-2 bg-white/90 backdrop-blur rounded-full text-purple-700 text-sm font-semibold uppercase tracking-wider border border-purple-100 shadow-sm">
+                <div className="inline-flex items-center gap-2.5 mb-6 pl-4 pr-5 py-2 glass rounded-full text-brand-copy text-sm font-semibold uppercase tracking-wider">
                   <HeartHandshake className="w-5 h-5" />
                   Loyalty & Engagement Solution
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-slate-900">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-white">
                   {solution.title}
                 </h1>
 
-                <p className="text-lg md:text-xl text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
+                <p className="text-lg md:text-xl text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
                   {solution.subtitle}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
                   <motion.a
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-linear-to-r from-purple-600 to-indigo-600 text-white rounded-xl font-semibold shadow-lg shadow-purple-600/25 ring-1 ring-inset ring-white/15 hover:shadow-xl transition-all duration-300"
+                    className="btn btn-mint !gap-3 !px-7 !py-3.5"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
                   >
@@ -108,7 +108,7 @@ export default function CustomerEngagement() {
 
                   <motion.a
                     href="#features"
-                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 border border-slate-300 text-slate-800 rounded-xl font-semibold bg-white/80 shadow-sm hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700 transition-all duration-300"
+                    className="btn btn-outline-dark !gap-3 !px-7 !py-3.5"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
                   >
@@ -127,7 +127,7 @@ export default function CustomerEngagement() {
                 <img
                   src={bannerImg}
                   alt="Customer Engagement Loyalty Engine"
-                  className="w-full max-w-md lg:max-w-lg max-h-125 object-contain rounded-3xl bg-white/70 p-5 ring-1 ring-slate-900/5 shadow-2xl shadow-indigo-900/10"
+                  className="w-full max-w-md lg:max-w-lg max-h-125 object-contain rounded-3xl bg-surface p-5 ring-1 ring-white/20 shadow-glow"
                 />
               </motion.div>
             </div>
@@ -135,10 +135,10 @@ export default function CustomerEngagement() {
         </section>
 
         {/* Main Description */}
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-surface">
           <div className="max-w-5xl mx-auto">
             <motion.p
-              className="text-xl md:text-2xl leading-relaxed text-slate-700 text-center max-w-4xl mx-auto"
+              className="text-xl md:text-2xl leading-relaxed text-foreground text-center max-w-4xl mx-auto"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -152,7 +152,7 @@ export default function CustomerEngagement() {
         {/* Powerful Engagement Features */}
         <section
           id="features"
-          className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-slate-50 to-white"
+          className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-canvas-alt to-surface"
         >
           <div className="max-w-6xl mx-auto">
             <motion.div
@@ -161,10 +161,10 @@ export default function CustomerEngagement() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-foreground mb-5">
                 Powerful Engagement Features
               </h2>
-              <p className="text-lg text-slate-600 leading-relaxed">
+              <p className="text-lg text-muted leading-relaxed">
                 Turn every scan into a loyalty-building moment
               </p>
             </motion.div>
@@ -173,7 +173,7 @@ export default function CustomerEngagement() {
               {solution.benefits.map((feature, idx) => (
                 <motion.div
                   key={idx}
-                  className="bg-white rounded-2xl p-7 shadow-soft border border-slate-200/80 hover:-translate-y-1 hover:shadow-lift hover:border-purple-200 transition-all duration-300 group"
+                  className="bg-surface rounded-2xl p-7 shadow-soft border border-line hover:-translate-y-1 hover:shadow-lift hover:border-line transition-all duration-300 group"
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -181,21 +181,21 @@ export default function CustomerEngagement() {
                 >
                   <div className="flex items-start gap-4">
                     {idx === 0 && (
-                      <Zap className="w-7 h-7 text-purple-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <Zap className="w-7 h-7 text-violet-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
                     {idx === 1 && (
-                      <MessageSquare className="w-7 h-7 text-purple-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <MessageSquare className="w-7 h-7 text-violet-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
                     {idx === 2 && (
-                      <Gift className="w-7 h-7 text-purple-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <Gift className="w-7 h-7 text-violet-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
                     {idx === 3 && (
-                      <Users className="w-7 h-7 text-purple-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <Users className="w-7 h-7 text-violet-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
                     {idx === 4 && (
-                      <TrendingUp className="w-7 h-7 text-purple-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <TrendingUp className="w-7 h-7 text-violet-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
-                    <span className="text-lg font-medium text-slate-800">
+                    <span className="text-lg font-medium text-foreground">
                       {feature}
                     </span>
                   </div>
@@ -206,7 +206,7 @@ export default function CustomerEngagement() {
         </section>
 
         {/* Outcomes / Insights */}
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-surface">
           <div className="max-w-6xl mx-auto">
             <motion.div
               className="text-center mb-16"
@@ -214,10 +214,10 @@ export default function CustomerEngagement() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-foreground mb-5">
                 Measurable Business Outcomes
               </h2>
-              <p className="text-lg text-slate-600 leading-relaxed">
+              <p className="text-lg text-muted leading-relaxed">
                 What brands achieve with intelligent engagement
               </p>
             </motion.div>
@@ -226,15 +226,15 @@ export default function CustomerEngagement() {
               {solution.outcome.map((outcome, idx) => (
                 <motion.div
                   key={idx}
-                  className="bg-linear-to-br from-purple-50 to-indigo-50 rounded-2xl p-7 border border-purple-100 shadow-sm hover:shadow-lift hover:-translate-y-1 hover:border-purple-200 transition-all duration-300 group"
+                  className="bg-linear-to-br from-surface-2 to-surface-2 rounded-2xl p-7 border border-line shadow-sm hover:shadow-lift hover:-translate-y-1 hover:border-line transition-all duration-300 group"
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: idx * 0.1 }}
                 >
                   <div className="flex items-start gap-4">
-                    <BarChart3 className="w-7 h-7 text-purple-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
-                    <span className="text-lg font-semibold text-slate-800">
+                    <BarChart3 className="w-7 h-7 text-violet-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                    <span className="text-lg font-semibold text-foreground">
                       {outcome}
                     </span>
                   </div>
@@ -245,7 +245,7 @@ export default function CustomerEngagement() {
         </section>
 
         {/* Workflow Section */}
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-slate-50">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-canvas-alt">
           <div className="max-w-7xl mx-auto">
             {/* Header */}
             <motion.div
@@ -255,11 +255,11 @@ export default function CustomerEngagement() {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-foreground mb-4">
                 How Customer Engagement Works
               </h2>
 
-              <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">
+              <p className="text-lg md:text-xl text-muted max-w-3xl mx-auto">
                 From QR scan to loyalty reward — see how our engagement engine
                 converts product interactions into long-term customer
                 relationships.
@@ -277,7 +277,7 @@ export default function CustomerEngagement() {
               <img
                 src={workflowImg}
                 alt="Customer Engagement Workflow"
-                className="w-full max-w-6xl rounded-3xl shadow-2xl shadow-indigo-900/10 ring-1 ring-slate-900/5 object-contain"
+                className="w-full max-w-6xl rounded-3xl shadow-2xl shadow-indigo-900/10 ring-1 ring-line object-contain"
               />
             </motion.div>
           </div>

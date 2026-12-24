@@ -31,9 +31,9 @@ const parse = (s) => {
 
 export default function CaseStudiesSection() {
   return (
-    <section id="results" className="relative py-20 lg:py-28 bg-slate-900 overflow-hidden">
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[50rem] h-[28rem] rounded-full bg-indigo-600/30 blur-3xl" aria-hidden />
-      <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
+    <section id="results" className="relative py-20 lg:py-28 bg-ink-glow overflow-hidden">
+      <div className="absolute inset-0 bg-grid-dark" aria-hidden />
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeading
           light
           eyebrow="Real Results"
@@ -42,28 +42,28 @@ export default function CaseStudiesSection() {
           subtitle="Real brands, real impact — see how our QR-powered solutions deliver measurable growth."
         />
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           {caseStudies.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.1}>
-              <article className="h-full rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur p-8 lg:p-10 transition-colors hover:bg-white/[0.07] hover:border-indigo-400/40">
-                <div className="flex items-center justify-between gap-4">
+              <article className="h-full rounded-[2rem] glass p-7 lg:p-9 transition-colors hover:bg-white/[0.08]">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-xl lg:text-2xl font-bold text-white">{c.title}</h3>
-                  <span className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-200">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gold-300/10 px-3 py-1 text-xs font-semibold text-gold-300">
                     <TrendingUp className="w-3.5 h-3.5" /> {c.tag}
                   </span>
                 </div>
 
-                <dl className="mt-8 divide-y divide-white/10">
+                <dl className={`mt-8 grid gap-4 ${c.stats.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                   {c.stats.map((s) => {
                     const p = parse(s);
                     return (
-                      <div key={s} className="flex items-center gap-5 py-4">
+                      <div key={s} className="rounded-2xl bg-black/25 border border-white/5 p-5">
                         {p.n !== null && (
-                          <dt className="w-28 shrink-0 text-4xl lg:text-5xl font-bold tabular-nums bg-gradient-to-r from-indigo-300 to-blue-300 bg-clip-text text-transparent">
+                          <dt className="font-display text-5xl font-bold tabular-nums gradient-text-glow">
                             <Counter to={p.n} suffix={p.suffix} />
                           </dt>
                         )}
-                        <dd className="text-indigo-100 leading-snug">{p.label}</dd>
+                        <dd className="mt-3 text-sm leading-snug text-muted">{p.label}</dd>
                       </div>
                     );
                   })}

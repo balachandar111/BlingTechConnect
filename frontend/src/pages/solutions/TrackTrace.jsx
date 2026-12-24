@@ -15,7 +15,7 @@ import CTASection from "../../components/CTASection";
 import { solutions } from "../../data/solutions";
 import { Helmet } from "react-helmet-async";
 
-import bannerImg from "/assets/end-to-end-traceability.png";
+import bannerImg from "/assets/track-trace-product-journey.png";
 // import workflowImg from "/assets/Track-Trace-workflow.png";
 
 import workflowImg from "/assets/Track_trace_workflow_2.png";
@@ -61,11 +61,11 @@ export default function TrackTrace() {
         />
       </Helmet>
 
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-surface">
         {/* Hero */}
-        <section className="relative py-14 md:py-16 lg:py-20 bg-linear-to-b from-indigo-50 via-white to-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
-        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-indigo-300/25 blur-3xl animate-blob" aria-hidden />
+        <section className="relative py-14 md:py-16 lg:py-20 bg-ink-glow text-white overflow-hidden">
+        <div className="absolute inset-0 bg-grid-dark" aria-hidden />
+        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-brand-500/20 blur-3xl animate-blob" aria-hidden />
           <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* LEFT CONTENT */}
@@ -75,23 +75,23 @@ export default function TrackTrace() {
                 transition={{ duration: 0.8 }}
                 className="text-center lg:text-left"
               >
-                <div className="inline-flex items-center gap-2.5 mb-6 pl-4 pr-5 py-2 bg-white/90 backdrop-blur rounded-full text-indigo-700 text-sm font-semibold uppercase tracking-wider border border-indigo-100 shadow-sm">
+                <div className="inline-flex items-center gap-2.5 mb-6 pl-4 pr-5 py-2 glass rounded-full text-brand-copy text-sm font-semibold uppercase tracking-wider">
                   <PackageCheck className="w-5 h-5" />
                   Supply Chain Solution
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-slate-900">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-white">
                   {solution.title}
                 </h1>
 
-                <p className="text-lg md:text-xl text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
+                <p className="text-lg md:text-xl text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
                   {solution.subtitle}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
                   <motion.a
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-linear-to-r from-indigo-600 to-blue-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-600/25 ring-1 ring-inset ring-white/15 hover:shadow-xl transition-all duration-300"
+                    className="btn btn-mint !gap-3 !px-7 !py-3.5"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
                   >
@@ -101,7 +101,7 @@ export default function TrackTrace() {
 
                   <motion.a
                     href="#benefits"
-                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 border border-slate-300 text-slate-800 rounded-xl font-semibold bg-white/80 shadow-sm hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all duration-300"
+                    className="btn btn-outline-dark !gap-3 !px-7 !py-3.5"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
                   >
@@ -119,8 +119,10 @@ export default function TrackTrace() {
               >
                 <img
                   src={bannerImg}
-                  alt="Track and Trace Platform"
-                  className="w-full max-w-md lg:max-w-lg max-h-125 object-contain rounded-3xl bg-white/70 p-5 ring-1 ring-slate-900/5 shadow-2xl shadow-indigo-900/10"
+                  alt="Product journey from manufacturing through warehousing and distribution to retail, with QR tracking at every step"
+                  width={1536}
+                  height={1024}
+                  className="w-full max-w-md lg:max-w-lg max-h-125 object-contain rounded-3xl bg-surface p-5 ring-1 ring-white/20 shadow-glow"
                 />
               </motion.div>
             </div>
@@ -128,10 +130,10 @@ export default function TrackTrace() {
         </section>
 
         {/* Main Description */}
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-surface">
           <div className="max-w-5xl mx-auto">
             <motion.p
-              className="text-xl md:text-2xl leading-relaxed text-slate-700 text-center max-w-4xl mx-auto"
+              className="text-xl md:text-2xl leading-relaxed text-foreground text-center max-w-4xl mx-auto"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -145,7 +147,7 @@ export default function TrackTrace() {
         {/* Key Benefits */}
         <section
           id="benefits"
-          className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-slate-50 to-white"
+          className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-canvas-alt to-surface"
         >
           <div className="max-w-6xl mx-auto">
             <motion.div
@@ -154,10 +156,10 @@ export default function TrackTrace() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-foreground mb-5">
                 Key Benefits
               </h2>
-              <p className="text-lg text-slate-600 leading-relaxed">
+              <p className="text-lg text-muted leading-relaxed">
                 Why supply chain leaders choose our Track & Trace Platform
               </p>
             </motion.div>
@@ -166,7 +168,7 @@ export default function TrackTrace() {
               {solution.benefits.map((benefit, idx) => (
                 <motion.div
                   key={idx}
-                  className="bg-white rounded-2xl p-7 shadow-soft border border-slate-200/80 hover:-translate-y-1 hover:shadow-lift hover:border-indigo-200 transition-all duration-300 group"
+                  className="bg-surface rounded-2xl p-7 shadow-soft border border-line hover:-translate-y-1 hover:shadow-lift hover:border-line transition-all duration-300 group"
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -174,18 +176,18 @@ export default function TrackTrace() {
                 >
                   <div className="flex items-start gap-4">
                     {idx === 0 && (
-                      <Truck className="w-7 h-7 text-indigo-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <Truck className="w-7 h-7 text-accent-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
                     {idx === 1 && (
-                      <AlertTriangle className="w-7 h-7 text-indigo-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <AlertTriangle className="w-7 h-7 text-accent-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
                     {idx === 2 && (
-                      <FileText className="w-7 h-7 text-indigo-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <FileText className="w-7 h-7 text-accent-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
                     {idx === 3 && (
-                      <Database className="w-7 h-7 text-indigo-600 shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                      <Database className="w-7 h-7 text-accent-copy shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     )}
-                    <span className="text-lg font-medium text-slate-800">
+                    <span className="text-lg font-medium text-foreground">
                       {benefit}
                     </span>
                   </div>
@@ -196,7 +198,7 @@ export default function TrackTrace() {
         </section>
 
         {/* Ideal For */}
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-white">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-surface">
           <div className="max-w-6xl mx-auto">
             <motion.div
               className="text-center mb-12"
@@ -204,7 +206,7 @@ export default function TrackTrace() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-5">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-foreground mb-5">
                 Ideal For
               </h2>
             </motion.div>
@@ -213,7 +215,7 @@ export default function TrackTrace() {
               {solution.idealFor.map((sector, idx) => (
                 <motion.span
                   key={idx}
-                  className="px-6 py-3 bg-indigo-50 text-indigo-700 rounded-full text-base font-medium border border-indigo-100 shadow-sm"
+                  className="px-6 py-3 bg-surface-2 text-accent-copy rounded-full text-base font-medium border border-line shadow-sm"
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
@@ -227,7 +229,7 @@ export default function TrackTrace() {
         </section>
 
         {/* Track & Trace Workflow */}
-        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-slate-50">
+        <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-canvas-alt">
           <div className="max-w-7xl mx-auto">
             {/* Header */}
             <motion.div
@@ -237,11 +239,11 @@ export default function TrackTrace() {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 mb-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-foreground mb-4">
                 How Track & Trace Works
               </h2>
 
-              <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">
+              <p className="text-lg md:text-xl text-muted max-w-3xl mx-auto">
                 Monitor every product movement from production to final
                 delivery. Our QR-enabled system captures logistics events and
                 provides real-time supply chain visibility.
@@ -259,7 +261,7 @@ export default function TrackTrace() {
               <img
                 src={workflowImg}
                 alt="Track and Trace Workflow"
-                className="w-full max-w-6xl rounded-3xl shadow-2xl shadow-indigo-900/10 ring-1 ring-slate-900/5 object-contain"
+                className="w-full max-w-6xl rounded-3xl shadow-2xl shadow-indigo-900/10 ring-1 ring-line object-contain"
               />
             </motion.div>
           </div>

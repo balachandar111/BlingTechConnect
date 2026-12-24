@@ -14,7 +14,7 @@ export default function IndustriesSection() {
   const list = useMemo(() => (all ? industries : industries.slice(0, INITIAL)), [all]);
 
   return (
-    <section id="industries" className="py-20 lg:py-28 bg-white">
+    <section id="industries" className="py-20 lg:py-28 bg-canvas-alt">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeading
           eyebrow="Who We Serve"
@@ -44,14 +44,14 @@ export default function IndustriesSection() {
           {industries.length > INITIAL && (
             <button
               onClick={() => setAll((v) => !v)}
-              className="rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all"
+              className="btn btn-outline"
             >
               {all ? "Show fewer" : `Show all ${industries.length} industries`}
             </button>
           )}
           <Link
             to="/industries"
-            className="group inline-flex items-center gap-2 font-semibold text-indigo-600 hover:text-indigo-800"
+            className="group btn btn-ink"
           >
             Industry details
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

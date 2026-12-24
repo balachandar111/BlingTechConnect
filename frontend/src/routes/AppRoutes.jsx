@@ -25,6 +25,7 @@ import TrackTrace from "../pages/solutions/TrackTrace.jsx";
 import CustomerEngagement from "../pages/solutions/CustomerEngagement.jsx";
 import RetailIntelligence from "../pages/solutions/RetailIntelligence.jsx";
 import DigitalWarranty from "../pages/solutions/DigitalWarranty.jsx";
+import AiDashboard from "../pages/solutions/AiDashboard.jsx";
 
 import DealerOrderManagement from "../pages/products/DealerOrderManagement.jsx";
 import AiChatbot from "../pages/products/AiChatbot.jsx";
@@ -40,6 +41,12 @@ import CloudServices from "../pages/services/CloudServices.jsx";
 import Ams from "../pages/services/Ams.jsx";
 import QuickCommerceOptimization from "../pages/services/QuickCommerceOptimization.jsx";
 import EcommerceOptimization from "../pages/services/EcommerceOptimization.jsx";
+import QuickCommerceHome from "../pages/quick-commerce/QuickCommerceHome.jsx";
+import QcServices from "../pages/quick-commerce/QcServices.jsx";
+import QcPlatforms from "../pages/quick-commerce/QcPlatforms.jsx";
+import QcPlatformDetail from "../pages/quick-commerce/QcPlatformDetail.jsx";
+import QcHowWeWork from "../pages/quick-commerce/QcHowWeWork.jsx";
+import QcPricing from "../pages/quick-commerce/QcPricing.jsx";
 import SocialIntelligence from "../pages/solutions/SocialIntelligence.jsx";
 
 export default function AppRoutes() {
@@ -73,6 +80,10 @@ export default function AppRoutes() {
           <Route
             path="/solutions/digital-warranty"
             element={<DigitalWarranty />}
+          />
+          <Route
+            path="/solutions/ai-dashboard"
+            element={<AiDashboard />}
           />
 
           {/* Products */}
@@ -116,6 +127,14 @@ export default function AppRoutes() {
 
           <Route path="/services/cloud-services" element={<CloudServices />} />
           <Route path="/services/ams" element={<Ams />} />
+
+          {/* Quick Commerce hub */}
+          <Route path="/quick-commerce" element={<QuickCommerceHome />} />
+          <Route path="/quick-commerce/services" element={<QcServices />} />
+          <Route path="/quick-commerce/platforms" element={<QcPlatforms />} />
+          <Route path="/quick-commerce/platforms/:slug" element={<QcPlatformDetail />} />
+          <Route path="/quick-commerce/how-we-work" element={<QcHowWeWork />} />
+          <Route path="/quick-commerce/pricing" element={<QcPricing />} />
 
           {/* Other main pages */}
           <Route path="/industries" element={<Industries />} />

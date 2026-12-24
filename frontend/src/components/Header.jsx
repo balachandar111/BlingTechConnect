@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowRight, Phone } from "lucide-react";
 import Icon from "./ui/Icon";
 import {
   navSolutions,
@@ -10,7 +10,7 @@ import {
   navIndustries,
 } from "../data/navigation";
 
-import logoDark from "/assets/logo-dark.png";
+import logoLight from "/assets/logo-dark.png";
 
 const menus = [
   {
@@ -20,6 +20,7 @@ const menus = [
     cols: 2,
     footer: { label: "View all solutions", to: "/solutions" },
     prefix: "/solutions",
+    promo: { title: "See it live", text: "Scan a real authentication flow with our team.", cta: "Book a demo", to: "/contact?type=demo" },
   },
   {
     key: "products",
@@ -28,6 +29,7 @@ const menus = [
     cols: 1,
     footer: { label: "View all products", to: "/products" },
     prefix: "/products",
+    promo: { title: "Build on Bling", text: "Modular tools — deploy only what you need today.", cta: "Talk to sales", to: "/contact" },
   },
   {
     key: "services",
@@ -97,34 +99,33 @@ export default function Header() {
   };
 
   const linkBase =
-    "relative px-3 py-2 text-[15px] font-medium rounded-lg transition-colors";
+    "relative px-3.5 py-2 text-[0.92rem] font-medium rounded-full transition-colors";
+  const idle = "text-muted hover:text-foreground hover:bg-surface-2";
+  const on = "text-foreground bg-surface-2";
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled
-          ? "bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-[0_4px_30px_rgba(15,23,42,0.06)]"
-          : "bg-white border-b border-transparent"
+          ? "bg-surface/95 backdrop-blur-xl border-line shadow-[0_8px_30px_rgba(2,6,23,0.35)]"
+          : "bg-surface border-line"
       }`}
+      style={{ height: "var(--header-h)" }}
     >
       <nav
         aria-label="Main"
-        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-all duration-300 ${
-          scrolled ? "py-2.5" : "py-4"
-        }`}
+        className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4"
       >
         <Link to="/" className="flex items-center shrink-0" aria-label="Bling Tech Connect – Home">
-          <img src={logoDark} alt="Bling Tech Connect" width={100} height={40} />
+          <img src={logoLight} alt="Bling Tech Connect" width={100} height={40} className="h-9 w-auto" />
         </Link>
 
         {/* ---------- Desktop ---------- */}
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-0.5">
           <NavLink
             to="/"
             end
-            className={({ isActive }) =>
-              `${linkBase} ${isActive ? "text-indigo-600" : "text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/60"}`
-            }
+            className={({ isActive }) => `${linkBase} ${isActive ? on : idle}`}
           >
             Home
           </NavLink>
@@ -132,6 +133,7 @@ export default function Header() {
           {menus.map((m) => {
             const active = pathname.startsWith(m.prefix);
             const isOpen = open === m.key;
+            const wide = m.cols === 2;
             return (
               <div
                 key={m.key}
@@ -148,15 +150,11 @@ export default function Header() {
                   aria-expanded={isOpen}
                   aria-haspopup="true"
                   onClick={() => setOpen(isOpen ? null : m.key)}
-                  className={`${linkBase} inline-flex items-center gap-1 ${
-                    active || isOpen
-                      ? "text-indigo-600 bg-indigo-50/60"
-                      : "text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/60"
-                  }`}
+                  className={`${linkBase} inline-flex items-center gap-1 ${active || isOpen ? on : idle}`}
                 >
                   {m.label}
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                    className={`w-3.5 h-3.5 opacity-70 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                   />
                 </button>
 
@@ -168,54 +166,73 @@ export default function Header() {
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.16 }}
                       className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 ${
-                        m.cols === 2 ? "w-[34rem]" : m.chips ? "w-[26rem]" : "w-[20rem]"
+                        m.promo ? (wide ? "w-[46rem]" : "w-[36rem]") : wide ? "w-[34rem]" : m.chips ? "w-[26rem]" : "w-[20rem]"
                       }`}
                     >
-                      <div className="rounded-2xl bg-white border border-slate-200/80 shadow-2xl shadow-indigo-900/10 p-3">
-                        {m.items && (
-                          <div className={`grid gap-1 ${m.cols === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
-                            {m.items.map((it) => (
-                              <Link
-                                key={it.to}
-                                to={it.to}
-                                className="group flex items-start gap-3 rounded-xl p-3 hover:bg-indigo-50/70 transition-colors"
-                              >
-                                <span className="mt-0.5 grid place-items-center w-9 h-9 shrink-0 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                  <Icon name={it.icon} className="w-[18px] h-[18px]" />
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="block text-sm font-semibold text-slate-900">
-                                    {it.label}
+                      <div className="rounded-3xl bg-surface border border-line shadow-2xl shadow-ink/30 p-2.5 flex gap-2.5">
+                        <div className="flex-1 min-w-0">
+                          {m.items && (
+                            <div className={`grid gap-0.5 ${wide ? "grid-cols-2" : "grid-cols-1"}`}>
+                              {m.items.map((it) => (
+                                <Link
+                                  key={it.to}
+                                  to={it.to}
+                                  className="group flex items-start gap-3 rounded-2xl p-3 hover:bg-canvas-alt transition-colors"
+                                >
+                                  <span className="mt-0.5 grid place-items-center w-9 h-9 shrink-0 rounded-xl bg-surface-2 text-accent-copy group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                                    <Icon name={it.icon} className="w-[18px] h-[18px]" />
                                   </span>
-                                  <span className="block text-xs text-slate-500 leading-snug">
-                                    {it.desc}
+                                  <span className="min-w-0">
+                                    <span className="block text-sm font-semibold text-foreground">
+                                      {it.label}
+                                    </span>
+                                    <span className="block text-xs text-muted leading-snug">
+                                      {it.desc}
+                                    </span>
                                   </span>
-                                </span>
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                        {m.chips && (
-                          <div className="flex flex-wrap gap-2 p-2">
-                            {m.chips.map((c) => (
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                          {m.chips && (
+                            <div className="flex flex-wrap gap-2 p-2.5">
+                              {m.chips.map((c) => (
+                                <Link
+                                  key={c.label}
+                                  to={c.to}
+                                  className="px-3.5 py-1.5 rounded-full border border-line text-sm text-foreground hover:border-brand-300 hover:bg-surface-2 hover:text-accent-copy transition-colors"
+                                >
+                                  {c.label}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                          {m.footer && (
+                            <Link
+                              to={m.footer.to}
+                              className="group mt-1.5 flex items-center justify-between rounded-2xl bg-canvas-alt hover:bg-surface-2 px-4 py-3 text-sm font-semibold text-accent-copy transition-colors"
+                            >
+                              {m.footer.label}
+                              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                            </Link>
+                          )}
+                        </div>
+
+                        {m.promo && (
+                          <div className="relative hidden xl:flex w-52 shrink-0 flex-col justify-end overflow-hidden rounded-2xl bg-ink-glow p-5 text-foreground">
+                            <div className="absolute inset-0 bg-grid-dark" aria-hidden />
+                            <div className="relative">
+                              <p className="font-display text-lg font-bold leading-tight">{m.promo.title}</p>
+                              <p className="mt-1.5 text-xs leading-relaxed text-muted">{m.promo.text}</p>
                               <Link
-                                key={c.label}
-                                to={c.to}
-                                className="px-3.5 py-1.5 rounded-full border border-slate-200 text-sm text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                                to={m.promo.to}
+                                className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-copy hover:text-foreground"
                               >
-                                {c.label}
+                                {m.promo.cta}
+                                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                               </Link>
-                            ))}
+                            </div>
                           </div>
-                        )}
-                        {m.footer && (
-                          <Link
-                            to={m.footer.to}
-                            className="group mt-2 flex items-center justify-between rounded-xl bg-slate-50 hover:bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-700 transition-colors"
-                          >
-                            {m.footer.label}
-                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                          </Link>
                         )}
                       </div>
                     </motion.div>
@@ -232,20 +249,22 @@ export default function Header() {
             <NavLink
               key={to}
               to={to}
-              className={({ isActive }) =>
-                `${linkBase} ${isActive ? "text-indigo-600" : "text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/60"}`
-              }
+              className={({ isActive }) => `${linkBase} ${isActive ? on : idle}`}
             >
               {label}
             </NavLink>
           ))}
         </div>
 
-        <div className="hidden lg:block">
-          <Link
-            to="/contact?type=demo"
-            className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 hover:shadow-lg hover:shadow-indigo-600/30 hover:-translate-y-0.5 transition-all"
+        <div className="hidden lg:flex items-center gap-3">
+          <a
+            href="tel:+917871190213"
+            className="hidden xl:inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground transition-colors"
           >
+            <Phone className="w-4 h-4 text-brand-copy" />
+            +91 78711 90213
+          </a>
+          <Link to="/contact?type=demo" className="group btn btn-mint !py-2.5 !px-5 !text-sm">
             Get a Demo
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
@@ -257,7 +276,7 @@ export default function Header() {
           onClick={() => setMobile((v) => !v)}
           aria-label={mobile ? "Close menu" : "Open menu"}
           aria-expanded={mobile}
-          className="lg:hidden grid place-items-center w-11 h-11 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
+          className="lg:hidden grid place-items-center w-11 h-11 rounded-full border border-line text-foreground hover:bg-surface-2"
         >
           {mobile ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -267,14 +286,15 @@ export default function Header() {
       <AnimatePresence>
         {mobile && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "calc(100dvh - 64px)" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-y-auto bg-white border-t border-slate-100"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden fixed inset-x-0 bottom-0 overflow-y-auto bg-surface text-foreground border-t border-line"
+            style={{ top: "var(--header-h)" }}
           >
-            <div className="px-4 py-4 space-y-1">
-              <Link to="/" className="block rounded-xl px-4 py-3 font-medium text-slate-800 hover:bg-slate-50">
+            <div className="px-4 py-5 space-y-1">
+              <Link to="/" className="block rounded-2xl px-4 py-3.5 text-lg font-medium text-foreground hover:bg-surface-2">
                 Home
               </Link>
 
@@ -282,15 +302,15 @@ export default function Header() {
                 const isOpen = mobileSection === m.key;
                 const list = m.items || m.chips.map((c) => ({ ...c, icon: "Building2" }));
                 return (
-                  <div key={m.key} className="rounded-xl">
+                  <div key={m.key} className="rounded-2xl">
                     <button
                       type="button"
                       onClick={() => setMobileSection(isOpen ? null : m.key)}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between rounded-xl px-4 py-3 font-medium text-slate-800 hover:bg-slate-50"
+                      className="w-full flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-medium text-foreground hover:bg-surface-2"
                     >
                       {m.label}
-                      <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-5 h-5 text-muted transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </button>
                     <AnimatePresence initial={false}>
                       {isOpen && (
@@ -300,9 +320,9 @@ export default function Header() {
                           exit={{ height: 0, opacity: 0 }}
                           className="overflow-hidden"
                         >
-                          <div className="ml-4 border-l border-indigo-100 pl-2 pb-2">
+                          <div className="ml-5 border-l border-line pl-2 pb-2">
                             {m.footer && (
-                              <Link to={m.footer.to} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-indigo-700">
+                              <Link to={m.footer.to} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-brand-copy">
                                 {m.footer.label} →
                               </Link>
                             )}
@@ -310,9 +330,9 @@ export default function Header() {
                               <Link
                                 key={it.label}
                                 to={it.to}
-                                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-indigo-50"
+                                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] text-muted hover:bg-surface-2 hover:text-foreground"
                               >
-                                <Icon name={it.icon} className="w-4 h-4 text-indigo-600" />
+                                <Icon name={it.icon} className="w-4 h-4 text-brand-copy" />
                                 {it.label}
                               </Link>
                             ))}
@@ -324,17 +344,14 @@ export default function Header() {
                 );
               })}
 
-              <Link to="/careers" className="block rounded-xl px-4 py-3 font-medium text-slate-800 hover:bg-slate-50">
+              <Link to="/careers" className="block rounded-2xl px-4 py-3.5 text-lg font-medium text-foreground hover:bg-surface-2">
                 Careers
               </Link>
-              <Link to="/contact" className="block rounded-xl px-4 py-3 font-medium text-slate-800 hover:bg-slate-50">
+              <Link to="/contact" className="block rounded-2xl px-4 py-3.5 text-lg font-medium text-foreground hover:bg-surface-2">
                 Contact
               </Link>
 
-              <Link
-                to="/contact?type=demo"
-                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-5 py-3.5 font-semibold text-white"
-              >
+              <Link to="/contact?type=demo" className="btn btn-mint !flex mt-4 w-full !py-3.5">
                 Get a Demo <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

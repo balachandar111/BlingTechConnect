@@ -45,24 +45,24 @@ export default function VerificationWidget() {
 
   return (
     <motion.div
-      className="bg-white rounded-2xl shadow-2xl p-6 md:p-10 max-w-lg mx-auto border border-gray-100"
+      className="bg-surface rounded-2xl shadow-2xl p-6 md:p-10 max-w-lg mx-auto border border-line"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.7 }}
     >
       <div className="text-center mb-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
           Instant Product Verification
         </h2>
-        <p className="text-gray-600">
+        <p className="text-muted">
           Scan QR or enter code to verify authenticity in seconds — no app
           needed.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex bg-gray-100 rounded-xl p-1.5 mb-8">
+      <div className="flex bg-surface-2 rounded-xl p-1.5 mb-8">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           return (
@@ -74,8 +74,8 @@ export default function VerificationWidget() {
               }}
               className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-all ${
                 activeTab === tab.id
-                  ? "bg-white shadow-md text-indigo-700"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                  ? "bg-surface shadow-md text-accent-copy"
+                  : "text-muted hover:text-foreground hover:bg-canvas-alt"
               }`}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -105,8 +105,8 @@ export default function VerificationWidget() {
                 exit={{ opacity: 0, height: 0 }}
                 className={`p-4 rounded-xl text-center font-medium flex items-center justify-center gap-3 ${
                   status === "success"
-                    ? "bg-green-50 text-green-800 border border-green-200"
-                    : "bg-red-50 text-red-800 border border-red-200"
+                    ? "bg-green-500/10 text-status-green border border-green-500/30"
+                    : "bg-red-500/10 text-status-red border border-red-500/30"
                 }`}
               >
                 {status === "success" ? (
@@ -123,7 +123,7 @@ export default function VerificationWidget() {
 
           {/* Code Input */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-foreground mb-2">
               Enter Verification Code
             </label>
             <input
@@ -132,30 +132,30 @@ export default function VerificationWidget() {
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               placeholder="e.g. ABC123XYZ"
               maxLength={12}
-              className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-lg font-mono"
+              className="w-full px-5 py-4 border-2 border-line rounded-xl focus:border-indigo-500 focus:ring-2 focus:ring-line outline-none transition text-lg font-mono"
             />
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="mt-2 text-xs text-muted">
               Found on product packaging or invoice
             </p>
           </div>
 
           {/* OR Divider */}
           <div className="flex items-center gap-4 my-6">
-            <div className="flex-1 h-px bg-gray-200"></div>
-            <span className="text-gray-500 font-medium text-sm px-4">OR</span>
-            <div className="flex-1 h-px bg-gray-200"></div>
+            <div className="flex-1 h-px bg-surface-2"></div>
+            <span className="text-muted font-medium text-sm px-4">OR</span>
+            <div className="flex-1 h-px bg-surface-2"></div>
           </div>
 
           {/* QR Scan Area */}
           <motion.div
-            className="bg-linear-to-br from-gray-50 to-indigo-50/30 border-2 border-dashed border-indigo-300 rounded-xl p-10 text-center cursor-pointer hover:border-indigo-500 transition-colors group"
+            className="bg-linear-to-br from-canvas-alt to-surface-2/30 border-2 border-dashed border-indigo-300 rounded-xl p-10 text-center cursor-pointer hover:border-indigo-500 transition-colors group"
             whileHover={{ scale: 1.02 }}
           >
-            <div className="mx-auto w-20 h-20 rounded-full bg-white shadow-md flex items-center justify-center mb-4 group-hover:bg-indigo-50 transition-colors">
-              <QrCode className="w-10 h-10 text-indigo-600" strokeWidth={1.8} />
+            <div className="mx-auto w-20 h-20 rounded-full bg-surface shadow-md flex items-center justify-center mb-4 group-hover:bg-surface-2 transition-colors">
+              <QrCode className="w-10 h-10 text-accent-copy" strokeWidth={1.8} />
             </div>
-            <p className="font-semibold text-gray-800 mb-1">Scan QR Code</p>
-            <p className="text-sm text-gray-600">
+            <p className="font-semibold text-foreground mb-1">Scan QR Code</p>
+            <p className="text-sm text-muted">
               Using your {activeTabData?.label.toLowerCase() || "device"}
             </p>
           </motion.div>
@@ -167,7 +167,7 @@ export default function VerificationWidget() {
             className={`w-full py-4 px-6 rounded-xl font-bold text-lg shadow-lg transition-all flex items-center justify-center gap-3 ${
               code.trim()
                 ? "bg-linear-to-r from-indigo-600 to-blue-600 text-white hover:from-indigo-700 hover:to-blue-700 hover:shadow-xl"
-                : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                : "bg-surface-2 text-muted cursor-not-allowed"
             }`}
             whileHover={code.trim() ? { scale: 1.03 } : {}}
             whileTap={code.trim() ? { scale: 0.98 } : {}}
@@ -178,7 +178,7 @@ export default function VerificationWidget() {
         </motion.div>
       </AnimatePresence>
 
-      <p className="text-center text-sm text-gray-500 mt-8">
+      <p className="text-center text-sm text-muted mt-8">
         Secure & confidential • Builds instant customer trust • Powered by
         encrypted QR technology
       </p>

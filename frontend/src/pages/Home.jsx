@@ -34,22 +34,23 @@ export default function Home() {
         <link rel="canonical" href="https://blingtechconnect.com/" />
       </Helmet>
 
-      <div className="min-h-screen bg-white">
-        {/* Dark hero -> rounded edge into light page */}
+      <div className="min-h-screen bg-canvas">
+        {/* 1. Dark hero: brand promise + interactive capability showcase */}
         <HeroCarousel />
+        {/* 2. Promise in three pillars (rounded edge overlaps the hero) */}
         <HeroRevolutionSection />
 
-        {/* Story: who we are -> what we do */}
+        {/* 3. Story: who we are -> what we do */}
         <AboutUsSection />
         <SolutionsShowcase />
+        <HowItWorksSection />
 
-        {/* Proof early: results right after solutions */}
+        {/* 4. Proof */}
         <CaseStudiesSection />
 
-        {/* Depth */}
+        {/* 5. Depth */}
         <FeaturesSection />
         <ProductsSection />
-        <HowItWorksSection />
         <TechnologyOverview />
         <IndustriesSection />
         <WhyChooseSection />

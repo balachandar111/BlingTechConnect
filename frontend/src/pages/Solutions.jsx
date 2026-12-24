@@ -45,7 +45,7 @@ export default function Solutions() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       <PageHeader
         icon={Lightbulb}
         eyebrow="Business Solutions"
@@ -83,7 +83,7 @@ export default function Solutions() {
       </section>
 
       {/* Why choose */}
-      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-slate-50 to-white">
+      <section className="py-20 lg:py-24 px-5 sm:px-8 lg:px-12 bg-linear-to-b from-canvas-alt to-surface">
         <div className="max-w-6xl mx-auto">
           <SectionHeading
             eyebrow="Why BlingTech"
@@ -93,12 +93,12 @@ export default function Solutions() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {reasons.map((r, i) => (
               <Reveal key={r.title} delay={i * 0.08}>
-                <div className="h-full rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:border-indigo-200">
+                <div className="h-full rounded-2xl border border-line bg-surface p-8 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:border-line">
                   <span className="mx-auto grid place-items-center w-14 h-14 rounded-xl bg-linear-to-br from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/25">
                     <r.icon className="w-7 h-7" strokeWidth={1.8} />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-slate-900">{r.title}</h3>
-                  <p className="mt-1.5 text-slate-600">{r.text}</p>
+                  <h3 className="mt-5 text-lg font-bold text-foreground">{r.title}</h3>
+                  <p className="mt-1.5 text-muted">{r.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -117,11 +117,11 @@ export default function Solutions() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
             {sectors.map((s, i) => (
               <Reveal key={s.label} delay={(i % 4) * 0.06}>
-                <div className="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lift">
-                  <span className="grid place-items-center w-10 h-10 shrink-0 rounded-lg bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
+                <div className="group flex items-center gap-3 rounded-2xl border border-line bg-surface px-5 py-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-line hover:shadow-lift">
+                  <span className="grid place-items-center w-10 h-10 shrink-0 rounded-lg bg-surface-2 text-accent-copy transition-colors group-hover:bg-indigo-600 group-hover:text-white">
                     <s.icon className="w-5 h-5" />
                   </span>
-                  <span className="font-semibold text-slate-900">{s.label}</span>
+                  <span className="font-semibold text-foreground">{s.label}</span>
                 </div>
               </Reveal>
             ))}

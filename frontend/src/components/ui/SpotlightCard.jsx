@@ -1,7 +1,16 @@
 import { useRef } from "react";
 
-/** Card with a soft glow that follows the cursor. Pass `as` to render a Link etc. */
-export default function SpotlightCard({ as: Tag = "div", className = "", children, ...rest }) {
+/**
+ * Card with a soft glow that follows the cursor.
+ * Pass `as` to render a Link etc., and `dark` for use on dark surfaces.
+ */
+export default function SpotlightCard({
+  as: Tag = "div",
+  dark = false,
+  className = "",
+  children,
+  ...rest
+}) {
   const ref = useRef(null);
   const onMove = (e) => {
     const el = ref.current;
@@ -11,7 +20,12 @@ export default function SpotlightCard({ as: Tag = "div", className = "", childre
     el.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
   return (
-    <Tag ref={ref} onMouseMove={onMove} className={`spotlight ${className}`} {...rest}>
+    <Tag
+      ref={ref}
+      onMouseMove={onMove}
+      className={`spotlight ${dark ? "spotlight-dark" : ""} ${className}`}
+      {...rest}
+    >
       {children}
     </Tag>
   );

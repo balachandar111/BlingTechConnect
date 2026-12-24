@@ -4,6 +4,7 @@ import {
   Smartphone, Brush, Pill, Store, Truck, GraduationCap, Megaphone, Building,
   Building2, Leaf, Car, Dumbbell, Shirt, Share2, Sparkles, SearchCheck, Compass,
   Zap, Database, Cloud, Wrench, Package,
+  Boxes, Tags, LineChart, Rocket, TrendingUp, Layers, Puzzle, Users,
 } from "lucide-react";
 
 // Explicit map keeps the bundle small (no `import * as Lucide`).
@@ -14,6 +15,7 @@ const ICONS = {
   Smartphone, Brush, Pill, Store, Truck, GraduationCap, Megaphone, Building,
   Building2, Leaf, Car, Dumbbell, Shirt, Share2, Sparkles, SearchCheck, Compass,
   Zap, Database, Cloud, Wrench, Package,
+  Boxes, Tags, LineChart, Rocket, TrendingUp, Layers, Puzzle, Users,
 };
 
 export default function Icon({ name, fallback = "Sparkles", ...props }) {

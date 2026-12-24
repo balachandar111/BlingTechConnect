@@ -30,11 +30,11 @@ export default function BrandDevelopment() {
           content="brand development services, digital brand strategy, brand engagement technology"
         />
       </Helmet>
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-surface">
         {/* Hero */}
-        <section className="relative py-14 md:py-16 lg:py-20 bg-linear-to-b from-purple-50 via-white to-white overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
-        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-purple-300/25 blur-3xl animate-blob" aria-hidden />
+        <section className="relative py-14 md:py-16 lg:py-20 bg-ink-glow text-white overflow-hidden">
+        <div className="absolute inset-0 bg-grid-dark" aria-hidden />
+        <div className="absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full bg-brand-500/20 blur-3xl animate-blob" aria-hidden />
           <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* LEFT CONTENT */}
@@ -44,23 +44,23 @@ export default function BrandDevelopment() {
                 transition={{ duration: 0.8 }}
                 className="text-center lg:text-left"
               >
-                <div className="inline-flex items-center gap-2.5 mb-6 pl-4 pr-5 py-2 bg-white/90 backdrop-blur rounded-full text-purple-700 text-sm font-semibold uppercase tracking-wider border border-purple-100 shadow-sm">
+                <div className="inline-flex items-center gap-2.5 mb-6 pl-4 pr-5 py-2 glass rounded-full text-brand-copy text-sm font-semibold uppercase tracking-wider">
                   <Sparkles className="w-5 h-5" />
                   Brand Strategy Service
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-slate-900">
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-white">
                   {service.title}
                 </h1>
 
-                <p className="text-lg md:text-xl text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
+                <p className="text-lg md:text-xl text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed mb-10">
                   {service.subtitle}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
                   <motion.a
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-linear-to-r from-purple-600 to-pink-600 text-white rounded-xl font-semibold shadow-lg shadow-purple-600/25 ring-1 ring-inset ring-white/15 hover:shadow-xl transition-all duration-300"
+                    className="btn btn-mint !gap-3 !px-7 !py-3.5"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
                   >
@@ -70,7 +70,7 @@ export default function BrandDevelopment() {
 
                   <motion.a
                     href="#services-in"
-                    className="inline-flex items-center justify-center gap-3 px-7 py-3.5 border border-slate-300 text-slate-800 rounded-xl font-semibold bg-white/80 shadow-sm hover:border-purple-300 hover:bg-purple-50 hover:text-purple-700 transition-all duration-300"
+                    className="btn btn-outline-dark !gap-3 !px-7 !py-3.5"
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
                   >
@@ -89,7 +89,7 @@ export default function BrandDevelopment() {
                 <img
                   src={bannerImg}
                   alt="Brand Development Strategy"
-                  className="w-full max-w-md lg:max-w-lg max-h-125 object-contain rounded-3xl bg-white/70 p-5 ring-1 ring-slate-900/5 shadow-2xl shadow-indigo-900/10"
+                  className="w-full max-w-md lg:max-w-lg max-h-125 object-contain rounded-3xl bg-surface p-5 ring-1 ring-white/20 shadow-glow"
                 />
               </motion.div>
             </div>
@@ -97,10 +97,10 @@ export default function BrandDevelopment() {
         </section>
 
         {/* Description */}
-        <section className="py-20 px-5 bg-white">
+        <section className="py-20 px-5 bg-surface">
           <div className="max-w-5xl mx-auto">
             <motion.p
-              className="text-xl md:text-2xl text-slate-700 text-center"
+              className="text-xl md:text-2xl text-foreground text-center"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
             >
@@ -112,11 +112,11 @@ export default function BrandDevelopment() {
         {/* Services Include */}
         <section
           id="services-in"
-          className="py-20 px-5 bg-linear-to-b from-slate-50 to-white"
+          className="py-20 px-5 bg-linear-to-b from-canvas-alt to-surface"
         >
           <div className="max-w-6xl mx-auto">
             <motion.h2
-              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-slate-900 text-center mb-12"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.15] text-foreground text-center mb-12"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
             >
@@ -127,12 +127,12 @@ export default function BrandDevelopment() {
               {service.servicesInclude.map((item, i) => (
                 <motion.div
                   key={i}
-                  className="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex items-start gap-4"
+                  className="bg-surface p-6 rounded-xl shadow-sm border border-line flex items-start gap-4"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
                 >
-                  <CheckCircle2 className="w-6 h-6 text-green-600 shrink-0 mt-1" />
+                  <CheckCircle2 className="w-6 h-6 text-status-green shrink-0 mt-1" />
                   <span className="text-lg font-medium">{item}</span>
                 </motion.div>
               ))}

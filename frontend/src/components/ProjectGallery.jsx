@@ -30,7 +30,7 @@ const ProjectGallery = ({ projects }) => {
   }, []);
 
   return (
-    <section className="py-20 px-5 sm:px-8 lg:px-12 bg-gray-50 overflow-hidden">
+    <section className="py-20 px-5 sm:px-8 lg:px-12 bg-canvas-alt overflow-hidden">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <motion.div
@@ -40,11 +40,11 @@ const ProjectGallery = ({ projects }) => {
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-5">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-5">
             Our Applications
           </h2>
 
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-muted max-w-3xl mx-auto">
             A glimpse of the custom mobile apps, enterprise dashboards, and
             reward platforms we’ve built for businesses across industries.
           </p>
@@ -55,14 +55,14 @@ const ProjectGallery = ({ projects }) => {
           {[...projects, ...projects].map((project, i) => (
             <motion.div
               key={i}
-              className="min-w-[320px] md:min-w-105 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all duration-300"
+              className="min-w-[320px] md:min-w-105 bg-surface rounded-2xl shadow-sm border border-line overflow-hidden hover:shadow-lg transition-all duration-300"
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
             >
               {/* Images */}
-              <div className="bg-gray-50 p-6 flex gap-4 justify-center items-center">
+              <div className="bg-canvas-alt p-6 flex gap-4 justify-center items-center">
                 <img
                   src={project.image1}
                   alt={project.title}
@@ -77,11 +77,11 @@ const ProjectGallery = ({ projects }) => {
 
               {/* Content */}
               <div className="p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                <h3 className="text-lg font-semibold text-foreground mb-2">
                   {project.title}
                 </h3>
 
-                <p className="text-gray-600 text-sm mb-4">
+                <p className="text-muted text-sm mb-4">
                   {project.description}
                 </p>
 
@@ -89,7 +89,7 @@ const ProjectGallery = ({ projects }) => {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs px-3 py-1 bg-amber-50 text-amber-700 rounded-full"
+                      className="text-xs px-3 py-1 bg-amber-500/10 text-status-amber rounded-full"
                     >
                       {tag}
                     </span>
